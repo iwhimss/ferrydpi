@@ -6,7 +6,7 @@
 **Son güncelleme:** 2026-12-11 — claude
 **Yayındaki sürüm:** yok (v0.1.0 ve v0.2.0 kullanıcı testi bekliyor; etiket atılmadı)
 **Aktif sürüm:** v0.3.0 → `docs/plans/v0.3.0/plan.md`
-**Aktif faz:** Faz 1 — Değişiklik defteri ve geri alma
+**Aktif faz:** Faz 1 — Değişiklik defteri ve geri alma (yarım)
 
 ## Son oturumda yapılanlar
 - v0.2.0 tüm fazlar bitti (Test bekliyor): ByeDPI motoru (güvenli mod), çift motorlu bulucu, 3 seçenekli bağlantı modu, "Discord'u aç", güvenli mod önerisi, Ed25519 imzalı uzak strateji listesi + `ferrydpi-sign`. Testler: `docs/plans/v0.2.0/TEST.md`.
@@ -15,7 +15,7 @@
 - v0.1.0 ve v0.2.0 TEST.md maddeleri kullanıcı testinde; motorla ilgili (★) maddeler gerçek engelli bağlantıda ilk kez orada çalışacak.
 
 ## Sıradaki adım
-- v0.3.0 Faz 1: değişiklik defteri (sistem değişikliklerinin kaydı ve geri alma).
+- v0.3.0 Faz 1 devam: `Core/Changes/` (ChangeLedger, IChange, DriverChange) yazıldı, testli (6 test), uygulamaya bağlandı (açılışta yarım değişiklik kurtarma + zapret başlayınca sürücü kaydı). Kalan: Ayarlar'da "Sistemde yaptığım değişiklikler" listesi + "Hepsini geri al", CleanDriver sonrası `ledger.Prune()`, plan işaretleri.
 
 ## Bilinen sorunlar / dikkat edilecekler
 - Bu makinede Defender zapret arşivini karantinaya alıyor; zapret yerelde yok. ByeDPI var (`artifacts/engines/byedpi`). Motorlu paket CI'da (`v*` etiketi) üretilir. Defender ayarlarına dokunulmaz.

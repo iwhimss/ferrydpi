@@ -14,6 +14,7 @@ using Ferrydpi.Core.Logging;
 using Ferrydpi.Core.Network;
 using Ferrydpi.Core.Paths;
 using Ferrydpi.Core.Platform;
+using Ferrydpi.Core.Changes;
 using Ferrydpi.Core.Probes;
 using Ferrydpi.Core.Profiles;
 using Ferrydpi.Core.Security;
@@ -78,6 +79,10 @@ internal static class Composition
             sp.GetRequiredService<StrategyMemory>(), sp.GetRequiredService<ILogger<StrategyFinder>>()));
         services.AddSingleton<ConnectionController>();
         services.AddSingleton<WinDivertService>();
+        services.AddSingleton(sp => new ChangeKinds()
+            .Register(DriverChange.KindName, _ => new DriverChange(sp.GetRequiredService<WinDivertService>())));
+        services.AddSingleton(sp => new ChangeLedger(sp.GetRequiredService<AppPaths>().State("ledger.json"),
+            sp.GetRequiredService<ChangeKinds>(), sp.GetRequiredService<ILogger<ChangeLedger>>()));
         services.AddSingleton(sp => new SessionStateStore(sp.GetRequiredService<AppPaths>().State("session.json")));
         services.AddSingleton(sp => new StartupRecovery(
             sp.GetRequiredService<AppPaths>().EnginesDirectory,

@@ -1,0 +1,138 @@
+using Ferrydpi.Core.Changes;
+using Ferrydpi.Core.Tests.Infrastructure;
+
+namespace Ferrydpi.Core.Tests.Changes;
+
+/// <summary>A change on a pretend system: a shared set of present keys plus a log of reverts.</summary>
+internal sealed class FakeChange(string key, HashSet<string> system, List<string> log, bool failRevert = false, Func<Task>? apply = null) : IChange
+{
+    public string Kind => "fake";
+
+    public string Key => key;
+
+    public IReadOnlyDictionary<string, string> Data => new Dictionary<string, string> { ["key"] = key };
+
+    public async Task ApplyAsync(CancellationToken cancellationToken = default)
+    {
+        if (apply is not null) await apply();
+        system.Add(key);
+    }
+
+    public Task RevertAsync(CancellationToken cancellationToken = default)
+    {
+        if (failRevert) throw new InvalidOperationException("locked");
+        system.Remove(key);
+        log.Add(key);
+        return Task.CompletedTask;
+    }
+
+    public bool Verify() => system.Contains(key);
+
+    public ChangeText Describe() => new("Change_fake", key);
+}
+
+public class ChangeLedgerTests
+{
+    private readonly HashSet<string> _system = new();
+    private readonly List<string> _log = new();
+    private readonly HashSet<string> _failing = new();
+
+    private ChangeLedger Make(TempDir dir) =>
+        new(dir.File("ledger.json"), new ChangeKinds().Register("fake", d => new FakeChange(d["key"], _system, _log, _failing.Contains(d["key"]))));
+
+    private FakeChange Change(string key, Func<Task>? apply = null) => new(key, _system, _log, _failing.Contains(key), apply);
+
+    [Fact]
+    public async Task Reverts_newest_first_and_survives_restart()
+    {
+        using var dir = new TempDir();
+        var ledger = Make(dir);
+        foreach (var k in new[] { "a", "b", "c" }) await ledger.ApplyAsync(Change(k));
+
+        var reopened = Make(dir);
+        Assert.Equal(3, reopened.Entries.Count);
+        var result = await reopened.RevertAllAsync();
+
+        Assert.True(result.AllReverted);
+        Assert.Equal(["c", "b", "a"], _log);
+        Assert.Empty(_system);
+        Assert.Empty(Make(dir).Entries);
+    }
+
+    [Fact]
+    public async Task A_failing_step_is_skipped_and_reported()
+    {
+        using var dir = new TempDir();
+        var ledger = Make(dir);
+        foreach (var k in new[] { "a", "b", "c" }) await ledger.ApplyAsync(Change(k));
+        _failing.Add("b");
+
+        var result = await Make(dir).RevertAllAsync();
+
+        Assert.Equal(["c", "a"], _log);
+        Assert.Single(result.Failed);
+        Assert.Equal("b", result.Failed[0].Entry.Record.Key);
+        Assert.Single(Make(dir).Entries); // b stays recorded so it can be retried
+    }
+
+    [Fact]
+    public async Task Interrupted_change_is_undone_at_next_start()
+    {
+        using var dir = new TempDir();
+        var gate = new TaskCompletionSource();
+        var ledger = Make(dir);
+        // The apply step "hangs": the intent is on disk but the process never reaches "applied".
+        var pending = ledger.ApplyAsync(Change("half", async () => { _system.Add("half"); await gate.Task; }));
+
+        var afterCrash = Make(dir);
+        Assert.Equal(ChangeState.Intent, afterCrash.Entries.Single().Record.State);
+        var recovered = await afterCrash.RecoverInterruptedAsync();
+
+        Assert.Single(recovered);
+        Assert.DoesNotContain("half", _system);
+        Assert.Empty(Make(dir).Entries);
+        gate.SetResult();
+        await pending;
+    }
+
+    [Fact]
+    public async Task Failed_apply_is_rolled_back_and_not_recorded()
+    {
+        using var dir = new TempDir();
+        var ledger = Make(dir);
+
+        await Assert.ThrowsAsync<IOException>(() => ledger.ApplyAsync(Change("x", () => { _system.Add("x"); throw new IOException("disk"); })));
+
+        Assert.DoesNotContain("x", _system);
+        Assert.Empty(ledger.Entries);
+    }
+
+    [Fact]
+    public async Task Damaged_file_falls_back_to_backup()
+    {
+        using var dir = new TempDir();
+        var ledger = Make(dir);
+        await ledger.ApplyAsync(Change("a"));
+        await ledger.ApplyAsync(Change("b")); // backup now holds the state after "a"
+        File.WriteAllText(dir.File("ledger.json"), "{ not json");
+
+        var reopened = Make(dir);
+
+        Assert.Contains(reopened.Entries, e => e.Record.Key == "a");
+    }
+
+    [Fact]
+    public void Observe_keeps_one_entry_and_prune_drops_vanished_changes()
+    {
+        using var dir = new TempDir();
+        var ledger = Make(dir);
+        _system.Add("drv");
+        ledger.Observe(Change("drv"));
+        ledger.Observe(Change("drv"));
+        Assert.Single(ledger.Entries);
+
+        _system.Remove("drv");
+        Assert.Equal(1, ledger.Prune());
+        Assert.Empty(ledger.Entries);
+    }
+}

@@ -6,9 +6,10 @@ using Ferrydpi.App.ViewModels;
 using Ferrydpi.Core.Control;
 using Ferrydpi.Core.Engines;
 using Ferrydpi.Core.Engines.Zapret;
+using Ferrydpi.Core.Changes;
+using Ferrydpi.Core.Platform;
 using Ferrydpi.Core.Lifecycle;
 using Ferrydpi.Core.Network;
-using Ferrydpi.Core.Platform;
 using Ferrydpi.Core.Settings;
 using Ferrydpi.Core.Strategies;
 using Microsoft.Extensions.Logging;
@@ -30,6 +31,8 @@ public sealed class LifecycleService(
     DialogService dialogs,
     AppActions actions,
     StrategyCatalog catalog,
+    ChangeLedger ledger,
+    WinDivertService driver,
     ILogger<LifecycleService> logger) : IDisposable
 {
     private TrayIconService? _tray;
@@ -63,6 +66,11 @@ public sealed class LifecycleService(
         };
 
         _ = RecoverAsync(previous);
+        _ = Task.Run(async () =>
+        {
+            await ledger.RecoverInterruptedAsync();
+            ledger.Prune();
+        });
     }
 
     /// <summary>Real exit: from the tray menu, or the close button when the setting says so.</summary>
@@ -117,6 +125,7 @@ public sealed class LifecycleService(
         {
             case EngineState.Running:
                 session.EngineStarted((engine as ProcessEngine)?.ProcessId);
+                ledger.Observe(new DriverChange(driver));
                 break;
             case EngineState.Stopped or EngineState.Faulted:
                 session.EngineStopped();
