@@ -1,7 +1,7 @@
 # Faz 2 — Motor ikilisi hattı ve lisanslar
 
 **Sürüm:** v0.1.0
-**Durum:** Bekliyor
+**Durum:** Devam ediyor
 
 ## Amaç
 Motor ikilileri repoya hiç girmeden, resmi release'lerden sabit sürüm ve sabit hash ile indirilip build çıktısına konur. Uygulama her başlatmada dosyaların bütünlüğünü doğrular. Lisans dosyaları tamamlanır.

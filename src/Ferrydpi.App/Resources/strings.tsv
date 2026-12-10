@@ -1,0 +1,16 @@
+# key	English	Türkçe
+# Edit this file, then run: python tools/gen_resx.py
+App_Name	Ferrydpi	Ferrydpi
+Common_Ok	OK	Tamam
+Common_Cancel	Cancel	Vazgeç
+Common_Close	Close	Kapat
+Common_Yes	Yes	Evet
+Common_No	No	Hayır
+Common_Continue	Continue	Devam et
+Common_Back	Back	Geri
+Common_Copy	Copy	Kopyala
+Common_Copied	Copied	Kopyalandı
+Error_Unexpected_Title	Something went wrong	Bir şeyler ters gitti
+Error_Unexpected_Body	Ferrydpi hit an unexpected error: {0}\n\nThe details were written to the log. You can create a diagnostic report from Settings and attach it to a GitHub issue.	Ferrydpi beklenmedik bir hatayla karşılaştı: {0}\n\nAyrıntılar log'a yazıldı. Ayarlar'dan bir tanı raporu oluşturup GitHub'daki sorun bildirimine ekleyebilirsin.
+Elevation_Title	Administrator rights needed	Yönetici izni gerekiyor
+Elevation_Body	Ferrydpi needs administrator rights to start the packet engine. Restart it as administrator?	Ferrydpi'nin paket motorunu başlatabilmesi için yönetici izni gerekiyor. Yönetici olarak yeniden başlatılsın mı?

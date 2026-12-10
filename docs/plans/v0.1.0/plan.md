@@ -1,6 +1,6 @@
 # v0.1.0 — Çekirdek: zapret ile Discord
 
-**Durum:** Planlanıyor <!-- Planlanıyor / Onaylandı / Uygulanıyor / Test bekliyor / Tamamlandı -->
+**Durum:** Uygulanıyor <!-- Planlanıyor / Onaylandı / Uygulanıyor / Test bekliyor / Tamamlandı -->
 **Başlangıç:** 2026-12-10
 **GDD'den seçilen sistem(ler):** zapret motor yönetimi, Discord profili, Strateji bulucu, Ana ekran, Loglama + log ekranı, Çoklu dil (TR/EN), Sistem tepsisi (temel), Sürücü temizleme, Operatör (ASN) algılama, Tanı raporu
 
@@ -28,8 +28,8 @@ Teknik bilgisi olmayan bir kullanıcı taşınabilir zip'i açıp Ferrydpi'yi ç
 ## Fazlar
 | # | Faz | Durum | Detay |
 |---|-----|-------|-------|
-| 1 | Çözüm iskeleti ve altyapı | Bekliyor | `faz-01.md` |
-| 2 | Motor ikilisi hattı ve lisanslar | Bekliyor | `faz-02.md` |
+| 1 | Çözüm iskeleti ve altyapı | Bitti | `faz-01.md` |
+| 2 | Motor ikilisi hattı ve lisanslar | Devam ediyor | `faz-02.md` |
 | 3 | zapret motor yönetimi | Bekliyor | `faz-03.md` |
 | 4 | Profil ve strateji modeli | Bekliyor | `faz-04.md` |
 | 5 | Erişim testleri ve strateji bulucu | Bekliyor | `faz-05.md` |

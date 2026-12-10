@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Fetch engines and fonts (pinned, hash-checked)
+        shell: pwsh
+        run: ./build/fetch-deps.ps1
+
+      - name: Build
+        run: dotnet build Ferrydpi.sln -c Release -nologo
+
+      - name: Test
+        run: dotnet test Ferrydpi.sln -c Release --no-build -nologo

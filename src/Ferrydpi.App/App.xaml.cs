@@ -1,0 +1,114 @@
+using System.Windows;
+using System.Windows.Threading;
+using Ferrydpi.App.Localization;
+using Ferrydpi.Core.Lifecycle;
+using Ferrydpi.Core.Localization;
+using Ferrydpi.Core.Logging;
+using Ferrydpi.Core.Paths;
+using Ferrydpi.Core.Settings;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using Serilog;
+
+namespace Ferrydpi.App;
+
+public partial class App : Application
+{
+    private SingleInstance? _singleInstance;
+    private IHost? _host;
+    private Microsoft.Extensions.Logging.ILogger? _logger;
+
+    public static IServiceProvider Services => ((App)Current)._host!.Services;
+
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        base.OnStartup(e);
+
+        _singleInstance = SingleInstance.Acquire();
+        if (!_singleInstance.IsFirstInstance)
+        {
+            _singleInstance.SignalFirstInstance();
+            Shutdown(0);
+            return;
+        }
+
+        var paths = AppPaths.ForCurrentProcess();
+        var masker = LogMasker.ForCurrentUser;
+        var ring = new LogRing(masker);
+#if DEBUG
+        const bool debugLogging = true;
+#else
+        var debugLogging = e.Args.Contains("--debug-log");
+#endif
+        Log.Logger = LoggingSetup.Create(paths, ring, masker, debugLogging);
+
+        _host = Host.CreateDefaultBuilder(e.Args)
+            .UseSerilog(dispose: true)
+            .ConfigureServices(services =>
+            {
+                services.AddSingleton(paths);
+                services.AddSingleton(masker);
+                services.AddSingleton(ring);
+                services.AddSingleton<SettingsStore>();
+                Composition.Register(services);
+            })
+            .Build();
+
+        _logger = Services.GetRequiredService<ILogger<App>>();
+        RegisterExceptionHandlers();
+
+        var settings = Services.GetRequiredService<SettingsStore>();
+        Loc.Instance.SetLanguage(CultureSelector.Resolve(settings.Current.Language));
+
+        _logger.LogInformation(
+            "Ferrydpi {Version:l} starting. Windows {OsVersion:l}, portable={Portable}, elevated={Elevated}",
+            typeof(App).Assembly.GetName().Version?.ToString(3) ?? "?",
+            Environment.OSVersion.Version.ToString(),
+            paths.IsPortable,
+            Core.Platform.Elevation.IsElevated);
+
+        _host.Start();
+        Composition.Start(this, Services, _singleInstance, e.Args);
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        try
+        {
+            Composition.Stop(Services);
+            _logger?.LogInformation("Ferrydpi exiting with code {Code}", e.ApplicationExitCode);
+            _host?.StopAsync(TimeSpan.FromSeconds(5)).GetAwaiter().GetResult();
+            _host?.Dispose();
+        }
+        finally
+        {
+            Log.CloseAndFlush();
+            _singleInstance?.Dispose();
+            base.OnExit(e);
+        }
+    }
+
+    private void RegisterExceptionHandlers()
+    {
+        DispatcherUnhandledException += OnDispatcherUnhandledException;
+        AppDomain.CurrentDomain.UnhandledException += (_, args) =>
+            _logger?.LogCritical(args.ExceptionObject as Exception, "Unhandled exception (terminating={Terminating})", args.IsTerminating);
+        TaskScheduler.UnobservedTaskException += (_, args) =>
+        {
+            _logger?.LogError(args.Exception, "Unobserved task exception");
+            args.SetObserved();
+        };
+    }
+
+    private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
+    {
+        _logger?.LogError(e.Exception, "Unhandled UI exception");
+        e.Handled = true;
+        MessageBox.Show(
+            Loc.Format("Error_Unexpected_Body", e.Exception.Message),
+            Loc.Get("Error_Unexpected_Title"),
+            MessageBoxButton.OK,
+            MessageBoxImage.Error);
+    }
+}
