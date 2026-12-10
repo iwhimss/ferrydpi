@@ -3,6 +3,11 @@
 > Kalıcı teknik ve tasarım kararları ile "neden böyle yaptık" soruları burada tutulur.
 > Bir oturumda verilen karar sonraki oturumlarda tekrar tartışılmasın diye yazılır. Yeni kayıt en üste eklenir.
 
+## 2026-12-10 — v0.1.0 davranış kararları
+- **Karar:** (1) Ses doğrulanamazsa kullanıcıdan Discord'da kısa bir manuel onay istenir. (2) Kapat (X) tepsiye küçültür, çıkış tepsi menüsünden yapılır. (3) Operatör algılama için RIPEstat kullanılır, ayarlardan kapatılabilir. (4) Engel yoksa "Engel yok, motor gerekmiyor" gösterilir, kullanıcı isterse yine de başlatabilir.
+- **Neden:** Uygulama arka planda çalışmaya devam ettiği için tepside kalması beklenen davranış. RIPE NCC ticari olmayan, anahtarsız bir kaynak. Ses testi için oturum açmadan güvenilir bir yol henüz bilinmiyor.
+- **Alternatifler:** X ile tamamen çıkmak; ipinfo.io; ses durumunu hiç göstermemek.
+
 ## 2026-12-10 — Sürüm yol haritası ve dağıtım ayrıntıları
 - **Karar:** v0.1 çekirdek → v0.2 ByeDPI + uzak strateji listesi → v0.3 kurulum/kaldırma/servis → v0.4 otomatik güncelleme → v0.5 çoklu profil → v0.6 DoH → v0.7 sağlık + oyun uyumluluğu + Defender rehberi → v0.8 gelişmiş mod → v1.0 kararlı. Her v0.x public pre-release.
 - **Neden:** Beta testçilerde "hiç çalışmıyor" sorununu en erken azaltan özellikler (güvenli mod, uzaktan strateji güncellemesi) öne alındı.

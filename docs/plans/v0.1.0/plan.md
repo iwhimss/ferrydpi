@@ -47,10 +47,13 @@ Teknik bilgisi olmayan bir kullanıcı taşınabilir zip'i açıp Ferrydpi'yi ç
 - Veri klasörü: `%ProgramData%\Ferrydpi` (ayarlar, loglar, strateji hafızası). Exe'nin yanında `portable.flag` varsa `<exe>\data`. v0.3'teki servis SYSTEM hesabıyla aynı veriye erişebilsin diye ProgramData seçildi.
 
 ## Açık sorular
-- **Ses testi yöntemi:** Discord ses sunucuları (UDP) oturum açmadan yanıt vermeyebilir. Faz 5'in ilk adımı bir araştırma. Olası yollar: ses sunucusuna IP discovery paketi göndermek ya da UDP/QUIC ile `discord.media` uçlarına erişim ölçmek. Hiçbiri güvenilir değilse ses durumu "doğrulanamadı" olarak gösterilir ve kullanıcıdan Discord'da bir sesli kanala girip "çalıştı / çalışmadı" diye onay istenir. Bu onay da strateji hafızasına yazılır.
-- **Pencere kapatma davranışı:** Önerim, kapat (X) düğmesinin tepsiye küçültmesi. İlk seferde bunu bir kez bildiririz. Çıkış tepsi menüsünden yapılır ve motoru durdurur. Onay gerekiyor.
-- **ASN servisi:** Önerim RIPEstat (RIPE NCC, anahtarsız). Bu servise kullanıcının genel IP'si gider. Ayarlardan kapatılabilir; kapalıyken operatör "bilinmiyor" sayılır.
-- **Engelsiz bağlantı:** Discord motor olmadan zaten açıksa "Engel yok, motor gerekmiyor" gösterilir; kullanıcı yine de başlatmak isterse izin verilir. Onay gerekiyor.
+- Yok. Aşağıdaki sorular 2026-12-10'da kullanıcı onayıyla karara bağlandı.
+
+## Karara bağlananlar (2026-12-10)
+- **Ses testi yöntemi:** Faz 5'in ilk adımı araştırma. Denenecekler: ses sunucusuna IP discovery paketi, `discord.media` uçlarına UDP/QUIC erişimi. Güvenilir bir yol çıkmazsa ses durumu "doğrulanamadı" gösterilir ve kullanıcıdan Discord'da bir sesli kanala girip "çalıştı / çalışmadı" onayı istenir. Bu onay strateji hafızasına yazılır.
+- **Pencere kapatma:** Kapat (X) tepsiye küçültür; bu ilk seferde bir kez bildirilir. Çıkış tepsi menüsünden yapılır ve motoru durdurur. Ayarlardan "Çık" davranışı seçilebilir.
+- **ASN servisi:** RIPEstat (RIPE NCC, anahtarsız). Bu servise kullanıcının genel IP'si gider. Ayarlardan kapatılabilir; kapalıyken operatör "bilinmiyor" sayılır.
+- **Engelsiz bağlantı:** Discord motor olmadan zaten açıksa "Engel yok, motor gerekmiyor" gösterilir. Kullanıcı yine de başlatmak isterse izin verilir.
 
 ## Notlar
 - winws, Windows'ta `cygwin1.dll` ile gelir (LGPLv3). Bu dosya da THIRD_PARTY_NOTICES'a girer.

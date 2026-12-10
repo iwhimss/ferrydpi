@@ -5,7 +5,7 @@
 
 **Son güncelleme:** 2026-12-10 — claude
 **Yayındaki sürüm:** yok (henüz yayın yapılmadı)
-**Aktif sürüm:** v0.1.0 → `docs/plans/v0.1.0/plan.md` (durum: Planlanıyor, onay bekliyor)
+**Aktif sürüm:** v0.1.0 → `docs/plans/v0.1.0/plan.md` (durum: Planlanıyor; açık sorular kapandı, kodlama onayı bekliyor)
 **Aktif faz:** — (onaydan sonra Faz 1 — Çözüm iskeleti ve altyapı)
 
 ## Son oturumda yapılanlar
@@ -14,11 +14,11 @@
 
 ## Yarım kalanlar
 - Henüz kod yok. Kodlamaya kullanıcı onayı olmadan başlanmayacak.
-- Plan dosyalarındaki "Açık sorular" cevap bekliyor (önce v0.1.0'dakiler).
+- v0.1.0'ın açık soruları karara bağlandı. v0.2.0 ve sonrasının açık soruları, o sürümlere gelindiğinde sorulacak.
 - `LICENSE` ve `THIRD_PARTY_NOTICES` v0.1 Faz 2'de eklenecek.
 
 ## Sıradaki adım
-- v0.1.0 açık sorularını cevapla → planı "Onaylandı" yap → Faz 1'e başla.
+- Kullanıcı kodlama onayı verince v0.1.0 planını "Onaylandı" yap ve Faz 1'e başla.
 
 ## Bilinen sorunlar / dikkat edilecekler
 - Discord ses testinin oturum açmadan yapılıp yapılamayacağı belirsiz (v0.1 Faz 5 araştırma adımı).
