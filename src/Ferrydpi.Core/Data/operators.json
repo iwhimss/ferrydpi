@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "operators": [
+    {
+      "id": "turktelekom",
+      "name": "Türk Telekom",
+      "tag": "ttnet",
+      "asns": [
+        "9121",
+        "47331"
+      ]
+    },
+    {
+      "id": "turktelekom-mobil",
+      "name": "Türk Telekom Mobil",
+      "tag": "ttmobil",
+      "asns": [
+        "20978"
+      ]
+    },
+    {
+      "id": "superonline",
+      "name": "Turkcell Superonline",
+      "tag": "superonline",
+      "asns": [
+        "34984"
+      ]
+    },
+    {
+      "id": "turkcell",
+      "name": "Turkcell",
+      "tag": "turkcell",
+      "asns": [
+        "16135"
+      ]
+    },
+    {
+      "id": "vodafone-net",
+      "name": "Vodafone Net",
+      "tag": "vodafone",
+      "asns": [
+        "15924",
+        "8386"
+      ]
+    },
+    {
+      "id": "vodafone-mobil",
+      "name": "Vodafone",
+      "tag": "vodafonemobil",
+      "asns": [
+        "15897"
+      ]
+    },
+    {
+      "id": "turknet",
+      "name": "TurkNet",
+      "tag": "turknet",
+      "asns": [
+        "12735"
+      ]
+    },
+    {
+      "id": "turksat",
+      "name": "Türksat Kablonet",
+      "tag": "turksat",
+      "asns": [
+        "47524"
+      ]
+    },
+    {
+      "id": "dsmart",
+      "name": "D-Smart",
+      "tag": "dsmart",
+      "asns": [
+        "12978"
+      ]
+    },
+    {
+      "id": "isnet",
+      "name": "İşNet",
+      "tag": "isnet",
+      "asns": [
+        "9021"
+      ]
+    }
+  ]
+}

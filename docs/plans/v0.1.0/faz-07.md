@@ -1,7 +1,7 @@
 # Faz 7 — Arayüz
 
 **Sürüm:** v0.1.0
-**Durum:** Bekliyor
+**Durum:** Devam ediyor
 
 ## Amaç
 DESIGN.md'deki Frekans dili ve feribot imzasıyla v0.1 ekranları: Ana Ekran, Strateji Bulucu, Loglar, Ayarlar, Hakkında ve ilk açılış akışı. Normal kullanıcı yalnızca büyük durum göstergesini ve Başlat/Durdur'u görür.

@@ -1,0 +1,48 @@
+name: Sorun bildirimi / Bug report
+description: Bir şey çalışmıyor / Something does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ferrydpi içinden **Tanı raporu oluştur** ile zip dosyasını hazırlayıp aşağıya ekle. Rapor kullanıcı adı, makine adı ve IP adresi içermez.
+        Create a zip with **Create diagnostic report** in Ferrydpi and attach it below. It contains no user name, machine name or IP address.
+  - type: dropdown
+    id: broken
+    attributes:
+      label: Ne çalışmıyor? / What does not work?
+      multiple: true
+      options:
+        - Mesajlar / Messages
+        - Ses / Voice
+        - Başka bir site / Another site
+        - Uygulama açılmıyor / App does not start
+    validations:
+      required: true
+  - type: input
+    id: operator
+    attributes:
+      label: Operatör / Internet provider
+      placeholder: Türk Telekom, Superonline, Vodafone, TurkNet...
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows sürümü / Windows version
+      placeholder: Windows 11 24H2
+  - type: input
+    id: version
+    attributes:
+      label: Ferrydpi sürümü / Ferrydpi version
+      placeholder: 0.1.0
+  - type: textarea
+    id: details
+    attributes:
+      label: Ne oldu? / What happened?
+      description: Adımlar ve gördüğün mesaj / Steps and the message you saw
+  - type: textarea
+    id: report
+    attributes:
+      label: Tanı raporu / Diagnostic report
+      description: Zip dosyasını buraya sürükle / Drag the zip here

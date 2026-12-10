@@ -13,6 +13,7 @@
   <ItemGroup>
     <EmbeddedResource Include="..\..\deps.lock.json" LogicalName="Ferrydpi.Core.deps.lock.json" Link="deps.lock.json" />
     <EmbeddedResource Include="..\..\strategies\strategies.json" LogicalName="Ferrydpi.Core.strategies.json" Link="Data\strategies.json" />
+    <EmbeddedResource Include="Data\operators.json" LogicalName="Ferrydpi.Core.operators.json" />
     <EmbeddedResource Include="Data\profiles\*.json" LogicalName="Ferrydpi.Core.profiles.%(Filename).json" />
   </ItemGroup>
 
