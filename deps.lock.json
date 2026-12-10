@@ -16,6 +16,19 @@
         { "from": "zapret-v72.13/binaries/windows-x86_64/WinDivert.dll", "to": "zapret/WinDivert.dll", "sha256": "c1e060ee19444a259b2162f8af0f3fe8c4428a1c6f694dce20de194ac8d7d9a2" },
         { "from": "zapret-v72.13/binaries/windows-x86_64/WinDivert64.sys", "to": "zapret/WinDivert64.sys", "sha256": "8da085332782708d8767bcace5327a6ec7283c17cfb85e40b03cd2323a90ddc2" }
       ]
+    },
+    {
+      "id": "byedpi",
+      "version": "v0.17.3",
+      "license": "MIT",
+      "source": "https://github.com/hufrea/byedpi",
+      "archive": {
+        "url": "https://github.com/hufrea/byedpi/releases/download/v0.17.3/byedpi-17.3-x86_64-w64.zip",
+        "sha256": "70d2c94147193cb915f9c6eb5144b8d404dacbcfa90bda2383b6b211afafa456"
+      },
+      "files": [
+        { "from": "ciadpi.exe", "to": "byedpi/ciadpi.exe", "sha256": "eb53ceeeb981cc6735ac24bb1e51e725280b86630e80fdf19ddc4ee4a5b54ef4" }
+      ]
     }
   ],
   "fonts": [

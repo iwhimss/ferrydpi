@@ -51,7 +51,7 @@ public class WinwsArgumentBuilderTests
     [Fact]
     public void Every_catalog_strategy_builds_for_discord()
     {
-        foreach (var s in Catalog.All)
+        foreach (var s in Catalog.All.Where(s => s.Engine == ZapretEngine.EngineId))
         {
             var set = s.Protocol switch
             {

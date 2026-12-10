@@ -11,10 +11,14 @@
 
 .PARAMETER SkipEngines
   Fetch fonts only. Use on a development machine where antivirus blocks the engine archive.
+
+.PARAMETER Only
+  Fetch only these engine ids (for example -Only byedpi). Default: all engines in the lock file.
 #>
 [CmdletBinding()]
 param(
-    [switch]$SkipEngines
+    [switch]$SkipEngines,
+    [string[]]$Only
 )
 
 $ErrorActionPreference = 'Stop'
@@ -63,6 +67,7 @@ if ($SkipEngines) {
 
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 foreach ($engine in $lock.engines) {
+    if ($Only -and ($Only -notcontains $engine.id)) { continue }
     $engineDir = Join-Path $artifacts 'engines'
     $missing = $engine.files | Where-Object { -not (Test-Pinned (Join-Path $engineDir $_.to) $_.sha256) }
     if (-not $missing) {
@@ -72,6 +77,9 @@ foreach ($engine in $lock.engines) {
 
     $archive = Join-Path $download ([IO.Path]::GetFileName($engine.archive.url))
     Invoke-Download $engine.archive.url $archive
+    if ($engine.archive.sha256 -and -not (Test-Pinned $archive $engine.archive.sha256)) {
+        throw "Hash mismatch for the $($engine.id) archive. Refusing to extract it."
+    }
 
     try {
         $zip = [IO.Compression.ZipFile]::OpenRead($archive)

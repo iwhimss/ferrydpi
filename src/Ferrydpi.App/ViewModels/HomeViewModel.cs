@@ -220,6 +220,7 @@ public sealed partial class HomeViewModel : ObservableObject
             EngineErrorKind.ConflictDetected => (Loc.Format("Error_Conflict", s.EngineError.Detail), ErrorAction.Retry),
             EngineErrorKind.DriverLoadFailed or EngineErrorKind.AccessDenied => (Loc.Get("Error_Driver"), ErrorAction.CleanDriver),
             EngineErrorKind.CrashedRepeatedly => (Loc.Get("Error_Crashed"), ErrorAction.Retry),
+            EngineErrorKind.PortUnavailable => (Loc.Get("Error_Port"), ErrorAction.Retry),
             _ => (Loc.Get("Error_Engine"), ErrorAction.Report),
         },
     };

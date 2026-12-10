@@ -4,12 +4,25 @@ using CommunityToolkit.Mvvm.Input;
 using Ferrydpi.App.Services;
 using Ferrydpi.Core.Control;
 using Ferrydpi.Core.Settings;
+using Ferrydpi.Core.Strategies;
 
 namespace Ferrydpi.App.ViewModels;
 
 public sealed partial class AboutViewModel : ObservableObject
 {
+    private readonly StrategyCatalog _catalog;
+
+    public AboutViewModel(StrategyCatalog catalog)
+    {
+        _catalog = catalog;
+        catalog.Changed += (_, _) => HomeViewModel.OnUi(() => OnPropertyChanged(nameof(StrategyList)));
+    }
+
     public string Version => AppActions.Version;
+
+    /// <summary>"v2 (built-in)" or "v5 (raw.githubusercontent.com)".</summary>
+    public string StrategyList => Localization.Loc.Format("About_StrategyList", _catalog.ListVersion,
+        _catalog.Source == "built-in" ? Localization.Loc.Get("About_StrategyList_BuiltIn") : _catalog.Source);
 
     public string License { get; } = Embedded("Ferrydpi.App.LICENSE.txt");
 
@@ -65,6 +78,16 @@ public sealed partial class FirstRunViewModel : ObservableObject
         set
         {
             _settings.Update(s => s.AllowAsnLookup = value);
+            OnPropertyChanged();
+        }
+    }
+
+    public bool AllowStrategyUpdates
+    {
+        get => _settings.Current.AllowStrategyUpdates;
+        set
+        {
+            _settings.Update(s => s.AllowStrategyUpdates = value);
             OnPropertyChanged();
         }
     }

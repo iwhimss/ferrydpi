@@ -2,9 +2,11 @@ using System.Net.Http;
 using System.Windows;
 using Ferrydpi.App.Services;
 using Ferrydpi.App.ViewModels;
+using Ferrydpi.Core.Apps;
 using Ferrydpi.Core.Control;
 using Ferrydpi.Core.Diagnostics;
 using Ferrydpi.Core.Engines;
+using Ferrydpi.Core.Engines.ByeDpi;
 using Ferrydpi.Core.Engines.Zapret;
 using Ferrydpi.Core.Finder;
 using Ferrydpi.Core.Lifecycle;
@@ -14,6 +16,7 @@ using Ferrydpi.Core.Paths;
 using Ferrydpi.Core.Platform;
 using Ferrydpi.Core.Probes;
 using Ferrydpi.Core.Profiles;
+using Ferrydpi.Core.Security;
 using Ferrydpi.Core.Settings;
 using Ferrydpi.Core.Strategies;
 using Microsoft.Extensions.DependencyInjection;
@@ -39,8 +42,22 @@ internal static class Composition
             sp.GetRequiredService<IEngineProcessFactory>(),
             sp.GetRequiredService<ILogger<ZapretEngine>>()));
         services.AddSingleton<IEngine>(sp => sp.GetRequiredService<ZapretEngine>());
+        services.AddSingleton(sp => new ByeDpiEngine(
+            sp.GetRequiredService<EngineIntegrity>(),
+            sp.GetRequiredService<IEngineProcessFactory>(),
+            sp.GetRequiredService<ILogger<ByeDpiEngine>>()));
+        services.AddSingleton(sp => new DiscordLauncher(sp.GetRequiredService<ILogger<DiscordLauncher>>()));
         services.AddSingleton(sp => new StrategyCatalog(sp.GetRequiredService<ILogger<StrategyCatalog>>()));
         services.AddSingleton<ProfileStore>();
+        services.AddSingleton(_ => new SignatureVerifier());
+        services.AddSingleton(sp =>
+        {
+            var http = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
+            http.DefaultRequestHeaders.UserAgent.ParseAdd($"Ferrydpi/{AppActions.Version}");
+            return new RemoteStrategySource(http, sp.GetRequiredService<StrategyCatalog>(), sp.GetRequiredService<SignatureVerifier>(),
+                sp.GetRequiredService<SettingsStore>(), sp.GetRequiredService<AppPaths>().Cache("strategies.json"),
+                sp.GetRequiredService<ILogger<RemoteStrategySource>>());
+        });
         services.AddSingleton<OperatorCatalog>();
         services.AddSingleton(sp => new StrategyMemory(sp.GetRequiredService<AppPaths>().State("strategy-memory.json")));
         services.AddSingleton(sp =>
@@ -88,6 +105,7 @@ internal static class Composition
         services.GetRequiredService<ThemeManager>().Apply();
         var shell = services.GetRequiredService<ShellWindow>();
         app.MainWindow = shell;
+        services.GetRequiredService<RemoteStrategySource>().Start();
         services.GetRequiredService<LifecycleService>().Start();
         singleInstance.ActivationRequested += (_, _) => app.Dispatcher.Invoke(shell.BringToFront);
         singleInstance.StartListening();

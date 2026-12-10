@@ -17,7 +17,11 @@ public static class AtomicFile
         AllowTrailingCommas = true,
     };
 
-    public static void WriteAllText(string path, string content)
+    public static void WriteAllText(string path, string content) =>
+        WriteAllBytes(path, new UTF8Encoding(false).GetBytes(content));
+
+    /// <summary>Writes exact bytes (signed files must not be re-encoded) via a temp file and an atomic replace.</summary>
+    public static void WriteAllBytes(string path, ReadOnlySpan<byte> content)
     {
         var dir = Path.GetDirectoryName(path);
         if (!string.IsNullOrEmpty(dir))
@@ -27,10 +31,8 @@ public static class AtomicFile
 
         var temp = path + ".tmp";
         using (var stream = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
-        using (var writer = new StreamWriter(stream, new UTF8Encoding(false)))
         {
-            writer.Write(content);
-            writer.Flush();
+            stream.Write(content);
             stream.Flush(flushToDisk: true);
         }
 

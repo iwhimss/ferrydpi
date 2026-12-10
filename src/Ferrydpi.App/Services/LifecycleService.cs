@@ -9,6 +9,7 @@ using Ferrydpi.Core.Lifecycle;
 using Ferrydpi.Core.Network;
 using Ferrydpi.Core.Platform;
 using Ferrydpi.Core.Settings;
+using Ferrydpi.Core.Strategies;
 using Microsoft.Extensions.Logging;
 
 namespace Ferrydpi.App.Services;
@@ -27,6 +28,7 @@ public sealed class LifecycleService(
     StartupRecovery recovery,
     DialogService dialogs,
     AppActions actions,
+    StrategyCatalog catalog,
     ILogger<LifecycleService> logger) : IDisposable
 {
     private TrayIconService? _tray;
@@ -52,6 +54,7 @@ public sealed class LifecycleService(
         window.CloseRequested += OnCloseRequested;
         controller.StatusChanged += (_, s) => HomeViewModel.OnUi(() => OnStatus(s));
         shell.Home.OperatorResolved += (_, info) => OnOperator(info);
+        catalog.Changed += (_, _) => HomeViewModel.OnUi(OnCatalogChanged);
         Application.Current.SessionEnding += (_, e) =>
         {
             logger.LogInformation("Windows session ending ({Reason}); stopping the engine", e.ReasonSessionEnding);
@@ -146,6 +149,17 @@ public sealed class LifecycleService(
             logger.LogInformation("Network changed to another operator; the saved strategy was found on a different one");
             NotifyIfAway(Loc.Get("Notify_Operator_Title"), Loc.Format("Notify_Operator_Body", info.DisplayName), isError: false);
         }
+    }
+
+    /// <summary>A newer list may drop or deprecate the saved strategy; then the next Start searches again.</summary>
+    private void OnCatalogChanged()
+    {
+        if (!settings.Current.SelectedStrategies.TryGetValue(controller.Primary.Id, out var saved)) return;
+        var gone = saved.StrategyIds.Where(id => catalog.Find(id) is not { Deprecated: false }).ToList();
+        if (gone.Count == 0) return;
+
+        logger.LogInformation("Strategy list v{Version} no longer offers saved strategies {Ids}", catalog.ListVersion, gone);
+        NotifyIfAway(Loc.Get("Notify_ListChanged_Title"), Loc.Get("Notify_ListChanged_Body"), isError: false);
     }
 
     private void NotifyIfAway(string title, string body, bool isError)

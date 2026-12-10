@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Ferrydpi.Core.Common;
+using Ferrydpi.Core.Engines.ByeDpi;
 using Ferrydpi.Core.Engines.Zapret;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -61,7 +62,8 @@ public sealed class StrategyCatalog
                 if (strategy is null || string.IsNullOrWhiteSpace(strategy.Id)) throw new InvalidDataException("missing id");
                 if (!seen.Add(strategy.Id)) throw new InvalidDataException($"duplicate id {strategy.Id}");
                 if (strategy.Engine == ZapretEngine.EngineId) WinwsArgumentBuilder.Validated(strategy, strategy.Protocol);
-                else if (strategy.Args.Count == 0) throw new InvalidDataException("no arguments");
+                else if (strategy.Engine == ByeDpiEngine.EngineId) ByeDpiArgumentBuilder.Validated(strategy);
+                else throw new InvalidDataException($"unknown engine {strategy.Engine}");
             }
             catch (Exception ex) when (ex is JsonException or InvalidDataException or StrategyValidationException)
             {
@@ -81,10 +83,43 @@ public sealed class StrategyCatalog
         return accepted;
     }
 
-    /// <summary>Replaces the list. Used for the built-in list and for verified remote lists.</summary>
+    /// <summary>
+    /// Loads a verified list only if it is newer than the current one (no rollback to an older signed
+    /// list) and the app is new enough for it. Returns a reason when it is not loaded.
+    /// </summary>
+    public string? TryLoadNewer(string json, string source)
+    {
+        try
+        {
+            using (var doc = JsonDocument.Parse(json))
+            {
+                if (doc.RootElement.TryGetProperty("minAppVersion", out var min) && Version.TryParse(min.GetString(), out var minVersion) && minVersion > _appVersion)
+                {
+                    return $"list needs app {minVersion}";
+                }
+            }
+
+            var list = Parse(json, out var version);
+            if (version <= ListVersion) return $"list v{version} is not newer than v{ListVersion}";
+            if (list.Count == 0) return "list has no usable strategies";
+            Apply(list, version, source);
+            return null;
+        }
+        catch (Exception ex) when (ex is JsonException or InvalidDataException or KeyNotFoundException or InvalidOperationException)
+        {
+            return "invalid list: " + ex.Message;
+        }
+    }
+
+    /// <summary>Replaces the list. Used for the built-in list.</summary>
     public void Load(string json, string source)
     {
         var list = Parse(json, out var version);
+        Apply(list, version, source);
+    }
+
+    private void Apply(List<Strategy> list, int version, string source)
+    {
         _strategies = list;
         ListVersion = version;
         Source = source;

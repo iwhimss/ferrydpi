@@ -56,6 +56,12 @@
               <TextBlock Text="{loc:Str Settings_Asn_Help}" Style="{StaticResource Text.Help}" Margin="0,4,0,0" />
             </StackPanel>
           </CheckBox>
+          <CheckBox Style="{StaticResource Toggle}" Margin="0,16,0,0" IsChecked="{Binding AllowStrategyUpdates}" AutomationProperties.Name="{loc:Str Settings_StrategyUpdates}">
+            <StackPanel>
+              <TextBlock Text="{loc:Str Settings_StrategyUpdates}" Style="{StaticResource Text.Body}" />
+              <TextBlock Text="{loc:Str Settings_StrategyUpdates_Help}" Style="{StaticResource Text.Help}" Margin="0,4,0,0" />
+            </StackPanel>
+          </CheckBox>
         </StackPanel>
       </Border>
 

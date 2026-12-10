@@ -11,7 +11,8 @@ public class CatalogAndProfileTests
     public void Built_in_list_loads_with_all_protocols()
     {
         var catalog = new StrategyCatalog();
-        Assert.InRange(catalog.All.Count, 15, 25);
+        Assert.InRange(catalog.All.Count, 25, 40);
+        Assert.NotEmpty(catalog.For("byedpi", StrategyProtocol.TcpTls));
         Assert.NotEmpty(catalog.For("zapret", StrategyProtocol.TcpTls));
         Assert.NotEmpty(catalog.For("zapret", StrategyProtocol.UdpQuic));
         Assert.NotEmpty(catalog.For("zapret", StrategyProtocol.UdpVoice));

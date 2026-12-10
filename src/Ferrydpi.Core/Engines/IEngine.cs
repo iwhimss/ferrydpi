@@ -17,6 +17,7 @@ public enum EngineErrorKind
     InvalidArguments,
     ExitedEarly,
     CrashedRepeatedly,
+    PortUnavailable,
     Unknown,
 }
 

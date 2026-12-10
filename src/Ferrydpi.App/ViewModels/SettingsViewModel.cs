@@ -52,6 +52,16 @@ public sealed partial class SettingsViewModel : ObservableObject
         }
     }
 
+    public bool AllowStrategyUpdates
+    {
+        get => S.AllowStrategyUpdates;
+        set
+        {
+            _settings.Update(s => s.AllowStrategyUpdates = value);
+            OnPropertyChanged();
+        }
+    }
+
     public bool AllowAsnLookup
     {
         get => S.AllowAsnLookup;

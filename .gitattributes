@@ -16,3 +16,7 @@
 *.dll binary
 *.sys binary
 *.bin binary
+
+# Signed files: the signature covers exact bytes, so git must never rewrite them.
+strategies/strategies.json -text
+strategies/strategies.json.sig -text

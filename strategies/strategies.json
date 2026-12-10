@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "listVersion": 1,
-  "publishedAt": "2026-12-10T00:00:00Z",
+  "listVersion": 2,
+  "publishedAt": "2026-12-11T00:00:00Z",
   "minAppVersion": "0.1.0",
   "strategies": [
     {
@@ -335,6 +335,158 @@
         "en": "Voice fake + length"
       },
       "notes": "Discord voice: filtered by --filter-l7=discord,stun"
+    },
+    {
+      "id": "bd-split-sni-v1",
+      "engine": "byedpi",
+      "protocol": "tcpTls",
+      "args": [
+        "--split",
+        "1+s"
+      ],
+      "cost": 10,
+      "tags": [],
+      "minAppVersion": "0.2.0",
+      "name": {
+        "tr": "Güvenli: SNI'de bölme",
+        "en": "Safe: split at SNI"
+      },
+      "notes": "ByeDPI README, desync options"
+    },
+    {
+      "id": "bd-disorder-1-v1",
+      "engine": "byedpi",
+      "protocol": "tcpTls",
+      "args": [
+        "--disorder",
+        "1"
+      ],
+      "cost": 12,
+      "tags": [],
+      "minAppVersion": "0.2.0",
+      "name": {
+        "tr": "Güvenli: ters sıra (1)",
+        "en": "Safe: disorder (1)"
+      },
+      "notes": "ByeDPI README, desync options"
+    },
+    {
+      "id": "bd-tlsrec-sni-v1",
+      "engine": "byedpi",
+      "protocol": "tcpTls",
+      "args": [
+        "--tlsrec",
+        "1+s"
+      ],
+      "cost": 12,
+      "tags": [],
+      "minAppVersion": "0.2.0",
+      "name": {
+        "tr": "Güvenli: TLS kaydı bölme",
+        "en": "Safe: TLS record split"
+      },
+      "notes": "ByeDPI README, desync options"
+    },
+    {
+      "id": "bd-split-disorder-v1",
+      "engine": "byedpi",
+      "protocol": "tcpTls",
+      "args": [
+        "--split",
+        "1+s",
+        "--disorder",
+        "3+s"
+      ],
+      "cost": 16,
+      "tags": [],
+      "minAppVersion": "0.2.0",
+      "name": {
+        "tr": "Güvenli: bölme + ters sıra",
+        "en": "Safe: split + disorder"
+      },
+      "notes": "ByeDPI README, desync options"
+    },
+    {
+      "id": "bd-oob-sni-v1",
+      "engine": "byedpi",
+      "protocol": "tcpTls",
+      "args": [
+        "--oob",
+        "1+s"
+      ],
+      "cost": 18,
+      "tags": [],
+      "minAppVersion": "0.2.0",
+      "name": {
+        "tr": "Güvenli: OOB bölme",
+        "en": "Safe: OOB split"
+      },
+      "notes": "ByeDPI README, desync options"
+    },
+    {
+      "id": "bd-fake-ttl-v1",
+      "engine": "byedpi",
+      "protocol": "tcpTls",
+      "args": [
+        "--fake",
+        "-1",
+        "--ttl",
+        "8",
+        "--split",
+        "1+s"
+      ],
+      "cost": 24,
+      "tags": [],
+      "minAppVersion": "0.2.0",
+      "name": {
+        "tr": "Güvenli: sahte paket (TTL 8)",
+        "en": "Safe: fake packet (TTL 8)"
+      },
+      "notes": "ByeDPI README, desync options"
+    },
+    {
+      "id": "bd-tlsrec-disorder-v1",
+      "engine": "byedpi",
+      "protocol": "tcpTls",
+      "args": [
+        "--tlsrec",
+        "1+s",
+        "--disorder",
+        "1"
+      ],
+      "cost": 20,
+      "tags": [],
+      "minAppVersion": "0.2.0",
+      "name": {
+        "tr": "Güvenli: TLS kaydı + ters sıra",
+        "en": "Safe: TLS record + disorder"
+      },
+      "notes": "ByeDPI README, desync options"
+    },
+    {
+      "id": "bd-auto-v1",
+      "engine": "byedpi",
+      "protocol": "tcpTls",
+      "args": [
+        "--split",
+        "1+s",
+        "--auto",
+        "torst,ssl_err",
+        "--disorder",
+        "1",
+        "--auto",
+        "none",
+        "--tlsrec",
+        "1+s"
+      ],
+      "cost": 30,
+      "tags": [],
+      "minAppVersion": "0.2.0",
+      "name": {
+        "tr": "Güvenli: otomatik geçiş",
+        "en": "Safe: automatic fallback"
+      },
+      "notes": "ByeDPI --auto groups: try next params on reset or TLS error"
     }
   ]
 }

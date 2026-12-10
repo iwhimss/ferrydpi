@@ -168,7 +168,7 @@ Ayrıntılar log'a yazıldı. Ayarlar'dan bir tanı raporu oluşturup GitHub'dak
   <data name="FirstRun_1_Does" xml:space="preserve"><value>Ferrydpi, bilgisayarının Discord'a giden trafiğinin görünüşünü değiştirir; böylece operatörünün filtresi onu geçirir. Yalnızca bu bilgisayarda çalışır.</value></data>
   <data name="FirstRun_1_DoesNot" xml:space="preserve"><value>VPN değildir: trafiğin başka bir sunucudan geçmez ve IP adresin değişmez.</value></data>
   <data name="FirstRun_2_Title" xml:space="preserve"><value>Gizliliğin</value></data>
-  <data name="FirstRun_2_Body" xml:space="preserve"><value>Ferrydpi telemetri göndermez. Yalnızca stratejileri test etmek için Discord'a ve izin verirsen operatörünü öğrenmek için RIPEstat'a bağlanır.</value></data>
+  <data name="FirstRun_2_Body" xml:space="preserve"><value>Ferrydpi telemetri göndermez. Stratejileri test etmek için Discord'a, imzalı strateji listesi güncellemeleri için GitHub'a ve izin verirsen operatörünü öğrenmek için RIPEstat'a bağlanır. İkisini de burada ya da sonra Ayarlar'dan kapatabilirsin.</value></data>
   <data name="FirstRun_3_Title" xml:space="preserve"><value>Antivirüs ve oyunlar</value></data>
   <data name="FirstRun_3_Antivirus" xml:space="preserve"><value>Bazı antivirüs programları, ağ paketlerini değiştirebildiği için WinDivert sürücüsünü işaretler. Ferrydpi resmi, imzalı sürücüyü kullanır ve antivirüsünü asla kapatmaz.</value></data>
   <data name="FirstRun_3_AntiCheat" xml:space="preserve"><value>Bazı hile önleme sistemleri (ör. Vanguard ya da FACEIT) paket sürücüsü yanında çalışmayı reddedebilir. Bu oyunları oynamadan önce Ferrydpi'yi durdur.</value></data>
@@ -190,4 +190,11 @@ Ayrıntılar log'a yazıldı. Ayarlar'dan bir tanı raporu oluşturup GitHub'dak
   <data name="Recovery_Stopped" xml:space="preserve"><value>Arkada kalan bir motor işlemi durduruldu.</value></data>
   <data name="Recovery_Unstoppable" xml:space="preserve"><value>Geçen seferden kalan bir motor işlemi hâlâ çalışıyor; durdurmak için yönetici izni gerekiyor.</value></data>
   <data name="Recovery_Driver" xml:space="preserve"><value>WinDivert sürücüsü hâlâ yüklü ama onu kullanan bir program yok. Temizlemek sürücü servisini kaldırır; bir sonraki Başlat'ta yeniden kurulur.</value></data>
+  <data name="Error_Port" xml:space="preserve"><value>Güvenli mod için boş yerel port bulunamadı. Diğer proxy programlarını kapatıp tekrar dene.</value></data>
+  <data name="Settings_StrategyUpdates" xml:space="preserve"><value>Strateji listesini güncelle</value></data>
+  <data name="Settings_StrategyUpdates_Help" xml:space="preserve"><value>Ferrydpi 12 saatte bir imzalı strateji listesini GitHub'dan (ya da jsDelivr yansısından) indirir. İmzası tutmayan listeler yok sayılır.</value></data>
+  <data name="About_StrategyList" xml:space="preserve"><value>Strateji listesi v{0} ({1})</value></data>
+  <data name="About_StrategyList_BuiltIn" xml:space="preserve"><value>yerleşik</value></data>
+  <data name="Notify_ListChanged_Title" xml:space="preserve"><value>Strateji listesi güncellendi</value></data>
+  <data name="Notify_ListChanged_Body" xml:space="preserve"><value>Kayıtlı stratejin listeden kaldırıldı. Bir sonraki Başlat'ta Ferrydpi yeniden arayacak.</value></data>
 </root>

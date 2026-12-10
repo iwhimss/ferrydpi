@@ -1,7 +1,7 @@
 # Faz 3 — Çift motorlu bulucu, güvenli mod, sürüm sonu
 
 **Sürüm:** v0.2.0
-**Durum:** Bekliyor
+**Durum:** Devam ediyor
 
 ## Amaç
 Strateji bulucu iki motoru da dener ve sonucu motorla birlikte kaydeder. zapret başlatılamadığında (sürücü yüklenemedi, anti-cheat çakışması) uygulama güvenli modu kendiliğinden önerir.

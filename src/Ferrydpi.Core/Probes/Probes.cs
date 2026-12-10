@@ -24,8 +24,31 @@ public sealed class ProbeContext
 {
     public TimeSpan Timeout { get; init; } = TimeSpan.FromSeconds(5);
 
-    /// <summary>Set when the engine is a local proxy (ByeDPI). Null means direct connections.</summary>
-    public IWebProxy? Proxy { get; init; }
+    /// <summary>Local SOCKS5 proxy (ByeDPI). Null means direct connections.</summary>
+    public IPEndPoint? Socks5 { get; init; }
+
+    public IWebProxy? Proxy => Socks5 is null ? null : new WebProxy($"socks5://{Socks5}");
+
+    /// <summary>Opens a TCP stream to host:port, through the SOCKS5 proxy when one is set.</summary>
+    public async Task<Stream> ConnectAsync(string host, int port, CancellationToken cancellationToken)
+    {
+        if (Socks5 is null)
+        {
+            var direct = new TcpClient();
+            try
+            {
+                await direct.ConnectAsync(host, port, cancellationToken).ConfigureAwait(false);
+                return new OwnedNetworkStream(direct);
+            }
+            catch
+            {
+                direct.Dispose();
+                throw;
+            }
+        }
+
+        return await Socks5Client.ConnectAsync(Socks5, host, port, cancellationToken).ConfigureAwait(false);
+    }
 }
 
 public interface IProbe
@@ -104,9 +127,8 @@ public sealed class TlsProbe : IProbe
     private static Task<ProbeResult> One(string host, ProbeContext context, CancellationToken ct) =>
         ProbeRunner.Run(ProbeKind.Tls, host, context, ct, async token =>
         {
-            using var client = new TcpClient();
-            await client.ConnectAsync(host, 443, token).ConfigureAwait(false);
-            await using var ssl = new SslStream(client.GetStream(), false);
+            await using var stream = await context.ConnectAsync(host, 443, token).ConfigureAwait(false);
+            await using var ssl = new SslStream(stream, false);
             await ssl.AuthenticateAsClientAsync(new SslClientAuthenticationOptions { TargetHost = host }, token).ConfigureAwait(false);
             return (ProbeOutcome.Passed, "ok");
         });

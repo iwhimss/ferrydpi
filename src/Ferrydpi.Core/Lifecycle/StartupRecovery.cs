@@ -1,14 +1,9 @@
 using System.Diagnostics;
-using System.Runtime.InteropServices;
-using System.Text;
 using Ferrydpi.Core.Platform;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Ferrydpi.Core.Lifecycle;
-
-/// <summary>A running process with its image path, when Windows lets us read it.</summary>
-public sealed record RunningProcess(int Pid, string Name, string? ImagePath);
 
 public sealed record RecoveryReport(
     bool PreviousRunWasUnclean,
@@ -44,7 +39,7 @@ public sealed class StartupRecovery
         _enginesDirectory = Path.GetFullPath(enginesDirectory).TrimEnd('\\') + "\\";
         _driverState = driverState;
         _logger = (ILogger?)logger ?? NullLogger.Instance;
-        _processes = processes ?? ListProcesses;
+        _processes = processes ?? ProcessList.Snapshot;
         _stop = stop ?? StopProcess;
     }
 
@@ -96,17 +91,6 @@ public sealed class StartupRecovery
         }
     }
 
-    private static IEnumerable<RunningProcess> ListProcesses()
-    {
-        foreach (var p in Process.GetProcesses())
-        {
-            using (p)
-            {
-                yield return new RunningProcess(p.Id, p.ProcessName, ImagePathOf(p.Id));
-            }
-        }
-    }
-
     private bool StopProcess(int pid)
     {
         try
@@ -125,30 +109,4 @@ public sealed class StartupRecovery
             return false;
         }
     }
-
-    private static string? ImagePathOf(int pid)
-    {
-        const uint queryLimitedInformation = 0x1000;
-        var handle = OpenProcess(queryLimitedInformation, false, pid);
-        if (handle == IntPtr.Zero) return null;
-        try
-        {
-            var buffer = new StringBuilder(1024);
-            var size = buffer.Capacity;
-            return QueryFullProcessImageName(handle, 0, buffer, ref size) ? buffer.ToString(0, size) : null;
-        }
-        finally
-        {
-            CloseHandle(handle);
-        }
-    }
-
-    [DllImport("kernel32.dll", SetLastError = true)]
-    private static extern IntPtr OpenProcess(uint access, bool inherit, int pid);
-
-    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
-    private static extern bool QueryFullProcessImageName(IntPtr process, int flags, StringBuilder name, ref int size);
-
-    [DllImport("kernel32.dll")]
-    private static extern bool CloseHandle(IntPtr handle);
 }

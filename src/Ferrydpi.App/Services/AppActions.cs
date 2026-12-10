@@ -11,6 +11,7 @@ using Ferrydpi.Core.Network;
 using Ferrydpi.Core.Paths;
 using Ferrydpi.Core.Platform;
 using Ferrydpi.Core.Settings;
+using Ferrydpi.Core.Strategies;
 using Microsoft.Extensions.Logging;
 using Microsoft.Win32;
 
@@ -23,6 +24,7 @@ public sealed class AppActions(
     WinDivertService driver,
     DiagnosticReportBuilder reports,
     EngineIntegrity integrity,
+    StrategyCatalog catalog,
     ConflictDetector conflicts,
     AsnResolver asn,
     SettingsStore settings,
@@ -149,6 +151,7 @@ public sealed class AppActions(
             new("Portable", paths.IsPortable.ToString()),
             new("Elevated", Elevation.IsElevated.ToString()),
             new("Operator", asn.Current is { } a ? $"{a.DisplayName} (AS{a.Asn})" : "unknown"),
+            new("Strategy list", $"v{catalog.ListVersion} ({catalog.Source})"),
             new("Strategy", s.SelectedStrategies.TryGetValue("discord", out var sel) ? string.Join(", ", sel.StrategyIds) : "none"),
             new("Connection", controller.Status.State + " " + controller.Status.Problem),
             new("Engine", $"{controller.Engine.State} {controller.Engine.LastError.Kind}"),
