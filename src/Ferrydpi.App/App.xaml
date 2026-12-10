@@ -3,6 +3,15 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              ShutdownMode="OnExplicitShutdown">
   <Application.Resources>
-    <ResourceDictionary />
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <!-- Index 0 is the token dictionary; ThemeManager swaps it for light/dark. -->
+        <ResourceDictionary Source="Theme/Tokens.Light.xaml" />
+        <ResourceDictionary Source="Theme/Typography.xaml" />
+        <ResourceDictionary Source="Theme/Icons.xaml" />
+        <ResourceDictionary Source="Theme/Motion.xaml" />
+        <ResourceDictionary Source="Theme/Controls.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
   </Application.Resources>
 </Application>

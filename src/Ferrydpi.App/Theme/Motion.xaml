@@ -1,0 +1,11 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Ease family from docs/DESIGN.md. Overshooting curves use BackEase (KeySpline cannot leave 0..1).
+       Named motions themselves live in Motion/Motion.cs so durations stay in one place. -->
+  <QuinticEase x:Key="Ease.Out" EasingMode="EaseOut" />
+  <CubicEase x:Key="Ease.In" EasingMode="EaseIn" />
+  <BackEase x:Key="Ease.Spring" EasingMode="EaseOut" Amplitude="0.4" />
+  <BackEase x:Key="Ease.Dock" EasingMode="EaseOut" Amplitude="0.25" />
+  <SineEase x:Key="Ease.Sway" EasingMode="EaseInOut" />
+  <Duration x:Key="Duration.Hover">0:0:0.15</Duration>
+</ResourceDictionary>

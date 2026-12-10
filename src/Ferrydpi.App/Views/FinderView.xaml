@@ -1,0 +1,112 @@
+<UserControl x:Class="Ferrydpi.App.Views.FinderView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:Ferrydpi.App.Controls"
+             xmlns:m="clr-namespace:Ferrydpi.App.Motion"
+             xmlns:loc="clr-namespace:Ferrydpi.App.Localization">
+  <UserControl.Resources>
+    <BooleanToVisibilityConverter x:Key="Vis" />
+    <DataTemplate x:Key="TestRow">
+      <StackPanel Orientation="Horizontal">
+        <c:IconView Size="16" Icon="{Binding Icon}" Foreground="{Binding Brush}" Margin="0,0,8,0" VerticalAlignment="Center" />
+        <m:SwapText Text="{Binding Text}" TextStyle="{StaticResource Text.Body}" Height="21" MinWidth="160" VerticalAlignment="Center" />
+      </StackPanel>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+    <StackPanel MaxWidth="720" Margin="32,24,32,32">
+      <TextBlock Text="{loc:Str Nav_Finder}" Style="{StaticResource Text.Page}" />
+      <TextBlock Text="{loc:Str Finder_Intro}" Style="{StaticResource Text.Help}" Margin="0,8,0,0" />
+
+      <Border Style="{StaticResource Card}" Margin="0,24,0,0" m:Motion.FloatRise="0">
+        <StackPanel>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+              <TextBlock Text="{loc:Str Finder_Tried}" Style="{StaticResource Text.Label}" Foreground="{DynamicResource Brush.TextSecondary}" />
+              <m:SwapText Text="{Binding Counter}" TextStyle="{StaticResource Text.Page}" Height="30" Margin="0,4,0,0" HorizontalAlignment="Left" MinWidth="120" />
+              <TextBlock Text="{Binding TimeText}" Style="{StaticResource Text.Help}" Margin="0,4,0,0" />
+            </StackPanel>
+            <Button Grid.Column="1" Style="{StaticResource Button.Primary}" VerticalAlignment="Top" MinWidth="180"
+                    Command="{Binding PrimaryCommand}" c:Ui.Icon="{StaticResource Icon.Radar}" c:Ui.IsBusy="{Binding IsSearching}"
+                    AutomationProperties.Name="{Binding PrimaryLabel}">
+              <m:SwapText Text="{Binding PrimaryLabel}" TextStyle="{StaticResource Text.Button}" Foreground="{DynamicResource Brush.OnPrimary}" Height="21" MinWidth="100" />
+            </Button>
+          </Grid>
+
+          <Border Style="{StaticResource Panel.Inner}" Margin="0,16,0,0">
+            <StackPanel>
+              <TextBlock Text="{Binding Summary}" Style="{StaticResource Text.Body}" />
+              <TextBlock Text="{Binding ActiveStrategy}" Style="{StaticResource Text.Mono}" Foreground="{DynamicResource Brush.TextSecondary}" Margin="0,4,0,0" />
+            </StackPanel>
+          </Border>
+
+          <Grid Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="140" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="32" />
+              <RowDefinition Height="32" />
+              <RowDefinition Height="32" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="{loc:Str Finder_Test_Web}" Style="{StaticResource Text.Help}" VerticalAlignment="Center" />
+            <ContentPresenter Grid.Column="1" Content="{Binding Web}" ContentTemplate="{StaticResource TestRow}" VerticalAlignment="Center" />
+            <TextBlock Grid.Row="1" Text="{loc:Str Finder_Test_Gateway}" Style="{StaticResource Text.Help}" VerticalAlignment="Center" />
+            <ContentPresenter Grid.Row="1" Grid.Column="1" Content="{Binding Gateway}" ContentTemplate="{StaticResource TestRow}" VerticalAlignment="Center" />
+            <TextBlock Grid.Row="2" Text="{loc:Str Finder_Test_Voice}" Style="{StaticResource Text.Help}" VerticalAlignment="Center" />
+            <ContentPresenter Grid.Row="2" Grid.Column="1" Content="{Binding Voice}" ContentTemplate="{StaticResource TestRow}" VerticalAlignment="Center" />
+          </Grid>
+
+          <Button Style="{StaticResource Button.Secondary}" HorizontalAlignment="Left" Margin="0,16,0,0" Content="{loc:Str Finder_Better}"
+                  Command="{Binding SearchBetterCommand}" c:Ui.Icon="{StaticResource Icon.Refresh}"
+                  Visibility="{Binding HasResult, Converter={StaticResource Vis}}" IsEnabled="{Binding IsSearching, Converter={x:Static c:Invert.Instance}}" />
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource Card}" Margin="0,24,0,0" m:Motion.FloatRise="1">
+        <StackPanel>
+          <TextBlock Text="{loc:Str Finder_TriedList}" Style="{StaticResource Text.CardTitle}" />
+          <TextBlock Text="{loc:Str Finder_Empty}" Margin="0,8,0,0">
+            <TextBlock.Style>
+              <Style TargetType="TextBlock" BasedOn="{StaticResource Text.Help}">
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding Tried.Count}" Value="0">
+                    <Setter Property="Visibility" Value="Visible" />
+                  </DataTrigger>
+                </Style.Triggers>
+                <Setter Property="Visibility" Value="Collapsed" />
+              </Style>
+            </TextBlock.Style>
+          </TextBlock>
+          <ItemsControl ItemsSource="{Binding Tried}" Margin="0,8,0,0" Focusable="False">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Grid Height="36" m:Motion.FloatRise="0">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="64" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Name}" Style="{StaticResource Text.Body}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <c:IconView Size="16" Icon="{Binding Result.Icon}" Foreground="{Binding Result.Brush}" Margin="0,0,8,0" />
+                    <TextBlock Text="{Binding Result.Text}" Style="{StaticResource Text.Label}" VerticalAlignment="Center" />
+                  </StackPanel>
+                  <TextBlock Grid.Column="2" Text="{Binding Duration}" Style="{StaticResource Text.Mono}" Foreground="{DynamicResource Brush.TextSecondary}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

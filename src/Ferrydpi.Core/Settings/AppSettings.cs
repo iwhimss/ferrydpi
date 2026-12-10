@@ -50,5 +50,5 @@ public sealed class SelectedStrategy
 
     public DateTimeOffset SelectedAt { get; set; }
 
-    public int? Asn { get; set; }
+    public string? Asn { get; set; }
 }

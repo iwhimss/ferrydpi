@@ -14,3 +14,157 @@ Error_Unexpected_Title	Something went wrong	Bir şeyler ters gitti
 Error_Unexpected_Body	Ferrydpi hit an unexpected error: {0}\n\nThe details were written to the log. You can create a diagnostic report from Settings and attach it to a GitHub issue.	Ferrydpi beklenmedik bir hatayla karşılaştı: {0}\n\nAyrıntılar log'a yazıldı. Ayarlar'dan bir tanı raporu oluşturup GitHub'daki sorun bildirimine ekleyebilirsin.
 Elevation_Title	Administrator rights needed	Yönetici izni gerekiyor
 Elevation_Body	Ferrydpi needs administrator rights to start the packet engine. Restart it as administrator?	Ferrydpi'nin paket motorunu başlatabilmesi için yönetici izni gerekiyor. Yönetici olarak yeniden başlatılsın mı?
+Elevation_Restart	Restart as administrator	Yönetici olarak yeniden başlat
+Window_Minimize	Minimize	Simge durumuna küçült
+Window_Maximize	Maximize	Büyüt
+Window_Close	Close	Kapat
+Nav_Label	Sections	Bölümler
+Nav_Home	Home	Ana ekran
+Nav_Finder	Strategy finder	Strateji bulucu
+Nav_Logs	Logs	Loglar
+Nav_Settings	Settings	Ayarlar
+Nav_About	About	Hakkında
+Scene_Stopped	The ferry is waiting at the pier. Ferrydpi is stopped.	Feribot iskelede bekliyor. Ferrydpi durdu.
+Scene_Searching	The ferry is looking for a way across. Searching for a strategy.	Feribot geçiş yolunu arıyor. Strateji aranıyor.
+Scene_Connected	The ferry has docked on the other side. Connected.	Feribot karşı kıyıya yanaştı. Bağlandı.
+Scene_Error	The ferry returned to the pier. Something went wrong.	Feribot iskeleye geri döndü. Bir sorun var.
+Home_Stopped	Stopped	Durdu
+Home_Stopped_Detail	Press Start to unblock Discord with your saved strategy.	Kayıtlı stratejinle Discord'u açmak için Başlat'a bas.
+Home_FirstStart_Detail	Press Start. Ferrydpi will find a strategy that works on your connection.	Başlat'a bas. Ferrydpi bağlantında çalışan bir strateji bulacak.
+Home_Searching	Searching for a strategy…	Strateji aranıyor…
+Home_Searching_Start	Checking your connection first.	Önce bağlantın kontrol ediliyor.
+Home_Searching_Detail	Trying strategy {0} of {1}.	{1} stratejiden {0}. deneniyor.
+Home_Starting	Starting…	Başlatılıyor…
+Home_Connected	Connected	Bağlandı
+Home_Connected_Detail	Discord is reachable. You can keep Ferrydpi running in the background.	Discord'a erişiliyor. Ferrydpi arka planda çalışmaya devam edebilir.
+Home_Partial_Detail	Only part of Discord works with the best strategy found. Try "Search for a better one" in the strategy finder.	Bulunan en iyi strateji Discord'un yalnızca bir kısmını açıyor. Strateji bulucuda "Daha iyisini ara"yı dene.
+Home_Error	Error	Hata
+Home_NoBlock	No block found	Engel yok
+Home_NoBlock_Detail	Discord already works without an engine on this connection. Voice may still be blocked.	Bu bağlantıda Discord motor olmadan zaten açılıyor. Ses yine de engelli olabilir.
+Home_StartAnyway	Start anyway for voice	Ses için yine de başlat
+Home_Start	Start	Başlat
+Home_Stop	Stop	Durdur
+Home_Cancel	Cancel search	Aramayı iptal et
+Home_Operator	Provider: {0}	Operatör: {0}
+Home_Operator_Unknown	Provider: unknown	Operatör: bilinmiyor
+Home_Profile_Desc	Messages, voice and media	Mesajlar, ses ve medya
+Status_Messages_Off	Messages: off	Mesajlar: kapalı
+Status_Messages_Testing	Messages: testing	Mesajlar: test ediliyor
+Status_Messages_Ok	Messages work	Mesajlar çalışıyor
+Status_Messages_Open	Messages open	Mesajlar açık
+Status_Messages_Partial	Messages: partly	Mesajlar: kısmen
+Status_Messages_Fail	Messages blocked	Mesajlar engelli
+Status_Voice_Off	Voice: off	Ses: kapalı
+Status_Voice_Waiting	Voice: waiting	Ses: bekliyor
+Status_Voice_Ok	Voice works	Ses çalışıyor
+Status_Voice_Fail	Voice does not work	Ses çalışmıyor
+Status_Voice_Unverified	Voice: confirm in Discord	Ses: Discord'da onayla
+Voice_Question_Title	Does voice work?	Ses çalışıyor mu?
+Voice_Question_Body	Voice cannot be tested without signing in. Join a voice channel in Discord and tell us.	Ses, oturum açmadan test edilemiyor. Discord'da bir sesli kanala gir ve bize söyle.
+Voice_Works	It works	Çalışıyor
+Voice_Fails	Try another	Başkasını dene
+Action_Retry	Try again	Tekrar dene
+Action_Research	Search again	Yeniden ara
+Action_RestartElevated	Restart as administrator	Yönetici olarak yeniden başlat
+Action_CleanDriver	Clean driver	Sürücüyü temizle
+Action_Report	Create diagnostic report	Tanı raporu oluştur
+Error_Stale	The saved strategy no longer works on this connection.	Kayıtlı strateji bu bağlantıda artık çalışmıyor.
+Error_NothingWorked	No strategy opened Discord on this connection. A diagnostic report helps us add one that works.	Hiçbir strateji bu bağlantıda Discord'u açmadı. Tanı raporu, çalışan bir strateji eklememize yardım eder.
+Error_NotElevated	The packet engine needs administrator rights.	Paket motoru yönetici izni gerektiriyor.
+Error_Integrity	Engine files are missing or changed. Antivirus software may have quarantined them. Ferrydpi never turns antivirus off.	Motor dosyaları eksik ya da değişmiş. Antivirüs karantinaya almış olabilir. Ferrydpi antivirüsü asla kapatmaz.
+Error_Conflict	Another DPI tool is running: {0}. Close it, then try again.	Başka bir DPI aracı çalışıyor: {0}. Onu kapatıp tekrar dene.
+Error_Driver	The WinDivert driver could not be loaded. Cleaning the driver usually fixes this.	WinDivert sürücüsü yüklenemedi. Sürücüyü temizlemek genelde bunu çözer.
+Error_Crashed	The engine stopped unexpectedly twice.	Motor iki kez beklenmedik şekilde durdu.
+Error_Engine	The engine could not start. The log has the details.	Motor başlatılamadı. Ayrıntılar log'da.
+Finder_Intro	Ferrydpi tries strategies on your own connection, lightest first, and keeps the first one that opens Discord.	Ferrydpi stratejileri kendi bağlantında, en hafiften başlayarak dener ve Discord'u açan ilkini seçer.
+Finder_Start	Start search	Aramayı başlat
+Finder_Cancel	Cancel	İptal
+Finder_Better	Search for a better one	Daha iyisini ara
+Finder_Tried	Tried	Denenen
+Finder_TriedList	Tried strategies	Denenen stratejiler
+Finder_Empty	Nothing tried yet. Start a search to see results here.	Henüz bir şey denenmedi. Sonuçları görmek için aramayı başlat.
+Finder_Baseline	Checking your connection without an engine…	Bağlantın motor olmadan kontrol ediliyor…
+Finder_Trying	Trying strategy	Strateji deneniyor
+Finder_Time	Elapsed {0}	Geçen süre {0}
+Finder_Time_Remaining	Elapsed {0}, about {1} left	Geçen süre {0}, yaklaşık {1} kaldı
+Finder_Passed	Passed	Geçti
+Finder_PassedSome	{0} of {1} passed	{1} testten {0} geçti
+Finder_Failed	Failed	Kaldı
+Finder_Test_Web	Web	Web
+Finder_Test_Gateway	Gateway	Gateway
+Finder_Test_Voice	Voice	Ses
+Finder_Test_Waiting	Waiting	Bekliyor
+Finder_Test_None	Not tested	Test edilmedi
+Finder_Test_Pass	Passed	Geçti
+Finder_Test_Fail	Failed ({0})	Kaldı ({0})
+Finder_Outcome_Found	Found a strategy that opens Discord.	Discord'u açan bir strateji bulundu.
+Finder_Outcome_Partial	The best strategy opens Discord only partly.	En iyi strateji Discord'u yalnızca kısmen açıyor.
+Finder_Outcome_NoBlock	No block on this connection.	Bu bağlantıda engel yok.
+Finder_Outcome_NothingWorked	No strategy worked.	Hiçbir strateji çalışmadı.
+Finder_Outcome_EngineFailed	The engine could not run. See the home screen.	Motor çalışamadı. Ana ekrana bak.
+Finder_Outcome_Cancelled	Search cancelled.	Arama iptal edildi.
+Reason_timeout	timed out	zaman aşımı
+Reason_reset	connection reset	bağlantı sıfırlandı
+Reason_tls	TLS error	TLS hatası
+Reason_dns	name not resolved	ad çözülemedi
+Reason_refused	refused	reddedildi
+Reason_no-hello	no answer	cevap yok
+Reason_unexpected-body	unexpected page	beklenmeyen sayfa
+Logs_All	All	Tümü
+Logs_Info	Info	Bilgi
+Logs_Warning	Warnings	Uyarılar
+Logs_Error	Errors	Hatalar
+Logs_Search	Search logs	Loglarda ara
+Logs_OpenFolder	Open folder	Klasörü aç
+Settings_Appearance	Appearance	Görünüm
+Settings_Language	Language	Dil
+Settings_Theme	Theme	Tema
+Settings_FollowWindows	Follow Windows	Windows'u izle
+Settings_Light	Light	Açık
+Settings_Dark	Dark	Koyu
+Settings_Close	When the window is closed	Pencere kapatılınca
+Settings_Close_Help	Keeping Ferrydpi in the tray keeps Discord open.	Ferrydpi tepside kalırsa Discord açık kalır.
+Settings_Close_Tray	Keep running in the tray	Tepside çalışmaya devam et
+Settings_Close_Exit	Exit Ferrydpi	Ferrydpi'den çık
+Settings_Privacy	Privacy and external requests	Gizlilik ve dış istekler
+Settings_Privacy_Help	Ferrydpi sends no telemetry. Each request below can be turned off.	Ferrydpi telemetri göndermez. Aşağıdaki her istek kapatılabilir.
+Settings_Asn	Detect my internet provider	İnternet operatörümü algıla
+Settings_Asn_Help	Asks RIPEstat (RIPE NCC) which network you are on, so strategies that work for your provider are tried first. Your IP address goes to RIPEstat but is never stored by Ferrydpi.	RIPEstat'a (RIPE NCC) hangi ağda olduğun sorulur; böylece operatöründe çalışan stratejiler önce denenir. IP adresin RIPEstat'a gider ama Ferrydpi onu hiçbir yerde saklamaz.
+Settings_Troubleshoot	Troubleshooting	Sorun giderme
+Settings_Report	Create diagnostic report	Tanı raporu oluştur
+Settings_Report_Help	A zip with logs and test results. Your user name, computer name and IP address are removed.	Loglar ve test sonuçlarını içeren bir zip. Kullanıcı adın, bilgisayar adın ve IP adresin çıkarılır.
+Settings_Driver	Clean driver	Sürücüyü temizle
+Settings_Driver_Help	Stops the engine and removes the WinDivert driver service. Use it if the engine fails to start.	Motoru durdurur ve WinDivert sürücü servisini kaldırır. Motor başlamıyorsa kullan.
+Settings_Data	Open data folder	Veri klasörünü aç
+Settings_Data_Help	Settings, logs and saved strategies are stored here:	Ayarlar, loglar ve kayıtlı stratejiler burada:
+Driver_Clean_Title	Clean the WinDivert driver?	WinDivert sürücüsü temizlensin mi?
+Driver_Clean_Body	Ferrydpi will stop its engine and remove the WinDivert driver service. It is installed again the next time you press Start.	Ferrydpi motorunu durduracak ve WinDivert sürücü servisini kaldıracak. Bir sonraki Başlat'ta yeniden kurulur.
+Driver_Clean_InUse	These programs may also use WinDivert and stop working: {0}	Şu programlar da WinDivert kullanıyor olabilir ve çalışmayı bırakabilir: {0}
+Driver_Clean_Confirm	Clean driver	Sürücüyü temizle
+Driver_Clean_Done_Title	Driver cleaned	Sürücü temizlendi
+Driver_Clean_Done_Body	The WinDivert driver service was removed.	WinDivert sürücü servisi kaldırıldı.
+Driver_Clean_Failed_Title	Driver could not be removed	Sürücü kaldırılamadı
+Driver_Clean_Failed_Body	Another program may be using it. Close other DPI or firewall tools and try again, or restart Windows.	Başka bir program kullanıyor olabilir. Diğer DPI ya da güvenlik duvarı araçlarını kapatıp tekrar dene veya Windows'u yeniden başlat.
+Report_Title	Create a diagnostic report?	Tanı raporu oluşturulsun mu?
+Report_Body	The zip will contain these files. Personal data is masked. Nothing is uploaded; you decide where to share it.	Zip şu dosyaları içerecek. Kişisel bilgiler maskelenir. Hiçbir şey yüklenmez; nerede paylaşacağına sen karar verirsin.
+Report_Choose	Choose where to save	Kaydedilecek yeri seç
+Report_Done_Title	Report saved	Rapor kaydedildi
+Report_Done_Body	You can attach the zip to a GitHub issue so we can help.	Yardım edebilmemiz için zip'i bir GitHub sorun bildirimine ekleyebilirsin.
+Report_OpenIssue	Report on GitHub	GitHub'da sorun bildir
+Report_Failed_Title	Report could not be saved	Rapor kaydedilemedi
+Report_Failed_Body	Choose another folder and try again.	Başka bir klasör seçip tekrar dene.
+About_Desc	Ferrydpi unblocks Discord and other sites using the zapret and ByeDPI engines. It finds a working strategy on your own connection.	Ferrydpi, zapret ve ByeDPI motorlarıyla Discord'u ve diğer siteleri açar. Çalışan stratejiyi kendi bağlantında bulur.
+About_Privacy	No telemetry. No accounts. Every external request can be turned off in Settings. Open source under GPLv3.	Telemetri yok. Hesap yok. Her dış istek Ayarlar'dan kapatılabilir. GPLv3 ile açık kaynak.
+About_GitHub	Source code on GitHub	GitHub'daki kaynak kod
+About_Licenses	Licenses	Lisanslar
+About_Notices	Third-party components	Üçüncü taraf bileşenler
+FirstRun_1_Title	Welcome to Ferrydpi	Ferrydpi'ye hoş geldin
+FirstRun_1_Does	Ferrydpi changes how your computer's own traffic to Discord looks, so your provider's filter lets it through. It runs only on this computer.	Ferrydpi, bilgisayarının Discord'a giden trafiğinin görünüşünü değiştirir; böylece operatörünün filtresi onu geçirir. Yalnızca bu bilgisayarda çalışır.
+FirstRun_1_DoesNot	It is not a VPN: your traffic does not go through another server, and your IP address does not change.	VPN değildir: trafiğin başka bir sunucudan geçmez ve IP adresin değişmez.
+FirstRun_2_Title	Your privacy	Gizliliğin
+FirstRun_2_Body	Ferrydpi sends no telemetry. It only connects to Discord to test strategies and, if you allow it, to RIPEstat to learn your provider.	Ferrydpi telemetri göndermez. Yalnızca stratejileri test etmek için Discord'a ve izin verirsen operatörünü öğrenmek için RIPEstat'a bağlanır.
+FirstRun_3_Title	Antivirus and games	Antivirüs ve oyunlar
+FirstRun_3_Antivirus	Some antivirus programs flag the WinDivert driver because it can modify network packets. Ferrydpi ships the official, signed driver and never turns your antivirus off.	Bazı antivirüs programları, ağ paketlerini değiştirebildiği için WinDivert sürücüsünü işaretler. Ferrydpi resmi, imzalı sürücüyü kullanır ve antivirüsünü asla kapatmaz.
+FirstRun_3_AntiCheat	Some anti-cheat systems (for example Vanguard or FACEIT) may refuse to run next to a packet driver. Stop Ferrydpi before playing those games.	Bazı hile önleme sistemleri (ör. Vanguard ya da FACEIT) paket sürücüsü yanında çalışmayı reddedebilir. Bu oyunları oynamadan önce Ferrydpi'yi durdur.
+FirstRun_Later	Later	Sonra
+FirstRun_Search	Find a strategy	Strateji bul

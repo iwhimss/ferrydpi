@@ -20,4 +20,158 @@
 Ayrıntılar log'a yazıldı. Ayarlar'dan bir tanı raporu oluşturup GitHub'daki sorun bildirimine ekleyebilirsin.</value></data>
   <data name="Elevation_Title" xml:space="preserve"><value>Yönetici izni gerekiyor</value></data>
   <data name="Elevation_Body" xml:space="preserve"><value>Ferrydpi'nin paket motorunu başlatabilmesi için yönetici izni gerekiyor. Yönetici olarak yeniden başlatılsın mı?</value></data>
+  <data name="Elevation_Restart" xml:space="preserve"><value>Yönetici olarak yeniden başlat</value></data>
+  <data name="Window_Minimize" xml:space="preserve"><value>Simge durumuna küçült</value></data>
+  <data name="Window_Maximize" xml:space="preserve"><value>Büyüt</value></data>
+  <data name="Window_Close" xml:space="preserve"><value>Kapat</value></data>
+  <data name="Nav_Label" xml:space="preserve"><value>Bölümler</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>Ana ekran</value></data>
+  <data name="Nav_Finder" xml:space="preserve"><value>Strateji bulucu</value></data>
+  <data name="Nav_Logs" xml:space="preserve"><value>Loglar</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Ayarlar</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>Hakkında</value></data>
+  <data name="Scene_Stopped" xml:space="preserve"><value>Feribot iskelede bekliyor. Ferrydpi durdu.</value></data>
+  <data name="Scene_Searching" xml:space="preserve"><value>Feribot geçiş yolunu arıyor. Strateji aranıyor.</value></data>
+  <data name="Scene_Connected" xml:space="preserve"><value>Feribot karşı kıyıya yanaştı. Bağlandı.</value></data>
+  <data name="Scene_Error" xml:space="preserve"><value>Feribot iskeleye geri döndü. Bir sorun var.</value></data>
+  <data name="Home_Stopped" xml:space="preserve"><value>Durdu</value></data>
+  <data name="Home_Stopped_Detail" xml:space="preserve"><value>Kayıtlı stratejinle Discord'u açmak için Başlat'a bas.</value></data>
+  <data name="Home_FirstStart_Detail" xml:space="preserve"><value>Başlat'a bas. Ferrydpi bağlantında çalışan bir strateji bulacak.</value></data>
+  <data name="Home_Searching" xml:space="preserve"><value>Strateji aranıyor…</value></data>
+  <data name="Home_Searching_Start" xml:space="preserve"><value>Önce bağlantın kontrol ediliyor.</value></data>
+  <data name="Home_Searching_Detail" xml:space="preserve"><value>{1} stratejiden {0}. deneniyor.</value></data>
+  <data name="Home_Starting" xml:space="preserve"><value>Başlatılıyor…</value></data>
+  <data name="Home_Connected" xml:space="preserve"><value>Bağlandı</value></data>
+  <data name="Home_Connected_Detail" xml:space="preserve"><value>Discord'a erişiliyor. Ferrydpi arka planda çalışmaya devam edebilir.</value></data>
+  <data name="Home_Partial_Detail" xml:space="preserve"><value>Bulunan en iyi strateji Discord'un yalnızca bir kısmını açıyor. Strateji bulucuda "Daha iyisini ara"yı dene.</value></data>
+  <data name="Home_Error" xml:space="preserve"><value>Hata</value></data>
+  <data name="Home_NoBlock" xml:space="preserve"><value>Engel yok</value></data>
+  <data name="Home_NoBlock_Detail" xml:space="preserve"><value>Bu bağlantıda Discord motor olmadan zaten açılıyor. Ses yine de engelli olabilir.</value></data>
+  <data name="Home_StartAnyway" xml:space="preserve"><value>Ses için yine de başlat</value></data>
+  <data name="Home_Start" xml:space="preserve"><value>Başlat</value></data>
+  <data name="Home_Stop" xml:space="preserve"><value>Durdur</value></data>
+  <data name="Home_Cancel" xml:space="preserve"><value>Aramayı iptal et</value></data>
+  <data name="Home_Operator" xml:space="preserve"><value>Operatör: {0}</value></data>
+  <data name="Home_Operator_Unknown" xml:space="preserve"><value>Operatör: bilinmiyor</value></data>
+  <data name="Home_Profile_Desc" xml:space="preserve"><value>Mesajlar, ses ve medya</value></data>
+  <data name="Status_Messages_Off" xml:space="preserve"><value>Mesajlar: kapalı</value></data>
+  <data name="Status_Messages_Testing" xml:space="preserve"><value>Mesajlar: test ediliyor</value></data>
+  <data name="Status_Messages_Ok" xml:space="preserve"><value>Mesajlar çalışıyor</value></data>
+  <data name="Status_Messages_Open" xml:space="preserve"><value>Mesajlar açık</value></data>
+  <data name="Status_Messages_Partial" xml:space="preserve"><value>Mesajlar: kısmen</value></data>
+  <data name="Status_Messages_Fail" xml:space="preserve"><value>Mesajlar engelli</value></data>
+  <data name="Status_Voice_Off" xml:space="preserve"><value>Ses: kapalı</value></data>
+  <data name="Status_Voice_Waiting" xml:space="preserve"><value>Ses: bekliyor</value></data>
+  <data name="Status_Voice_Ok" xml:space="preserve"><value>Ses çalışıyor</value></data>
+  <data name="Status_Voice_Fail" xml:space="preserve"><value>Ses çalışmıyor</value></data>
+  <data name="Status_Voice_Unverified" xml:space="preserve"><value>Ses: Discord'da onayla</value></data>
+  <data name="Voice_Question_Title" xml:space="preserve"><value>Ses çalışıyor mu?</value></data>
+  <data name="Voice_Question_Body" xml:space="preserve"><value>Ses, oturum açmadan test edilemiyor. Discord'da bir sesli kanala gir ve bize söyle.</value></data>
+  <data name="Voice_Works" xml:space="preserve"><value>Çalışıyor</value></data>
+  <data name="Voice_Fails" xml:space="preserve"><value>Başkasını dene</value></data>
+  <data name="Action_Retry" xml:space="preserve"><value>Tekrar dene</value></data>
+  <data name="Action_Research" xml:space="preserve"><value>Yeniden ara</value></data>
+  <data name="Action_RestartElevated" xml:space="preserve"><value>Yönetici olarak yeniden başlat</value></data>
+  <data name="Action_CleanDriver" xml:space="preserve"><value>Sürücüyü temizle</value></data>
+  <data name="Action_Report" xml:space="preserve"><value>Tanı raporu oluştur</value></data>
+  <data name="Error_Stale" xml:space="preserve"><value>Kayıtlı strateji bu bağlantıda artık çalışmıyor.</value></data>
+  <data name="Error_NothingWorked" xml:space="preserve"><value>Hiçbir strateji bu bağlantıda Discord'u açmadı. Tanı raporu, çalışan bir strateji eklememize yardım eder.</value></data>
+  <data name="Error_NotElevated" xml:space="preserve"><value>Paket motoru yönetici izni gerektiriyor.</value></data>
+  <data name="Error_Integrity" xml:space="preserve"><value>Motor dosyaları eksik ya da değişmiş. Antivirüs karantinaya almış olabilir. Ferrydpi antivirüsü asla kapatmaz.</value></data>
+  <data name="Error_Conflict" xml:space="preserve"><value>Başka bir DPI aracı çalışıyor: {0}. Onu kapatıp tekrar dene.</value></data>
+  <data name="Error_Driver" xml:space="preserve"><value>WinDivert sürücüsü yüklenemedi. Sürücüyü temizlemek genelde bunu çözer.</value></data>
+  <data name="Error_Crashed" xml:space="preserve"><value>Motor iki kez beklenmedik şekilde durdu.</value></data>
+  <data name="Error_Engine" xml:space="preserve"><value>Motor başlatılamadı. Ayrıntılar log'da.</value></data>
+  <data name="Finder_Intro" xml:space="preserve"><value>Ferrydpi stratejileri kendi bağlantında, en hafiften başlayarak dener ve Discord'u açan ilkini seçer.</value></data>
+  <data name="Finder_Start" xml:space="preserve"><value>Aramayı başlat</value></data>
+  <data name="Finder_Cancel" xml:space="preserve"><value>İptal</value></data>
+  <data name="Finder_Better" xml:space="preserve"><value>Daha iyisini ara</value></data>
+  <data name="Finder_Tried" xml:space="preserve"><value>Denenen</value></data>
+  <data name="Finder_TriedList" xml:space="preserve"><value>Denenen stratejiler</value></data>
+  <data name="Finder_Empty" xml:space="preserve"><value>Henüz bir şey denenmedi. Sonuçları görmek için aramayı başlat.</value></data>
+  <data name="Finder_Baseline" xml:space="preserve"><value>Bağlantın motor olmadan kontrol ediliyor…</value></data>
+  <data name="Finder_Trying" xml:space="preserve"><value>Strateji deneniyor</value></data>
+  <data name="Finder_Time" xml:space="preserve"><value>Geçen süre {0}</value></data>
+  <data name="Finder_Time_Remaining" xml:space="preserve"><value>Geçen süre {0}, yaklaşık {1} kaldı</value></data>
+  <data name="Finder_Passed" xml:space="preserve"><value>Geçti</value></data>
+  <data name="Finder_PassedSome" xml:space="preserve"><value>{1} testten {0} geçti</value></data>
+  <data name="Finder_Failed" xml:space="preserve"><value>Kaldı</value></data>
+  <data name="Finder_Test_Web" xml:space="preserve"><value>Web</value></data>
+  <data name="Finder_Test_Gateway" xml:space="preserve"><value>Gateway</value></data>
+  <data name="Finder_Test_Voice" xml:space="preserve"><value>Ses</value></data>
+  <data name="Finder_Test_Waiting" xml:space="preserve"><value>Bekliyor</value></data>
+  <data name="Finder_Test_None" xml:space="preserve"><value>Test edilmedi</value></data>
+  <data name="Finder_Test_Pass" xml:space="preserve"><value>Geçti</value></data>
+  <data name="Finder_Test_Fail" xml:space="preserve"><value>Kaldı ({0})</value></data>
+  <data name="Finder_Outcome_Found" xml:space="preserve"><value>Discord'u açan bir strateji bulundu.</value></data>
+  <data name="Finder_Outcome_Partial" xml:space="preserve"><value>En iyi strateji Discord'u yalnızca kısmen açıyor.</value></data>
+  <data name="Finder_Outcome_NoBlock" xml:space="preserve"><value>Bu bağlantıda engel yok.</value></data>
+  <data name="Finder_Outcome_NothingWorked" xml:space="preserve"><value>Hiçbir strateji çalışmadı.</value></data>
+  <data name="Finder_Outcome_EngineFailed" xml:space="preserve"><value>Motor çalışamadı. Ana ekrana bak.</value></data>
+  <data name="Finder_Outcome_Cancelled" xml:space="preserve"><value>Arama iptal edildi.</value></data>
+  <data name="Reason_timeout" xml:space="preserve"><value>zaman aşımı</value></data>
+  <data name="Reason_reset" xml:space="preserve"><value>bağlantı sıfırlandı</value></data>
+  <data name="Reason_tls" xml:space="preserve"><value>TLS hatası</value></data>
+  <data name="Reason_dns" xml:space="preserve"><value>ad çözülemedi</value></data>
+  <data name="Reason_refused" xml:space="preserve"><value>reddedildi</value></data>
+  <data name="Reason_no-hello" xml:space="preserve"><value>cevap yok</value></data>
+  <data name="Reason_unexpected-body" xml:space="preserve"><value>beklenmeyen sayfa</value></data>
+  <data name="Logs_All" xml:space="preserve"><value>Tümü</value></data>
+  <data name="Logs_Info" xml:space="preserve"><value>Bilgi</value></data>
+  <data name="Logs_Warning" xml:space="preserve"><value>Uyarılar</value></data>
+  <data name="Logs_Error" xml:space="preserve"><value>Hatalar</value></data>
+  <data name="Logs_Search" xml:space="preserve"><value>Loglarda ara</value></data>
+  <data name="Logs_OpenFolder" xml:space="preserve"><value>Klasörü aç</value></data>
+  <data name="Settings_Appearance" xml:space="preserve"><value>Görünüm</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Dil</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Tema</value></data>
+  <data name="Settings_FollowWindows" xml:space="preserve"><value>Windows'u izle</value></data>
+  <data name="Settings_Light" xml:space="preserve"><value>Açık</value></data>
+  <data name="Settings_Dark" xml:space="preserve"><value>Koyu</value></data>
+  <data name="Settings_Close" xml:space="preserve"><value>Pencere kapatılınca</value></data>
+  <data name="Settings_Close_Help" xml:space="preserve"><value>Ferrydpi tepside kalırsa Discord açık kalır.</value></data>
+  <data name="Settings_Close_Tray" xml:space="preserve"><value>Tepside çalışmaya devam et</value></data>
+  <data name="Settings_Close_Exit" xml:space="preserve"><value>Ferrydpi'den çık</value></data>
+  <data name="Settings_Privacy" xml:space="preserve"><value>Gizlilik ve dış istekler</value></data>
+  <data name="Settings_Privacy_Help" xml:space="preserve"><value>Ferrydpi telemetri göndermez. Aşağıdaki her istek kapatılabilir.</value></data>
+  <data name="Settings_Asn" xml:space="preserve"><value>İnternet operatörümü algıla</value></data>
+  <data name="Settings_Asn_Help" xml:space="preserve"><value>RIPEstat'a (RIPE NCC) hangi ağda olduğun sorulur; böylece operatöründe çalışan stratejiler önce denenir. IP adresin RIPEstat'a gider ama Ferrydpi onu hiçbir yerde saklamaz.</value></data>
+  <data name="Settings_Troubleshoot" xml:space="preserve"><value>Sorun giderme</value></data>
+  <data name="Settings_Report" xml:space="preserve"><value>Tanı raporu oluştur</value></data>
+  <data name="Settings_Report_Help" xml:space="preserve"><value>Loglar ve test sonuçlarını içeren bir zip. Kullanıcı adın, bilgisayar adın ve IP adresin çıkarılır.</value></data>
+  <data name="Settings_Driver" xml:space="preserve"><value>Sürücüyü temizle</value></data>
+  <data name="Settings_Driver_Help" xml:space="preserve"><value>Motoru durdurur ve WinDivert sürücü servisini kaldırır. Motor başlamıyorsa kullan.</value></data>
+  <data name="Settings_Data" xml:space="preserve"><value>Veri klasörünü aç</value></data>
+  <data name="Settings_Data_Help" xml:space="preserve"><value>Ayarlar, loglar ve kayıtlı stratejiler burada:</value></data>
+  <data name="Driver_Clean_Title" xml:space="preserve"><value>WinDivert sürücüsü temizlensin mi?</value></data>
+  <data name="Driver_Clean_Body" xml:space="preserve"><value>Ferrydpi motorunu durduracak ve WinDivert sürücü servisini kaldıracak. Bir sonraki Başlat'ta yeniden kurulur.</value></data>
+  <data name="Driver_Clean_InUse" xml:space="preserve"><value>Şu programlar da WinDivert kullanıyor olabilir ve çalışmayı bırakabilir: {0}</value></data>
+  <data name="Driver_Clean_Confirm" xml:space="preserve"><value>Sürücüyü temizle</value></data>
+  <data name="Driver_Clean_Done_Title" xml:space="preserve"><value>Sürücü temizlendi</value></data>
+  <data name="Driver_Clean_Done_Body" xml:space="preserve"><value>WinDivert sürücü servisi kaldırıldı.</value></data>
+  <data name="Driver_Clean_Failed_Title" xml:space="preserve"><value>Sürücü kaldırılamadı</value></data>
+  <data name="Driver_Clean_Failed_Body" xml:space="preserve"><value>Başka bir program kullanıyor olabilir. Diğer DPI ya da güvenlik duvarı araçlarını kapatıp tekrar dene veya Windows'u yeniden başlat.</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>Tanı raporu oluşturulsun mu?</value></data>
+  <data name="Report_Body" xml:space="preserve"><value>Zip şu dosyaları içerecek. Kişisel bilgiler maskelenir. Hiçbir şey yüklenmez; nerede paylaşacağına sen karar verirsin.</value></data>
+  <data name="Report_Choose" xml:space="preserve"><value>Kaydedilecek yeri seç</value></data>
+  <data name="Report_Done_Title" xml:space="preserve"><value>Rapor kaydedildi</value></data>
+  <data name="Report_Done_Body" xml:space="preserve"><value>Yardım edebilmemiz için zip'i bir GitHub sorun bildirimine ekleyebilirsin.</value></data>
+  <data name="Report_OpenIssue" xml:space="preserve"><value>GitHub'da sorun bildir</value></data>
+  <data name="Report_Failed_Title" xml:space="preserve"><value>Rapor kaydedilemedi</value></data>
+  <data name="Report_Failed_Body" xml:space="preserve"><value>Başka bir klasör seçip tekrar dene.</value></data>
+  <data name="About_Desc" xml:space="preserve"><value>Ferrydpi, zapret ve ByeDPI motorlarıyla Discord'u ve diğer siteleri açar. Çalışan stratejiyi kendi bağlantında bulur.</value></data>
+  <data name="About_Privacy" xml:space="preserve"><value>Telemetri yok. Hesap yok. Her dış istek Ayarlar'dan kapatılabilir. GPLv3 ile açık kaynak.</value></data>
+  <data name="About_GitHub" xml:space="preserve"><value>GitHub'daki kaynak kod</value></data>
+  <data name="About_Licenses" xml:space="preserve"><value>Lisanslar</value></data>
+  <data name="About_Notices" xml:space="preserve"><value>Üçüncü taraf bileşenler</value></data>
+  <data name="FirstRun_1_Title" xml:space="preserve"><value>Ferrydpi'ye hoş geldin</value></data>
+  <data name="FirstRun_1_Does" xml:space="preserve"><value>Ferrydpi, bilgisayarının Discord'a giden trafiğinin görünüşünü değiştirir; böylece operatörünün filtresi onu geçirir. Yalnızca bu bilgisayarda çalışır.</value></data>
+  <data name="FirstRun_1_DoesNot" xml:space="preserve"><value>VPN değildir: trafiğin başka bir sunucudan geçmez ve IP adresin değişmez.</value></data>
+  <data name="FirstRun_2_Title" xml:space="preserve"><value>Gizliliğin</value></data>
+  <data name="FirstRun_2_Body" xml:space="preserve"><value>Ferrydpi telemetri göndermez. Yalnızca stratejileri test etmek için Discord'a ve izin verirsen operatörünü öğrenmek için RIPEstat'a bağlanır.</value></data>
+  <data name="FirstRun_3_Title" xml:space="preserve"><value>Antivirüs ve oyunlar</value></data>
+  <data name="FirstRun_3_Antivirus" xml:space="preserve"><value>Bazı antivirüs programları, ağ paketlerini değiştirebildiği için WinDivert sürücüsünü işaretler. Ferrydpi resmi, imzalı sürücüyü kullanır ve antivirüsünü asla kapatmaz.</value></data>
+  <data name="FirstRun_3_AntiCheat" xml:space="preserve"><value>Bazı hile önleme sistemleri (ör. Vanguard ya da FACEIT) paket sürücüsü yanında çalışmayı reddedebilir. Bu oyunları oynamadan önce Ferrydpi'yi durdur.</value></data>
+  <data name="FirstRun_Later" xml:space="preserve"><value>Sonra</value></data>
+  <data name="FirstRun_Search" xml:space="preserve"><value>Strateji bul</value></data>
 </root>

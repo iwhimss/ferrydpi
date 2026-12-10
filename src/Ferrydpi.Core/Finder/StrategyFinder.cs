@@ -93,6 +93,9 @@ public sealed class StrategyFinder(
     ];
 
     private readonly IReadOnlyList<IProbe> _probes = probes.ToList();
+
+    /// <summary>Raised after each candidate is tested (live list in the UI).</summary>
+    public event EventHandler<CandidateReport>? CandidateTested;
     private readonly ILogger _logger = (ILogger?)logger ?? NullLogger.Instance;
 
     public async Task<FinderResult> FindAsync(Profile profile, FinderOptions options, IProgress<FinderProgress>? progress = null, CancellationToken cancellationToken = default)
@@ -144,6 +147,7 @@ public sealed class StrategyFinder(
 
                 var report = new CandidateReport(candidate.Id, candidate.Cost, results);
                 tried.Add(report);
+                CandidateTested?.Invoke(this, report);
                 memory.Record(options.Asn, candidate.Id, report.AllPassed);
                 _logger.LogInformation("Candidate {Id}: {Results}", candidate.Id, string.Join(", ", results));
 

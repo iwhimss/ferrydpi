@@ -1,0 +1,226 @@
+using System.Windows;
+using System.Windows.Media;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Ferrydpi.App.Controls;
+using Ferrydpi.App.Localization;
+using Ferrydpi.App.Services;
+using Ferrydpi.Core.Control;
+using Ferrydpi.Core.Engines;
+using Ferrydpi.Core.Network;
+using Ferrydpi.Core.Settings;
+
+namespace Ferrydpi.App.ViewModels;
+
+public enum ErrorAction { None, Retry, Research, RestartElevated, CleanDriver, Report }
+
+public sealed partial class HomeViewModel : ObservableObject
+{
+    private readonly ConnectionController _controller;
+    private readonly AsnResolver _asn;
+    private readonly AppActions _actions;
+    private readonly SettingsStore _settings;
+    private ErrorAction _errorAction;
+
+    [ObservableProperty] private SceneState _scene;
+    [ObservableProperty] private string _title = string.Empty;
+    [ObservableProperty] private string _detail = string.Empty;
+    [ObservableProperty] private string _primaryLabel = string.Empty;
+    [ObservableProperty] private Geometry? _primaryIcon;
+    [ObservableProperty] private bool _isBusy;
+    [ObservableProperty] private StatusItem _messages = new(StatusKind.Unknown, string.Empty);
+    [ObservableProperty] private StatusItem _voice = new(StatusKind.Unknown, string.Empty);
+    [ObservableProperty] private string _operatorText = string.Empty;
+    [ObservableProperty] private bool _showVoiceQuestion;
+    [ObservableProperty] private bool _showErrorAction;
+    [ObservableProperty] private string _errorActionLabel = string.Empty;
+    [ObservableProperty] private bool _showStartAnyway;
+    [ObservableProperty] private Geometry? _detailIcon;
+    [ObservableProperty] private Brush? _detailBrush;
+
+    public HomeViewModel(ConnectionController controller, AsnResolver asn, AppActions actions, ThemeManager theme, SettingsStore settings)
+    {
+        _controller = controller;
+        _asn = asn;
+        _actions = actions;
+        _settings = settings;
+        controller.StatusChanged += (_, _) => OnUi(Refresh);
+        controller.FinderProgressChanged += (_, p) => OnUi(() =>
+        {
+            if (controller.Status.State == ConnectionState.Searching && p.Count > 0)
+            {
+                Detail = Loc.Format("Home_Searching_Detail", p.Index, p.Count);
+            }
+        });
+        asn.NetworkChanged += (_, _) => _ = RefreshOperatorAsync(force: true);
+        Loc.Instance.LanguageChanged += (_, _) => Refresh();
+        theme.ThemeChanged += (_, _) => Refresh();
+        Refresh();
+        _ = RefreshOperatorAsync(force: false);
+    }
+
+    public string ProfileName => "Discord";
+
+    [RelayCommand]
+    private async Task Primary()
+    {
+        switch (_controller.Status.State)
+        {
+            case ConnectionState.Searching:
+                _controller.CancelSearch();
+                break;
+            case ConnectionState.Connected or ConnectionState.Starting:
+                await _controller.StopAsync();
+                break;
+            default:
+                await _controller.StartAsync();
+                break;
+        }
+    }
+
+    [RelayCommand]
+    private Task VoiceWorks() => _controller.ConfirmVoiceAsync(true);
+
+    [RelayCommand]
+    private Task VoiceFails() => _controller.ConfirmVoiceAsync(false);
+
+    [RelayCommand]
+    private Task StartAnyway() => _controller.StartVoiceOnlyAsync();
+
+    [RelayCommand]
+    private async Task RunErrorAction()
+    {
+        switch (_errorAction)
+        {
+            case ErrorAction.Retry: await _controller.StartAsync(); break;
+            case ErrorAction.Research:
+                _controller.ForgetSaved();
+                await _controller.SearchAsync(fullScan: false);
+                break;
+            case ErrorAction.RestartElevated: await _actions.RestartElevatedAsync(); break;
+            case ErrorAction.CleanDriver: await _actions.CleanDriverAsync(); break;
+            case ErrorAction.Report: await _actions.CreateReportAsync(); break;
+        }
+    }
+
+    /// <summary>Called once the first-run privacy step is done; no external request happens before that.</summary>
+    public Task RefreshOperatorAsync() => RefreshOperatorAsync(force: false);
+
+    private async Task RefreshOperatorAsync(bool force)
+    {
+        if (!_settings.Current.FirstRunCompleted)
+        {
+            OperatorText = Loc.Get("Home_Operator_Unknown");
+            return;
+        }
+
+        var info = await _asn.ResolveAsync(force);
+        OnUi(() => OperatorText = info is null ? Loc.Get("Home_Operator_Unknown") : Loc.Format("Home_Operator", info.DisplayName));
+    }
+
+    private void Refresh()
+    {
+        var s = _controller.Status;
+        ShowVoiceQuestion = false;
+        ShowStartAnyway = false;
+        ShowErrorAction = false;
+        DetailIcon = null;
+        DetailBrush = Res.Brush("TextSecondary");
+        _errorAction = ErrorAction.None;
+        IsBusy = s.State is ConnectionState.Searching or ConnectionState.Starting;
+
+        switch (s.State)
+        {
+            case ConnectionState.Searching:
+                Scene = SceneState.Searching;
+                Title = Loc.Get("Home_Searching");
+                Detail = Loc.Get("Home_Searching_Start");
+                PrimaryLabel = Loc.Get("Home_Cancel");
+                PrimaryIcon = Res.Icon("Close");
+                Messages = new(StatusKind.Unknown, Loc.Get("Status_Messages_Testing"));
+                Voice = new(StatusKind.Unknown, Loc.Get("Status_Voice_Waiting"));
+                break;
+
+            case ConnectionState.Starting:
+                Scene = SceneState.Searching;
+                Title = Loc.Get("Home_Starting");
+                Detail = string.Empty;
+                PrimaryLabel = Loc.Get("Home_Stop");
+                PrimaryIcon = Res.Icon("Stop");
+                break;
+
+            case ConnectionState.Connected:
+                Scene = SceneState.Connected;
+                Title = Loc.Get("Home_Connected");
+                Detail = s.Partial ? Loc.Get("Home_Partial_Detail") : Loc.Get("Home_Connected_Detail");
+                if (s.Partial)
+                {
+                    DetailIcon = Res.Icon("Alert");
+                    DetailBrush = Res.Brush("Warning");
+                }
+
+                PrimaryLabel = Loc.Get("Home_Stop");
+                PrimaryIcon = Res.Icon("Stop");
+                Messages = s.MessagesOk == true
+                    ? new(StatusKind.Ok, Loc.Get("Status_Messages_Ok"))
+                    : new(StatusKind.Partial, Loc.Get("Status_Messages_Partial"));
+                Voice = !s.VoiceAvailable ? new(StatusKind.Unknown, Loc.Get("Status_Voice_Off"))
+                    : s.VoiceConfirmed switch
+                    {
+                        true => new(StatusKind.Ok, Loc.Get("Status_Voice_Ok")),
+                        false => new(StatusKind.Fail, Loc.Get("Status_Voice_Fail")),
+                        _ => new(StatusKind.Info, Loc.Get("Status_Voice_Unverified")),
+                    };
+                ShowVoiceQuestion = s.VoiceAvailable && s.VoiceConfirmed is null;
+                break;
+
+            case ConnectionState.Error:
+                Scene = SceneState.Error;
+                Title = Loc.Get("Home_Error");
+                PrimaryLabel = Loc.Get("Home_Start");
+                PrimaryIcon = Res.Icon("Play");
+                Messages = new(StatusKind.Fail, Loc.Get("Status_Messages_Fail"));
+                Voice = new(StatusKind.Unknown, Loc.Get("Status_Voice_Off"));
+                (Detail, _errorAction) = Explain(s);
+                DetailIcon = Res.Icon("Alert");
+                DetailBrush = Res.Brush("Error");
+                ShowErrorAction = _errorAction != ErrorAction.None;
+                ErrorActionLabel = Loc.Get("Action_" + _errorAction);
+                break;
+
+            default:
+                Scene = SceneState.Stopped;
+                Title = s.NoBlock ? Loc.Get("Home_NoBlock") : Loc.Get("Home_Stopped");
+                Detail = s.NoBlock ? Loc.Get("Home_NoBlock_Detail")
+                    : _controller.HasSavedStrategy ? Loc.Get("Home_Stopped_Detail") : Loc.Get("Home_FirstStart_Detail");
+                ShowStartAnyway = s.NoBlock;
+                PrimaryLabel = Loc.Get("Home_Start");
+                PrimaryIcon = Res.Icon("Play");
+                Messages = s.NoBlock ? new(StatusKind.Ok, Loc.Get("Status_Messages_Open")) : new(StatusKind.Unknown, Loc.Get("Status_Messages_Off"));
+                Voice = new(StatusKind.Unknown, Loc.Get("Status_Voice_Off"));
+                break;
+        }
+    }
+
+    private static (string, ErrorAction) Explain(ConnectionStatus s) => s.Problem switch
+    {
+        ConnectionProblem.StrategyStale => (Loc.Get("Error_Stale"), ErrorAction.Research),
+        ConnectionProblem.NothingWorked => (Loc.Get("Error_NothingWorked"), ErrorAction.Report),
+        _ => s.EngineError?.Kind switch
+        {
+            EngineErrorKind.NotElevated => (Loc.Get("Error_NotElevated"), ErrorAction.RestartElevated),
+            EngineErrorKind.IntegrityFailed => (Loc.Get("Error_Integrity"), ErrorAction.Report),
+            EngineErrorKind.ConflictDetected => (Loc.Format("Error_Conflict", s.EngineError.Detail), ErrorAction.Retry),
+            EngineErrorKind.DriverLoadFailed or EngineErrorKind.AccessDenied => (Loc.Get("Error_Driver"), ErrorAction.CleanDriver),
+            EngineErrorKind.CrashedRepeatedly => (Loc.Get("Error_Crashed"), ErrorAction.Retry),
+            _ => (Loc.Get("Error_Engine"), ErrorAction.Report),
+        },
+    };
+
+    internal static void OnUi(Action action)
+    {
+        var d = Application.Current?.Dispatcher;
+        if (d is null || d.CheckAccess()) action();
+        else d.BeginInvoke(action);
+    }
+}

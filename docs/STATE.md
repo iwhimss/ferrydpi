@@ -6,7 +6,7 @@
 **Son güncelleme:** 2026-12-11 — claude
 **Yayındaki sürüm:** yok (henüz yayın yapılmadı)
 **Aktif sürüm:** v0.1.0 → `docs/plans/v0.1.0/plan.md` (Uygulanıyor)
-**Aktif faz:** Faz 7 — Arayüz
+**Aktif faz:** Faz 8 — Sistem tepsisi ve yaşam döngüsü
 
 ## Son oturumda yapılanlar
 - Faz 1 bitti: çözüm (Core / App / Tests), ayarlar, maskeli log + log halkası, TR/EN yerelleştirme, tek örnek, global hata yakalama, CI.
@@ -15,12 +15,13 @@
 - Faz 4 bitti: Discord profili, 20 stratejilik liste, StrategyCatalog, HostlistWriter, `docs/strategies.md`.
 - Faz 5 bitti: prob'lar, StrategyFinder (ASN hafızası, erken çıkış, kısmi sonuç, iptal), ses için kullanıcı onayı.
 - Faz 6 bitti: RIPEstat ASN çözümleyici (IP saklanmaz), operatör kataloğu, maskeli tanı zip'i, issue şablonu.
+- Faz 7 bitti: WPF arayüzü (Frekans teması, feribot sahnesi, adlandırılmış hareketler, 5 ekran + ilk açılış + diyaloglar), ConnectionController. Debug'da `Ferrydpi.exe --snap <klasör>` tüm ekranları PNG'ye alır.
 
 ## Yarım kalanlar
-- Faz 7–9.
+- Faz 8–9.
 
 ## Sıradaki adım
-- Faz 7: WPF arayüzü (DESIGN.md'ye göre), Core servislerinin DI'a bağlanması.
+- Faz 8: tepsi ikonu, kapatma davranışı, SessionState + StartupRecovery, bildirimler.
 
 ## Bilinen sorunlar / dikkat edilecekler
 - Bu makinede Defender zapret arşivini karantinaya alıyor; motorlar yerelde yok. Gerçek motor testi için kullanıcı kendi isteğiyle `artifacts` klasörüne istisna ekleyip `build/fetch-deps.ps1` çalıştırmalı.

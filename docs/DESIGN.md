@@ -33,6 +33,7 @@ Tema Windows ayarını izler, Ayarlar'dan elle de seçilebilir.
 | Hata | `#D64545` | `#FF7A7A` | Başarısız test, motor hatası, yıkıcı eylemler |
 | Bilgi | `#5B5FC7` | `#9A9DF0` | Bilgi bildirimleri, log "bilgi" seviyesi |
 
+- **Durum katmanları (türetilmiş):** hover = Metin rengi %8, basılı = Metin rengi %14 (ikincil buton zemini de %8), log vurgusu = Vurgu %22, modal örtüsü = `#1A1528` %40.
 - Durum hiçbir zaman yalnızca renkle verilmez: her durumda ikon ve metin de bulunur.
 - Kart gölgesi açık temada `0 8 24 rgba(42,33,64,0.08)`, koyu temada `0 8 24 rgba(0,0,0,0.30)`.
 
@@ -49,12 +50,13 @@ Tema Windows ayarını izler, Ayarlar'dan elle de seçilebilir.
 | gövde | 14 / 400, satır 1.5 | Genel metin |
 | yardımcı | 13 / 400, ikincil metin | Açıklamalar |
 | etiket | 12 / 500 | Chip, rozet, buton altı not |
+| buton | 14 / 500 | Buton etiketleri |
 | mono | 12 / 400 DM Mono | Log satırı, strateji, komut |
 
 - BÜYÜK HARFLİ etiket ve başlıkta tek kelimeyi farklı renk yapma kalıpları kullanılmaz.
 
 ## Şekil
-- **Köşe yarıçapı:** küçük 8 (input, log satırı), orta 12 (iç paneller, sahne alanı, profil kartı), büyük 20 (ana kartlar), hap 999 (butonlar, chip, sekme hapı).
+- **Köşe yarıçapı:** küçük 8 (input, log satırı), orta 12 (iç paneller, sahne alanı, profil kartı), büyük 20 (ana kartlar), hap 999 (butonlar, chip, sekme hapı). WPF'te hap, yüksekliğin yarısı olarak uygulanır (`Ui.Pill`), çünkü büyük yarıçap elips çizer.
 - **Gölge:** Sadece kartlarda ve modallarda yumuşak, geniş gölge (değerler yukarıda). Butonlarda ve listelerde gölge yok.
 - **Kenarlık:** 1 px, yalnızca input, ayırıcı ve gölgenin yetmediği yerlerde. Kartlar kenarlık yerine gölge ve zemin farkıyla ayrılır.
 - **Yoğunluk:** Ferah. Boşluklar 4/8 ölçeğinde: 4, 8, 12, 16, 24, 32, 48, 64.

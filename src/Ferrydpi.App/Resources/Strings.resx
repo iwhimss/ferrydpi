@@ -20,4 +20,158 @@
 The details were written to the log. You can create a diagnostic report from Settings and attach it to a GitHub issue.</value></data>
   <data name="Elevation_Title" xml:space="preserve"><value>Administrator rights needed</value></data>
   <data name="Elevation_Body" xml:space="preserve"><value>Ferrydpi needs administrator rights to start the packet engine. Restart it as administrator?</value></data>
+  <data name="Elevation_Restart" xml:space="preserve"><value>Restart as administrator</value></data>
+  <data name="Window_Minimize" xml:space="preserve"><value>Minimize</value></data>
+  <data name="Window_Maximize" xml:space="preserve"><value>Maximize</value></data>
+  <data name="Window_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Nav_Label" xml:space="preserve"><value>Sections</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Nav_Finder" xml:space="preserve"><value>Strategy finder</value></data>
+  <data name="Nav_Logs" xml:space="preserve"><value>Logs</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>About</value></data>
+  <data name="Scene_Stopped" xml:space="preserve"><value>The ferry is waiting at the pier. Ferrydpi is stopped.</value></data>
+  <data name="Scene_Searching" xml:space="preserve"><value>The ferry is looking for a way across. Searching for a strategy.</value></data>
+  <data name="Scene_Connected" xml:space="preserve"><value>The ferry has docked on the other side. Connected.</value></data>
+  <data name="Scene_Error" xml:space="preserve"><value>The ferry returned to the pier. Something went wrong.</value></data>
+  <data name="Home_Stopped" xml:space="preserve"><value>Stopped</value></data>
+  <data name="Home_Stopped_Detail" xml:space="preserve"><value>Press Start to unblock Discord with your saved strategy.</value></data>
+  <data name="Home_FirstStart_Detail" xml:space="preserve"><value>Press Start. Ferrydpi will find a strategy that works on your connection.</value></data>
+  <data name="Home_Searching" xml:space="preserve"><value>Searching for a strategy…</value></data>
+  <data name="Home_Searching_Start" xml:space="preserve"><value>Checking your connection first.</value></data>
+  <data name="Home_Searching_Detail" xml:space="preserve"><value>Trying strategy {0} of {1}.</value></data>
+  <data name="Home_Starting" xml:space="preserve"><value>Starting…</value></data>
+  <data name="Home_Connected" xml:space="preserve"><value>Connected</value></data>
+  <data name="Home_Connected_Detail" xml:space="preserve"><value>Discord is reachable. You can keep Ferrydpi running in the background.</value></data>
+  <data name="Home_Partial_Detail" xml:space="preserve"><value>Only part of Discord works with the best strategy found. Try "Search for a better one" in the strategy finder.</value></data>
+  <data name="Home_Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Home_NoBlock" xml:space="preserve"><value>No block found</value></data>
+  <data name="Home_NoBlock_Detail" xml:space="preserve"><value>Discord already works without an engine on this connection. Voice may still be blocked.</value></data>
+  <data name="Home_StartAnyway" xml:space="preserve"><value>Start anyway for voice</value></data>
+  <data name="Home_Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Home_Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="Home_Cancel" xml:space="preserve"><value>Cancel search</value></data>
+  <data name="Home_Operator" xml:space="preserve"><value>Provider: {0}</value></data>
+  <data name="Home_Operator_Unknown" xml:space="preserve"><value>Provider: unknown</value></data>
+  <data name="Home_Profile_Desc" xml:space="preserve"><value>Messages, voice and media</value></data>
+  <data name="Status_Messages_Off" xml:space="preserve"><value>Messages: off</value></data>
+  <data name="Status_Messages_Testing" xml:space="preserve"><value>Messages: testing</value></data>
+  <data name="Status_Messages_Ok" xml:space="preserve"><value>Messages work</value></data>
+  <data name="Status_Messages_Open" xml:space="preserve"><value>Messages open</value></data>
+  <data name="Status_Messages_Partial" xml:space="preserve"><value>Messages: partly</value></data>
+  <data name="Status_Messages_Fail" xml:space="preserve"><value>Messages blocked</value></data>
+  <data name="Status_Voice_Off" xml:space="preserve"><value>Voice: off</value></data>
+  <data name="Status_Voice_Waiting" xml:space="preserve"><value>Voice: waiting</value></data>
+  <data name="Status_Voice_Ok" xml:space="preserve"><value>Voice works</value></data>
+  <data name="Status_Voice_Fail" xml:space="preserve"><value>Voice does not work</value></data>
+  <data name="Status_Voice_Unverified" xml:space="preserve"><value>Voice: confirm in Discord</value></data>
+  <data name="Voice_Question_Title" xml:space="preserve"><value>Does voice work?</value></data>
+  <data name="Voice_Question_Body" xml:space="preserve"><value>Voice cannot be tested without signing in. Join a voice channel in Discord and tell us.</value></data>
+  <data name="Voice_Works" xml:space="preserve"><value>It works</value></data>
+  <data name="Voice_Fails" xml:space="preserve"><value>Try another</value></data>
+  <data name="Action_Retry" xml:space="preserve"><value>Try again</value></data>
+  <data name="Action_Research" xml:space="preserve"><value>Search again</value></data>
+  <data name="Action_RestartElevated" xml:space="preserve"><value>Restart as administrator</value></data>
+  <data name="Action_CleanDriver" xml:space="preserve"><value>Clean driver</value></data>
+  <data name="Action_Report" xml:space="preserve"><value>Create diagnostic report</value></data>
+  <data name="Error_Stale" xml:space="preserve"><value>The saved strategy no longer works on this connection.</value></data>
+  <data name="Error_NothingWorked" xml:space="preserve"><value>No strategy opened Discord on this connection. A diagnostic report helps us add one that works.</value></data>
+  <data name="Error_NotElevated" xml:space="preserve"><value>The packet engine needs administrator rights.</value></data>
+  <data name="Error_Integrity" xml:space="preserve"><value>Engine files are missing or changed. Antivirus software may have quarantined them. Ferrydpi never turns antivirus off.</value></data>
+  <data name="Error_Conflict" xml:space="preserve"><value>Another DPI tool is running: {0}. Close it, then try again.</value></data>
+  <data name="Error_Driver" xml:space="preserve"><value>The WinDivert driver could not be loaded. Cleaning the driver usually fixes this.</value></data>
+  <data name="Error_Crashed" xml:space="preserve"><value>The engine stopped unexpectedly twice.</value></data>
+  <data name="Error_Engine" xml:space="preserve"><value>The engine could not start. The log has the details.</value></data>
+  <data name="Finder_Intro" xml:space="preserve"><value>Ferrydpi tries strategies on your own connection, lightest first, and keeps the first one that opens Discord.</value></data>
+  <data name="Finder_Start" xml:space="preserve"><value>Start search</value></data>
+  <data name="Finder_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Finder_Better" xml:space="preserve"><value>Search for a better one</value></data>
+  <data name="Finder_Tried" xml:space="preserve"><value>Tried</value></data>
+  <data name="Finder_TriedList" xml:space="preserve"><value>Tried strategies</value></data>
+  <data name="Finder_Empty" xml:space="preserve"><value>Nothing tried yet. Start a search to see results here.</value></data>
+  <data name="Finder_Baseline" xml:space="preserve"><value>Checking your connection without an engine…</value></data>
+  <data name="Finder_Trying" xml:space="preserve"><value>Trying strategy</value></data>
+  <data name="Finder_Time" xml:space="preserve"><value>Elapsed {0}</value></data>
+  <data name="Finder_Time_Remaining" xml:space="preserve"><value>Elapsed {0}, about {1} left</value></data>
+  <data name="Finder_Passed" xml:space="preserve"><value>Passed</value></data>
+  <data name="Finder_PassedSome" xml:space="preserve"><value>{0} of {1} passed</value></data>
+  <data name="Finder_Failed" xml:space="preserve"><value>Failed</value></data>
+  <data name="Finder_Test_Web" xml:space="preserve"><value>Web</value></data>
+  <data name="Finder_Test_Gateway" xml:space="preserve"><value>Gateway</value></data>
+  <data name="Finder_Test_Voice" xml:space="preserve"><value>Voice</value></data>
+  <data name="Finder_Test_Waiting" xml:space="preserve"><value>Waiting</value></data>
+  <data name="Finder_Test_None" xml:space="preserve"><value>Not tested</value></data>
+  <data name="Finder_Test_Pass" xml:space="preserve"><value>Passed</value></data>
+  <data name="Finder_Test_Fail" xml:space="preserve"><value>Failed ({0})</value></data>
+  <data name="Finder_Outcome_Found" xml:space="preserve"><value>Found a strategy that opens Discord.</value></data>
+  <data name="Finder_Outcome_Partial" xml:space="preserve"><value>The best strategy opens Discord only partly.</value></data>
+  <data name="Finder_Outcome_NoBlock" xml:space="preserve"><value>No block on this connection.</value></data>
+  <data name="Finder_Outcome_NothingWorked" xml:space="preserve"><value>No strategy worked.</value></data>
+  <data name="Finder_Outcome_EngineFailed" xml:space="preserve"><value>The engine could not run. See the home screen.</value></data>
+  <data name="Finder_Outcome_Cancelled" xml:space="preserve"><value>Search cancelled.</value></data>
+  <data name="Reason_timeout" xml:space="preserve"><value>timed out</value></data>
+  <data name="Reason_reset" xml:space="preserve"><value>connection reset</value></data>
+  <data name="Reason_tls" xml:space="preserve"><value>TLS error</value></data>
+  <data name="Reason_dns" xml:space="preserve"><value>name not resolved</value></data>
+  <data name="Reason_refused" xml:space="preserve"><value>refused</value></data>
+  <data name="Reason_no-hello" xml:space="preserve"><value>no answer</value></data>
+  <data name="Reason_unexpected-body" xml:space="preserve"><value>unexpected page</value></data>
+  <data name="Logs_All" xml:space="preserve"><value>All</value></data>
+  <data name="Logs_Info" xml:space="preserve"><value>Info</value></data>
+  <data name="Logs_Warning" xml:space="preserve"><value>Warnings</value></data>
+  <data name="Logs_Error" xml:space="preserve"><value>Errors</value></data>
+  <data name="Logs_Search" xml:space="preserve"><value>Search logs</value></data>
+  <data name="Logs_OpenFolder" xml:space="preserve"><value>Open folder</value></data>
+  <data name="Settings_Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="Settings_FollowWindows" xml:space="preserve"><value>Follow Windows</value></data>
+  <data name="Settings_Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Settings_Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Settings_Close" xml:space="preserve"><value>When the window is closed</value></data>
+  <data name="Settings_Close_Help" xml:space="preserve"><value>Keeping Ferrydpi in the tray keeps Discord open.</value></data>
+  <data name="Settings_Close_Tray" xml:space="preserve"><value>Keep running in the tray</value></data>
+  <data name="Settings_Close_Exit" xml:space="preserve"><value>Exit Ferrydpi</value></data>
+  <data name="Settings_Privacy" xml:space="preserve"><value>Privacy and external requests</value></data>
+  <data name="Settings_Privacy_Help" xml:space="preserve"><value>Ferrydpi sends no telemetry. Each request below can be turned off.</value></data>
+  <data name="Settings_Asn" xml:space="preserve"><value>Detect my internet provider</value></data>
+  <data name="Settings_Asn_Help" xml:space="preserve"><value>Asks RIPEstat (RIPE NCC) which network you are on, so strategies that work for your provider are tried first. Your IP address goes to RIPEstat but is never stored by Ferrydpi.</value></data>
+  <data name="Settings_Troubleshoot" xml:space="preserve"><value>Troubleshooting</value></data>
+  <data name="Settings_Report" xml:space="preserve"><value>Create diagnostic report</value></data>
+  <data name="Settings_Report_Help" xml:space="preserve"><value>A zip with logs and test results. Your user name, computer name and IP address are removed.</value></data>
+  <data name="Settings_Driver" xml:space="preserve"><value>Clean driver</value></data>
+  <data name="Settings_Driver_Help" xml:space="preserve"><value>Stops the engine and removes the WinDivert driver service. Use it if the engine fails to start.</value></data>
+  <data name="Settings_Data" xml:space="preserve"><value>Open data folder</value></data>
+  <data name="Settings_Data_Help" xml:space="preserve"><value>Settings, logs and saved strategies are stored here:</value></data>
+  <data name="Driver_Clean_Title" xml:space="preserve"><value>Clean the WinDivert driver?</value></data>
+  <data name="Driver_Clean_Body" xml:space="preserve"><value>Ferrydpi will stop its engine and remove the WinDivert driver service. It is installed again the next time you press Start.</value></data>
+  <data name="Driver_Clean_InUse" xml:space="preserve"><value>These programs may also use WinDivert and stop working: {0}</value></data>
+  <data name="Driver_Clean_Confirm" xml:space="preserve"><value>Clean driver</value></data>
+  <data name="Driver_Clean_Done_Title" xml:space="preserve"><value>Driver cleaned</value></data>
+  <data name="Driver_Clean_Done_Body" xml:space="preserve"><value>The WinDivert driver service was removed.</value></data>
+  <data name="Driver_Clean_Failed_Title" xml:space="preserve"><value>Driver could not be removed</value></data>
+  <data name="Driver_Clean_Failed_Body" xml:space="preserve"><value>Another program may be using it. Close other DPI or firewall tools and try again, or restart Windows.</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>Create a diagnostic report?</value></data>
+  <data name="Report_Body" xml:space="preserve"><value>The zip will contain these files. Personal data is masked. Nothing is uploaded; you decide where to share it.</value></data>
+  <data name="Report_Choose" xml:space="preserve"><value>Choose where to save</value></data>
+  <data name="Report_Done_Title" xml:space="preserve"><value>Report saved</value></data>
+  <data name="Report_Done_Body" xml:space="preserve"><value>You can attach the zip to a GitHub issue so we can help.</value></data>
+  <data name="Report_OpenIssue" xml:space="preserve"><value>Report on GitHub</value></data>
+  <data name="Report_Failed_Title" xml:space="preserve"><value>Report could not be saved</value></data>
+  <data name="Report_Failed_Body" xml:space="preserve"><value>Choose another folder and try again.</value></data>
+  <data name="About_Desc" xml:space="preserve"><value>Ferrydpi unblocks Discord and other sites using the zapret and ByeDPI engines. It finds a working strategy on your own connection.</value></data>
+  <data name="About_Privacy" xml:space="preserve"><value>No telemetry. No accounts. Every external request can be turned off in Settings. Open source under GPLv3.</value></data>
+  <data name="About_GitHub" xml:space="preserve"><value>Source code on GitHub</value></data>
+  <data name="About_Licenses" xml:space="preserve"><value>Licenses</value></data>
+  <data name="About_Notices" xml:space="preserve"><value>Third-party components</value></data>
+  <data name="FirstRun_1_Title" xml:space="preserve"><value>Welcome to Ferrydpi</value></data>
+  <data name="FirstRun_1_Does" xml:space="preserve"><value>Ferrydpi changes how your computer's own traffic to Discord looks, so your provider's filter lets it through. It runs only on this computer.</value></data>
+  <data name="FirstRun_1_DoesNot" xml:space="preserve"><value>It is not a VPN: your traffic does not go through another server, and your IP address does not change.</value></data>
+  <data name="FirstRun_2_Title" xml:space="preserve"><value>Your privacy</value></data>
+  <data name="FirstRun_2_Body" xml:space="preserve"><value>Ferrydpi sends no telemetry. It only connects to Discord to test strategies and, if you allow it, to RIPEstat to learn your provider.</value></data>
+  <data name="FirstRun_3_Title" xml:space="preserve"><value>Antivirus and games</value></data>
+  <data name="FirstRun_3_Antivirus" xml:space="preserve"><value>Some antivirus programs flag the WinDivert driver because it can modify network packets. Ferrydpi ships the official, signed driver and never turns your antivirus off.</value></data>
+  <data name="FirstRun_3_AntiCheat" xml:space="preserve"><value>Some anti-cheat systems (for example Vanguard or FACEIT) may refuse to run next to a packet driver. Stop Ferrydpi before playing those games.</value></data>
+  <data name="FirstRun_Later" xml:space="preserve"><value>Later</value></data>
+  <data name="FirstRun_Search" xml:space="preserve"><value>Find a strategy</value></data>
 </root>

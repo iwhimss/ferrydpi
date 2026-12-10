@@ -1,0 +1,163 @@
+using System.Diagnostics;
+using System.Text.Json;
+using System.Windows;
+using Ferrydpi.App.Localization;
+using Ferrydpi.Core.Common;
+using Ferrydpi.Core.Control;
+using Ferrydpi.Core.Diagnostics;
+using Ferrydpi.Core.Engines;
+using Ferrydpi.Core.Engines.Zapret;
+using Ferrydpi.Core.Network;
+using Ferrydpi.Core.Paths;
+using Ferrydpi.Core.Platform;
+using Ferrydpi.Core.Settings;
+using Microsoft.Extensions.Logging;
+using Microsoft.Win32;
+
+namespace Ferrydpi.App.Services;
+
+/// <summary>Actions reachable from several screens (error buttons, settings, tray).</summary>
+public sealed class AppActions(
+    DialogService dialogs,
+    ConnectionController controller,
+    WinDivertService driver,
+    DiagnosticReportBuilder reports,
+    EngineIntegrity integrity,
+    ConflictDetector conflicts,
+    AsnResolver asn,
+    SettingsStore settings,
+    AppPaths paths,
+    ILogger<AppActions> logger)
+{
+    public const string RepositoryUrl = "https://github.com/iwhimss/ferrydpi";
+
+    public static string Version => typeof(AppActions).Assembly.GetName().Version?.ToString(3) ?? "?";
+
+    public async Task RestartElevatedAsync()
+    {
+        var ok = await dialogs.ShowAsync(new DialogRequest
+        {
+            Title = Loc.Get("Elevation_Title"),
+            Body = Loc.Get("Elevation_Body"),
+            ConfirmText = Loc.Get("Elevation_Restart"),
+            CancelText = Loc.Get("Common_Cancel"),
+        });
+        if (!ok) return;
+        await controller.StopAsync();
+        if (Elevation.TryRestartElevated()) Application.Current.Shutdown(0);
+    }
+
+    /// <summary>Stops our engine, then removes the WinDivert service after explicit consent.</summary>
+    public async Task CleanDriverAsync()
+    {
+        var others = conflicts.Detect(new HashSet<int>()).Where(c => c.Blocks).Select(c => c.ProcessName).Distinct().ToList();
+        var body = Loc.Get("Driver_Clean_Body");
+        if (others.Count > 0) body += "\n\n" + Loc.Format("Driver_Clean_InUse", string.Join(", ", others));
+
+        var ok = await dialogs.ShowAsync(new DialogRequest
+        {
+            Title = Loc.Get("Driver_Clean_Title"),
+            Body = body,
+            ConfirmText = Loc.Get("Driver_Clean_Confirm"),
+            CancelText = Loc.Get("Common_Cancel"),
+            IsDanger = true,
+        });
+        if (!ok) return;
+
+        if (!Elevation.IsElevated)
+        {
+            await RestartElevatedAsync();
+            return;
+        }
+
+        await controller.StopAsync();
+        var cleaned = await Task.Run(driver.Clean);
+        await Info(cleaned ? "Driver_Clean_Done" : "Driver_Clean_Failed");
+    }
+
+    public async Task CreateReportAsync()
+    {
+        var ok = await dialogs.ShowAsync(new DialogRequest
+        {
+            Title = Loc.Get("Report_Title"),
+            Body = Loc.Get("Report_Body"),
+            Items = reports.PlannedContents(),
+            ConfirmText = Loc.Get("Report_Choose"),
+            CancelText = Loc.Get("Common_Cancel"),
+        });
+        if (!ok) return;
+
+        var dialog = new SaveFileDialog
+        {
+            FileName = $"ferrydpi-report-{DateTime.Now:yyyyMMdd-HHmm}.zip",
+            Filter = "Zip (*.zip)|*.zip",
+            InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
+        };
+        if (dialog.ShowDialog(Application.Current.MainWindow) != true) return;
+
+        try
+        {
+            var snapshot = Snapshot();
+            await Task.Run(() => reports.Build(dialog.FileName, snapshot));
+            logger.LogInformation("Diagnostic report created");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            logger.LogError(ex, "Diagnostic report failed");
+            await Info("Report_Failed");
+            return;
+        }
+
+        var issue = await dialogs.ShowAsync(new DialogRequest
+        {
+            Title = Loc.Get("Report_Done_Title"),
+            Body = Loc.Get("Report_Done_Body"),
+            ConfirmText = Loc.Get("Report_OpenIssue"),
+            CancelText = Loc.Get("Common_Close"),
+        });
+        if (issue) OpenUrl($"{RepositoryUrl}/issues/new?template=sorun-bildirimi.yml");
+        OpenFolder(Path.GetDirectoryName(dialog.FileName)!);
+    }
+
+    public static void OpenUrl(string url) => Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+
+    public static void OpenFolder(string path)
+    {
+        Directory.CreateDirectory(path);
+        Process.Start(new ProcessStartInfo("explorer.exe") { ArgumentList = { path }, UseShellExecute = false });
+    }
+
+    public Task Info(string key) => dialogs.ShowAsync(new DialogRequest
+    {
+        Title = Loc.Get(key + "_Title"),
+        Body = Loc.Get(key + "_Body"),
+        ConfirmText = Loc.Get("Common_Ok"),
+    });
+
+    private DiagnosticSnapshot Snapshot()
+    {
+        var s = settings.Current;
+        var check = integrity.Verify(ZapretEngine.EngineId, force: true);
+        var driverStates = driver.Query();
+        var summary = new List<KeyValuePair<string, string>>
+        {
+            new("Ferrydpi", Version),
+            new("Windows", Environment.OSVersion.Version.ToString()),
+            new("Architecture", System.Runtime.InteropServices.RuntimeInformation.OSArchitecture.ToString()),
+            new("Language", Loc.Instance.LanguageCode),
+            new("Portable", paths.IsPortable.ToString()),
+            new("Elevated", Elevation.IsElevated.ToString()),
+            new("Operator", asn.Current is { } a ? $"{a.DisplayName} (AS{a.Asn})" : "unknown"),
+            new("Strategy", s.SelectedStrategies.TryGetValue("discord", out var sel) ? string.Join(", ", sel.StrategyIds) : "none"),
+            new("Connection", controller.Status.State + " " + controller.Status.Problem),
+            new("Engine", $"{controller.Engine.State} {controller.Engine.LastError.Kind}"),
+            new("Engine files", check.IsOk ? $"ok ({check.Version})" : string.Join("; ", check.Issues.Select(i => $"{i.RelativePath} {i.Problem}"))),
+            new("Conflicts", string.Join(", ", conflicts.Detect(new HashSet<int>()).Select(c => $"{c.ProcessName} {c.Kind}")) is { Length: > 0 } c ? c : "none"),
+            new("WinDivert", string.Join(", ", driverStates.Select(kv => $"{kv.Key}={kv.Value}"))),
+        };
+
+        var probes = JsonSerializer.Serialize(controller.LastFinderResult, AtomicFile.JsonOptions);
+        var settingsJson = JsonSerializer.Serialize(s, AtomicFile.JsonOptions);
+        return new DiagnosticSnapshot(summary, probes, settingsJson);
+    }
+}

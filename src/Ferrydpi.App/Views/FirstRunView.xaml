@@ -1,0 +1,59 @@
+<UserControl x:Class="Ferrydpi.App.Views.FirstRunView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:Ferrydpi.App.Controls"
+             xmlns:m="clr-namespace:Ferrydpi.App.Motion"
+             xmlns:loc="clr-namespace:Ferrydpi.App.Localization">
+  <UserControl.Resources>
+    <BooleanToVisibilityConverter x:Key="Vis" />
+  </UserControl.Resources>
+  <Grid Background="{DynamicResource Brush.Background}">
+    <Border Style="{StaticResource Card}" MaxWidth="560" VerticalAlignment="Center" Margin="32" m:Motion.FloatRise="0">
+      <StackPanel>
+        <m:SwapText Text="{Binding StepText}" TextStyle="{StaticResource Text.Label}" Foreground="{DynamicResource Brush.TextSecondary}" Height="16" HorizontalAlignment="Left" MinWidth="40" />
+
+        <!-- Step 1: what Ferrydpi does and does not do -->
+        <StackPanel Visibility="{Binding IsStep1, Converter={StaticResource Vis}}" Margin="0,8,0,0">
+          <c:IconView Size="24" Icon="{StaticResource Icon.Ship}" Foreground="{DynamicResource Brush.Accent}" HorizontalAlignment="Left" />
+          <TextBlock Text="{loc:Str FirstRun_1_Title}" Style="{StaticResource Text.Page}" Margin="0,12,0,0" />
+          <TextBlock Text="{loc:Str FirstRun_1_Does}" Style="{StaticResource Text.Body}" Margin="0,12,0,0" />
+          <TextBlock Text="{loc:Str FirstRun_1_DoesNot}" Style="{StaticResource Text.Help}" Margin="0,12,0,0" />
+        </StackPanel>
+
+        <!-- Step 2: privacy and external requests -->
+        <StackPanel Visibility="{Binding IsStep2, Converter={StaticResource Vis}}" Margin="0,8,0,0">
+          <c:IconView Size="24" Icon="{StaticResource Icon.Lock}" Foreground="{DynamicResource Brush.Success}" HorizontalAlignment="Left" />
+          <TextBlock Text="{loc:Str FirstRun_2_Title}" Style="{StaticResource Text.Page}" Margin="0,12,0,0" />
+          <TextBlock Text="{loc:Str FirstRun_2_Body}" Style="{StaticResource Text.Body}" Margin="0,12,0,0" />
+          <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding AllowAsnLookup}" Margin="0,16,0,0" AutomationProperties.Name="{loc:Str Settings_Asn}">
+            <StackPanel>
+              <TextBlock Text="{loc:Str Settings_Asn}" Style="{StaticResource Text.Body}" />
+              <TextBlock Text="{loc:Str Settings_Asn_Help}" Style="{StaticResource Text.Help}" Margin="0,4,0,0" />
+            </StackPanel>
+          </CheckBox>
+        </StackPanel>
+
+        <!-- Step 3: antivirus and anti-cheat -->
+        <StackPanel Visibility="{Binding IsStep3, Converter={StaticResource Vis}}" Margin="0,8,0,0">
+          <c:IconView Size="24" Icon="{StaticResource Icon.ShieldAlert}" Foreground="{DynamicResource Brush.Warning}" HorizontalAlignment="Left" />
+          <TextBlock Text="{loc:Str FirstRun_3_Title}" Style="{StaticResource Text.Page}" Margin="0,12,0,0" />
+          <TextBlock Text="{loc:Str FirstRun_3_Antivirus}" Style="{StaticResource Text.Body}" Margin="0,12,0,0" />
+          <TextBlock Text="{loc:Str FirstRun_3_AntiCheat}" Style="{StaticResource Text.Help}" Margin="0,12,0,0" />
+        </StackPanel>
+
+        <Grid Margin="0,32,0,0">
+          <Button Style="{StaticResource Button.Text}" HorizontalAlignment="Left" Content="{loc:Str Common_Back}" Command="{Binding BackCommand}"
+                  Visibility="{Binding CanGoBack, Converter={StaticResource Vis}}" />
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Style="{StaticResource Button.Primary}" Content="{loc:Str Common_Continue}" Command="{Binding NextCommand}"
+                    Visibility="{Binding IsLast, Converter={x:Static c:InvertVisibility.Instance}}" />
+            <Button Style="{StaticResource Button.Text}" Content="{loc:Str FirstRun_Later}" Command="{Binding FinishCommand}" CommandParameter="later" Margin="0,0,8,0"
+                    Visibility="{Binding IsLast, Converter={StaticResource Vis}}" />
+            <Button Style="{StaticResource Button.Primary}" Content="{loc:Str FirstRun_Search}" Command="{Binding FinishCommand}" CommandParameter="search"
+                    c:Ui.Icon="{StaticResource Icon.Radar}" Visibility="{Binding IsLast, Converter={StaticResource Vis}}" />
+          </StackPanel>
+        </Grid>
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

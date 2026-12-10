@@ -1,7 +1,7 @@
 # Faz 8 — Sistem tepsisi ve yaşam döngüsü
 
 **Sürüm:** v0.1.0
-**Durum:** Bekliyor
+**Durum:** Devam ediyor
 
 ## Amaç
 Ferrydpi pencere kapalıyken tepside yaşar: durum ikonu, hızlı aç/kapa. Uygulama çökse, elektrik gitse ya da yarıda kapansa bile bir sonraki açılışta sistemi temiz bir hale getirir.

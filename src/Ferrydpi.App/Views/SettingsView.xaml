@@ -1,0 +1,71 @@
+<UserControl x:Class="Ferrydpi.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:Ferrydpi.App.Controls"
+             xmlns:m="clr-namespace:Ferrydpi.App.Motion"
+             xmlns:loc="clr-namespace:Ferrydpi.App.Localization">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+    <StackPanel MaxWidth="720" Margin="32,24,32,32">
+      <TextBlock Text="{loc:Str Nav_Settings}" Style="{StaticResource Text.Page}" />
+
+      <!-- Appearance -->
+      <Border Style="{StaticResource Card}" Margin="0,24,0,0" m:Motion.FloatRise="0">
+        <StackPanel>
+          <TextBlock Text="{loc:Str Settings_Appearance}" Style="{StaticResource Text.CardTitle}" />
+          <TextBlock Text="{loc:Str Settings_Language}" Style="{StaticResource Text.Help}" Margin="0,16,0,8" />
+          <WrapPanel>
+            <RadioButton Style="{StaticResource Segment}" GroupName="Lang" Content="{loc:Str Settings_FollowWindows}" IsChecked="{Binding LangSystem}" />
+            <RadioButton Style="{StaticResource Segment}" GroupName="Lang" Content="Türkçe" IsChecked="{Binding LangTr}" />
+            <RadioButton Style="{StaticResource Segment}" GroupName="Lang" Content="English" IsChecked="{Binding LangEn}" />
+          </WrapPanel>
+          <TextBlock Text="{loc:Str Settings_Theme}" Style="{StaticResource Text.Help}" Margin="0,16,0,8" />
+          <WrapPanel>
+            <RadioButton Style="{StaticResource Segment}" GroupName="Theme" Content="{loc:Str Settings_FollowWindows}" IsChecked="{Binding ThemeSystem}" />
+            <RadioButton Style="{StaticResource Segment}" GroupName="Theme" Content="{loc:Str Settings_Light}" IsChecked="{Binding ThemeLight}" />
+            <RadioButton Style="{StaticResource Segment}" GroupName="Theme" Content="{loc:Str Settings_Dark}" IsChecked="{Binding ThemeDark}" />
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Behaviour -->
+      <Border Style="{StaticResource Card}" Margin="0,24,0,0" m:Motion.FloatRise="1">
+        <StackPanel>
+          <TextBlock Text="{loc:Str Settings_Close}" Style="{StaticResource Text.CardTitle}" />
+          <TextBlock Text="{loc:Str Settings_Close_Help}" Style="{StaticResource Text.Help}" Margin="0,8,0,8" />
+          <WrapPanel>
+            <RadioButton Style="{StaticResource Segment}" GroupName="Close" Content="{loc:Str Settings_Close_Tray}" IsChecked="{Binding CloseToTray}" />
+            <RadioButton Style="{StaticResource Segment}" GroupName="Close" Content="{loc:Str Settings_Close_Exit}" IsChecked="{Binding CloseExits}" />
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Privacy -->
+      <Border Style="{StaticResource Card}" Margin="0,24,0,0" m:Motion.FloatRise="2">
+        <StackPanel>
+          <TextBlock Text="{loc:Str Settings_Privacy}" Style="{StaticResource Text.CardTitle}" />
+          <TextBlock Text="{loc:Str Settings_Privacy_Help}" Style="{StaticResource Text.Help}" Margin="0,8,0,8" />
+          <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding AllowAsnLookup}" AutomationProperties.Name="{loc:Str Settings_Asn}">
+            <StackPanel>
+              <TextBlock Text="{loc:Str Settings_Asn}" Style="{StaticResource Text.Body}" />
+              <TextBlock Text="{loc:Str Settings_Asn_Help}" Style="{StaticResource Text.Help}" Margin="0,4,0,0" />
+            </StackPanel>
+          </CheckBox>
+        </StackPanel>
+      </Border>
+
+      <!-- Troubleshooting -->
+      <Border Style="{StaticResource Card}" Margin="0,24,0,0" m:Motion.FloatRise="3">
+        <StackPanel>
+          <TextBlock Text="{loc:Str Settings_Troubleshoot}" Style="{StaticResource Text.CardTitle}" />
+          <TextBlock Text="{loc:Str Settings_Report_Help}" Style="{StaticResource Text.Help}" Margin="0,8,0,8" />
+          <Button Style="{StaticResource Button.Secondary}" HorizontalAlignment="Left" Content="{loc:Str Settings_Report}" Command="{Binding CreateReportCommand}" c:Ui.Icon="{StaticResource Icon.Archive}" />
+          <TextBlock Text="{loc:Str Settings_Driver_Help}" Style="{StaticResource Text.Help}" Margin="0,24,0,8" />
+          <Button Style="{StaticResource Button.Danger}" HorizontalAlignment="Left" Content="{loc:Str Settings_Driver}" Command="{Binding CleanDriverCommand}" c:Ui.Icon="{StaticResource Icon.Trash}" />
+          <TextBlock Text="{loc:Str Settings_Data_Help}" Style="{StaticResource Text.Help}" Margin="0,24,0,0" />
+          <TextBlock Text="{Binding DataDirectory}" Style="{StaticResource Text.Mono}" Foreground="{DynamicResource Brush.TextSecondary}" Margin="0,4,0,8" />
+          <Button Style="{StaticResource Button.Text}" HorizontalAlignment="Left" Content="{loc:Str Settings_Data}" Command="{Binding OpenDataFolderCommand}" c:Ui.Icon="{StaticResource Icon.Folder}" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
