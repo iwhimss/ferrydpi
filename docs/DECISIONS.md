@@ -77,3 +77,23 @@
 - **Karar:** zapret (winws) varsayılan motor, ByeDPI sürücüsüz güvenli mod. Ferrydpi sadece arayüz, strateji bulma ve yaşam döngüsü yönetimi yapar.
 - **Neden:** Olgun, test edilmiş motorlar var; asıl eksik kolay kullanım ve otomatik strateji bulma.
 - **Alternatifler:** Kendi DPI motorunu yazmak (çok büyük iş, risk).
+
+## 2026-12-11 — Tepsi ikonu çalışma anında çizilir
+- **Karar:** Tepsi ikonu, Lucide `ship` geometrisi ve tema token'larından çalışma anında çok boyutlu bir .ico olarak çizilir; repoda ikon görseli yok. Kütüphane H.NotifyIcon.Wpf 2.3.2 (2.4.x .NET 8'i hedeflemiyor).
+- **Neden:** Görev çubuğu teması (açık/koyu) × 4 durum için ayrı dosya tutmak yerine tek kaynak; renkler DESIGN.md ile kendiliğinden uyumlu kalır.
+- **Alternatifler:** Hazır .ico dosyaları (8 dosya, elle senkron), Windows Forms NotifyIcon (WinForms bağımlılığı).
+
+## 2026-12-11 — Çökme kurtarması kullanıcıya sorar
+- **Karar:** Açılışta yalnızca bizim `engines` klasörümüzden çalışan yetim `winws.exe` sessizce durdurulur. Kullanılmayan WinDivert sürücüsü yalnızca bildirilir; temizlik kullanıcı onayıyla yapılır. Başka programlara dokunulmaz.
+- **Neden:** "Sistemi değiştiren her işlem açık onay ister" kuralı; WinDivert'i başka araçlar da kullanabilir.
+- **Alternatifler:** Sürücüyü her açılışta otomatik silmek.
+
+## 2026-12-11 — ReadyToRun kapalı
+- **Karar:** Taşınabilir paket ReadyToRun olmadan yayımlanır (`package.ps1 -ReadyToRun` ile açılabilir).
+- **Neden:** Ölçümde pencere iki durumda da ~0,8 sn'de açıldı; ReadyToRun zip'i 69 MB'tan 78 MB'a çıkardı.
+- **Alternatifler:** ReadyToRun açık; tek dosya (single-file) yayın (motorlar yine ayrı dosya olmak zorunda, kazanç yok).
+
+## 2026-12-11 — Motorsuz geliştirme makinesi
+- **Karar:** Geliştirme makinesinde Defender zapret arşivini karantinaya aldığı için yerel derlemeler `fetch-deps.ps1 -SkipEngines` ile yapılır; motorlu paket CI'da üretilir. Defender ayarlarına dokunulmaz, istisna eklenmez.
+- **Neden:** Güvenlik ayarı kapatılmaz kuralı.
+- **Alternatifler:** Defender istisnası (kural dışı).

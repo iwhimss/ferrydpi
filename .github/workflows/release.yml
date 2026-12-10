@@ -1,0 +1,39 @@
+name: Release
+
+# Builds the portable zip for a version tag and attaches it to a DRAFT pre-release.
+# Publishing the release stays a manual step.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Check tag matches Directory.Build.props
+        shell: pwsh
+        run: |
+          $version = ([xml](Get-Content Directory.Build.props -Raw)).Project.PropertyGroup.Version | Select-Object -First 1
+          if ("v$version" -ne "${{ github.ref_name }}") { throw "Tag ${{ github.ref_name }} does not match version $version" }
+
+      - name: Package (fetch pinned engines, test, publish, checksums)
+        shell: pwsh
+        run: ./build/package.ps1
+
+      - name: Create draft pre-release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $zip = Get-ChildItem artifacts/release/*.zip | Select-Object -First 1
+          gh release create "${{ github.ref_name }}" $zip.FullName "$($zip.FullName).sha256" `
+            --draft --prerelease --title "Ferrydpi ${{ github.ref_name }}" --notes-file .github/RELEASE_TEMPLATE.md

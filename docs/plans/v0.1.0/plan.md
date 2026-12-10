@@ -1,6 +1,6 @@
 # v0.1.0 — Çekirdek: zapret ile Discord
 
-**Durum:** Uygulanıyor <!-- Planlanıyor / Onaylandı / Uygulanıyor / Test bekliyor / Tamamlandı -->
+**Durum:** Test bekliyor <!-- Planlanıyor / Onaylandı / Uygulanıyor / Test bekliyor / Tamamlandı -->
 **Başlangıç:** 2026-12-10
 **GDD'den seçilen sistem(ler):** zapret motor yönetimi, Discord profili, Strateji bulucu, Ana ekran, Loglama + log ekranı, Çoklu dil (TR/EN), Sistem tepsisi (temel), Sürücü temizleme, Operatör (ASN) algılama, Tanı raporu
 
@@ -9,21 +9,21 @@ Teknik bilgisi olmayan bir kullanıcı taşınabilir zip'i açıp Ferrydpi'yi ç
 
 ## Kapsam
 ### Yeni özellikler
-- [ ] Sürüm bilgisini güncelle (0.1.0).
-- [ ] Çözüm iskeleti: WPF uygulaması, Core kütüphanesi, test projesi, CI (faz 1)
-- [ ] Ayarlar, veri klasörü, seviyeli log + maskeleme, TR/EN yerelleştirme (faz 1)
-- [ ] Motor ikilisi hattı: sabit sürüm + SHA256 kilidi, lisans bildirimleri (faz 2)
-- [ ] zapret motor yönetimi + WinDivert durum/temizlik + çakışma algılama (faz 3)
-- [ ] Profil ve strateji veri modeli, Discord profili, gömülü strateji listesi (faz 4)
-- [ ] Erişim testleri (web, gateway, ses) + strateji bulucu + strateji hafızası (faz 5)
-- [ ] Operatör (ASN) algılama + tanı raporu (faz 6)
-- [ ] Arayüz: tema, hareket, ikonlar, tüm v0.1 ekranları, ilk açılış (faz 7)
-- [ ] Sistem tepsisi + uygulama yaşam döngüsü + yetim süreç kurtarma (faz 8)
-- [ ] Paketleme (taşınabilir zip) + sürüm sonu (faz 9)
+- [x] Sürüm bilgisini güncelle (0.1.0).
+- [x] Çözüm iskeleti: WPF uygulaması, Core kütüphanesi, test projesi, CI (faz 1)
+- [x] Ayarlar, veri klasörü, seviyeli log + maskeleme, TR/EN yerelleştirme (faz 1)
+- [x] Motor ikilisi hattı: sabit sürüm + SHA256 kilidi, lisans bildirimleri (faz 2)
+- [x] zapret motor yönetimi + WinDivert durum/temizlik + çakışma algılama (faz 3)
+- [x] Profil ve strateji veri modeli, Discord profili, gömülü strateji listesi (faz 4)
+- [x] Erişim testleri (web, gateway, ses) + strateji bulucu + strateji hafızası (faz 5)
+- [x] Operatör (ASN) algılama + tanı raporu (faz 6)
+- [x] Arayüz: tema, hareket, ikonlar, tüm v0.1 ekranları, ilk açılış (faz 7)
+- [x] Sistem tepsisi + uygulama yaşam döngüsü + yetim süreç kurtarma (faz 8)
+- [x] Paketleme (taşınabilir zip) + sürüm sonu (faz 9)
 ### Sorunlar
 - [ ] —
 ### Stil değişiklikleri
-- [ ] DESIGN.md token'larının ilk uygulaması (faz 7)
+- [x] DESIGN.md token'larının ilk uygulaması (faz 7)
 
 ## Fazlar
 | # | Faz | Durum | Detay |
@@ -36,7 +36,7 @@ Teknik bilgisi olmayan bir kullanıcı taşınabilir zip'i açıp Ferrydpi'yi ç
 | 6 | Operatör algılama ve tanı raporu | Bitti | `faz-06.md` |
 | 7 | Arayüz | Bitti | `faz-07.md` |
 | 8 | Sistem tepsisi ve yaşam döngüsü | Bitti | `faz-08.md` |
-| 9 | Paketleme ve sürüm sonu | Devam ediyor | `faz-09.md` |
+| 9 | Paketleme ve sürüm sonu | Bitti | `faz-09.md` |
 
 <!-- Durum: Bekliyor / Devam ediyor / Bitti -->
 

@@ -2,7 +2,7 @@
 
 Türkiye'de erişim engeli olan Discord'u (mesajlar **ve** sesli kanallar) ve diğer engelli siteleri, teknik bilgi gerektirmeden açmak için bir Windows aracı.
 
-> **Durum:** Planlama aşamasında. Henüz indirilebilir bir sürüm yok.
+> **Durum:** v0.1.0 beta. Taşınabilir zip [Releases](https://github.com/iwhimss/ferrydpi/releases) sayfasında.
 
 *English summary below.*
 
@@ -15,6 +15,22 @@ Ferrydpi bir DPI motoru yazmaz. Olgun ve test edilmiş motorları ([zapret](http
 - **İz bırakmadan kaldırma:** Değiştirilen her şey yedeklenir, kaldırırken geri yüklenir.
 - **İyi log ve tanı raporu:** Sorun bildirirken GitHub issue'ya eklenebilecek, kişisel bilgileri maskelenmiş bir zip.
 - **Telemetri yok.** Her dış istek (güncelleme kontrolü, operatör algılama) Ayarlar'dan kapatılabilir.
+
+## Kullanım
+1. Releases sayfasından `Ferrydpi-X.Y.Z-win-x64-portable.zip` dosyasını indir ve bir klasöre çıkar.
+2. `Ferrydpi.exe` dosyasını çalıştır (yönetici izni ister).
+3. **Başlat**'a bas. İlk seferde Ferrydpi senin bağlantında çalışan stratejiyi arar (birkaç dakika sürebilir) ve kaydeder; sonraki açılışlarda birkaç saniyede bağlanır.
+4. Ses için Discord'da bir sesli kanala gir ve Ferrydpi'nin "Ses çalışıyor mu?" sorusunu yanıtla.
+
+Pencereyi kapatınca Ferrydpi tepside çalışmaya devam eder; tamamen çıkmak için tepsi ikonuna sağ tıklayıp **Çıkış**'ı seç. Ayarlar ve loglar zip'in çıktığı klasördeki `data/` altında tutulur; klasörü silmek uygulamayı tamamen kaldırır (önce Ayarlar → Sürücüyü temizle).
+
+## Derleme
+```powershell
+./build/fetch-deps.ps1      # motorlar ve fontlar, hash doğrulamalı
+dotnet build Ferrydpi.sln
+dotnet test Ferrydpi.sln
+./build/package.ps1         # taşınabilir zip: artifacts/release/
+```
 
 ## İlk sürüm (v0.1) kapsamı
 zapret motoru, Discord profili, strateji bulucu, Başlat/Durdur, log ekranı, Türkçe + İngilizce arayüz, sistem tepsisi, "Sürücüyü temizle", tanı raporu ve operatör algılama.
@@ -42,4 +58,4 @@ GPLv3. Üçüncü taraf bileşenler: zapret (MIT), ByeDPI (MIT), WinDivert (LGPL
 ---
 
 ## English summary
-Ferrydpi is a Windows tool that unblocks Discord (text **and** voice) and other sites blocked in Turkey, without requiring any technical knowledge. It does not implement its own DPI bypass. It wraps zapret (winws) and ByeDPI with an automatic strategy finder, a one-button UI, good logging, and a clean uninstall. There is no telemetry. The UI is available in Turkish and English. Requires Windows 10 1809+ / 11 x64. Licensed under GPLv3. **Status:** planning, no release yet.
+Ferrydpi is a Windows tool that unblocks Discord (text **and** voice) and other sites blocked in Turkey, without requiring any technical knowledge. It does not implement its own DPI bypass. It wraps zapret (winws) and ByeDPI with an automatic strategy finder, a one-button UI, good logging, and a clean uninstall. There is no telemetry. The UI is available in Turkish and English. Requires Windows 10 1809+ / 11 x64. Licensed under GPLv3. **Status:** v0.1.0 beta, portable zip on the Releases page.

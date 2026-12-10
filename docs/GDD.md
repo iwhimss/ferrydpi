@@ -23,16 +23,16 @@ Türkiye'de erişim engeli olan Discord'u (mesaj + ses) ve diğer engelli sitele
 ## Sistemler
 | Sistem | Kısa açıklama | Öncelik | Durum | Sürüm |
 |--------|---------------|---------|-------|-------|
-| zapret motor yönetimi | winws'i stratejiyle başlat/durdur, süreç ve WinDivert durumunu izle | Yüksek | Planlandı | v0.1.0 |
-| Discord profili | Discord host listesi (web, gateway, CDN, ses UDP aralıkları); sadece bu trafiğe dokunulur | Yüksek | Planlandı | v0.1.0 |
-| Strateji bulucu | Hazır listeyi sırayla dener; web (TCP/TLS), gateway (websocket), ses (UDP) ayrı test; çalışan en hafif stratejiyi seçer; "Mesajlar / Ses çalışıyor" gösterir | Yüksek | Planlandı | v0.1.0 |
-| Ana ekran | Büyük durum göstergesi + tek Başlat/Durdur + profil kartı | Yüksek | Planlandı | v0.1.0 |
-| Loglama + log ekranı | Seviyeli log (bilgi/uyarı/hata), dosya döndürme, uygulama içi görüntüleme | Yüksek | Planlandı | v0.1.0 |
-| Çoklu dil (TR/EN) | resx altyapısı, sistem diline göre varsayılan, Ayarlar'dan seçim | Yüksek | Planlandı | v0.1.0 |
-| Sistem tepsisi (temel) | Durum ikonu (çalışıyor/durdu/hata), hızlı aç-kapa | Yüksek | Planlandı | v0.1.0 |
-| Sürücü temizleme | WinDivert servisini durdurup silen "Sürücüyü temizle" (tam kaldırıcının ön adımı) | Yüksek | Planlandı | v0.1.0 |
-| Operatör (ASN) algılama | Operatörü ASN ile bulur; o operatörde çalışmış stratejiler önce denenir | Orta | Planlandı | v0.1.0 |
-| Tanı raporu | Windows sürümü, operatör, strateji, test sonuçları ve son loglar tek zip'te; kişisel bilgiler maskelenir | Orta | Planlandı | v0.1.0 |
+| zapret motor yönetimi | winws'i stratejiyle başlat/durdur, süreç ve WinDivert durumunu izle | Yüksek | Bitti | v0.1.0 |
+| Discord profili | Discord host listesi (web, gateway, CDN, ses UDP aralıkları); sadece bu trafiğe dokunulur | Yüksek | Bitti | v0.1.0 |
+| Strateji bulucu | Hazır listeyi sırayla dener; web (TCP/TLS), gateway (websocket), ses (UDP) ayrı test (ses giriş gerektirdiği için kullanıcı onayıyla); çalışan en hafif stratejiyi seçer; "Mesajlar / Ses çalışıyor" gösterir | Yüksek | Bitti | v0.1.0 |
+| Ana ekran | Büyük durum göstergesi + tek Başlat/Durdur + profil kartı | Yüksek | Bitti | v0.1.0 |
+| Loglama + log ekranı | Seviyeli log (bilgi/uyarı/hata), dosya döndürme, uygulama içi görüntüleme | Yüksek | Bitti | v0.1.0 |
+| Çoklu dil (TR/EN) | resx altyapısı, sistem diline göre varsayılan, Ayarlar'dan seçim | Yüksek | Bitti | v0.1.0 |
+| Sistem tepsisi (temel) | Durum ikonu (çalışıyor/durdu/hata), hızlı aç-kapa | Yüksek | Bitti | v0.1.0 |
+| Sürücü temizleme | WinDivert servisini durdurup silen "Sürücüyü temizle" (tam kaldırıcının ön adımı) | Yüksek | Bitti | v0.1.0 |
+| Operatör (ASN) algılama | Operatörü ASN ile bulur; o operatörde çalışmış stratejiler önce denenir | Orta | Bitti | v0.1.0 |
+| Tanı raporu | Windows sürümü, operatör, strateji, test sonuçları ve son loglar tek zip'te; kişisel bilgiler maskelenir | Orta | Bitti | v0.1.0 |
 | ByeDPI modu | Sürücüsüz güvenli mod; zapret çalışmazsa geçiş; strateji bulucu iki motoru da test eder | Yüksek | Planlandı | v0.2.0 |
 | Uzak strateji listesi | Strateji listesi repodaki JSON'dan, uygulamadan bağımsız ve Ed25519 imzalı güncellenir | Yüksek | Planlandı | v0.2.0 |
 | Tam kaldırma + geri dönüş | Değişiklik defteri; kaldırıcı her şeyi geri yükler; "Onar / temizle"; Inno Setup kurulum | Yüksek | Planlandı | v0.3.0 |
