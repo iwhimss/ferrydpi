@@ -1,7 +1,7 @@
 # Faz 5 — Erişim testleri ve strateji bulucu
 
 **Sürüm:** v0.1.0
-**Durum:** Bekliyor
+**Durum:** Devam ediyor
 
 ## Amaç
 Uygulama, Discord'un web, gateway ve ses erişimini ayrı ayrı ölçer. Strateji listesini kullanıcının bağlantısında sırayla dener ve hepsini geçen en hafif stratejiyi seçer. Sonucu "Mesajlar çalışıyor / Ses çalışıyor" diliyle raporlar ve operatör bazında hatırlar.

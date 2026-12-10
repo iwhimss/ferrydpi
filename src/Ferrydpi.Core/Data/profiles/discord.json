@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "discord",
+  "name": {
+    "tr": "Discord",
+    "en": "Discord"
+  },
+  "builtIn": true,
+  "hosts": [
+    "discord.com",
+    "discordapp.com",
+    "discord.gg",
+    "discord.media",
+    "discordapp.net",
+    "discord.co",
+    "discordcdn.com",
+    "discord.dev",
+    "discord.new",
+    "discord.gift",
+    "discord.gifts",
+    "discord.app",
+    "discordstatus.com",
+    "dis.gd",
+    "discord.store",
+    "discord.tools",
+    "discordactivities.com",
+    "discordsays.com",
+    "discordmerch.com",
+    "discordpartygames.com",
+    "discord-activities.com",
+    "discordsez.com",
+    "discord-attachments-uploads-prd.storage.googleapis.com"
+  ],
+  "ipsets": [],
+  "traffic": {
+    "tcpPorts": [
+      80,
+      443
+    ],
+    "quicPorts": [
+      443
+    ],
+    "voice": {
+      "ports": "19294-19344,50000-50100",
+      "l7": [
+        "discord",
+        "stun"
+      ]
+    }
+  },
+  "tests": {
+    "tlsHosts": [
+      "discord.com",
+      "gateway.discord.gg",
+      "cdn.discordapp.com"
+    ],
+    "httpsUrl": "https://discord.com/api/v10/gateway",
+    "httpsExpect": "\"url\"",
+    "gatewayUrl": "wss://gateway.discord.gg/?v=10&encoding=json",
+    "hasVoice": true
+  }
+}

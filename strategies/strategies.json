@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "listVersion": 1,
+  "publishedAt": "2026-12-10T00:00:00Z",
+  "minAppVersion": "0.1.0",
+  "strategies": [
+    {
+      "id": "tcp-multisplit-1-v1",
+      "engine": "zapret",
+      "protocol": "tcpTls",
+      "args": [
+        "--dpi-desync=multisplit",
+        "--dpi-desync-split-pos=1"
+      ],
+      "cost": 10,
+      "tags": [],
+      "name": {
+        "tr": "Bölme (1)",
+        "en": "Split (1)"
+      },
+      "notes": "zapret docs/readme.md, desync modes"
+    },
+    {
+      "id": "tcp-multisplit-sld-v1",
+      "engine": "zapret",
+      "protocol": "tcpTls",
+      "args": [
+        "--dpi-desync=multisplit",
+        "--dpi-desync-split-pos=1,midsld"
+      ],
+      "cost": 12,
+      "tags": [],
+      "name": {
+        "tr": "Bölme (alan adı ortası)",
+        "en": "Split (mid domain)"
+      },
+      "notes": "zapret docs/readme.md, desync modes"
+    },
+    {
+      "id": "tcp-multidisorder-sld-v1",
+      "engine": "zapret",
+      "protocol": "tcpTls",
+      "args": [
+        "--dpi-desync=multidisorder",
+        "--dpi-desync-split-pos=1,midsld"
+      ],
+      "cost": 14,
+      "tags": [],
+      "name": {
+        "tr": "Ters sıra bölme",
+        "en": "Disorder split"
+      },
+      "notes": "zapret docs/readme.md, desync modes"
+    },
+    {
+      "id": "tcp-multisplit-seqovl-v1",
+      "engine": "zapret",
+      "protocol": "tcpTls",
+      "args": [
+        "--dpi-desync=multisplit",
+        "--dpi-desync-split-pos=2",
+        "--dpi-desync-split-seqovl=1"
+      ],
+      "cost": 16,
+      "tags": [],
+      "name": {
+        "tr": "Örtüşmeli bölme",
+        "en": "Overlapping split"
+      },
+      "notes": "zapret docs/readme.md, desync modes"
+    },
+    {
+      "id": "tcp-fakedsplit-badseq-v1",
+      "engine": "zapret",
+      "protocol": "tcpTls",
+      "args": [
+        "--dpi-desync=fakedsplit",
+        "--dpi-desync-split-pos=1",
+        "--dpi-desync-fooling=badseq"
+      ],
+      "cost": 20,
+      "tags": [],
+      "name": {
+        "tr": "Sahte parçalı bölme",
+        "en": "Faked split"
+      },
+      "notes": "zapret docs/readme.md, desync modes"
+    },
+    {
+      "id": "tcp-fake-badseq-v1",
+      "engine": "zapret",
+      "protocol": "tcpTls",
+      "args": [
+        "--dpi-desync=fake",
+        "--dpi-desync-fooling=badseq"
+      ],
+      "cost": 22,
+      "tags": [],
+      "name": {
+        "tr": "Sahte paket (badseq)",
+        "en": "Fake packet (badseq)"
+      },
+      "notes": "zapret docs/readme.md, desync modes"
+    },
+    {
+      "id": "tcp-fake-ttl4-v1",
+      "engine": "zapret",
+      "protocol": "tcpTls",
+      "args": [
+        "--dpi-desync=fake",
+        "--dpi-desync-ttl=4"
+      ],
+      "cost": 22,
+      "tags": [],
+      "name": {
+        "tr": "Sahte paket (TTL)",
+        "en": "Fake packet (TTL)"
+      },
+      "notes": "zapret docs/readme.md, desync modes"
+    },
+    {
+      "id": "tcp-fake-md5sig-v1",
+      "engine": "zapret",
+      "protocol": "tcpTls",
+      "args": [
+        "--dpi-desync=fake",
+        "--dpi-desync-fooling=md5sig"
+      ],
+      "cost": 24,
+      "tags": [],
+      "name": {
+        "tr": "Sahte paket (md5sig)",
+        "en": "Fake packet (md5sig)"
+      },
+      "notes": "zapret docs/readme.md, desync modes"
+    },
+    {
+      "id": "tcp-syndata-multisplit-v1",
+      "engine": "zapret",
+      "protocol": "tcpTls",
+      "args": [
+        "--dpi-desync=syndata,multisplit",
+        "--dpi-desync-split-pos=1"
+      ],
+      "cost": 28,
+      "tags": [],
+      "name": {
+        "tr": "SYN verisi + bölme",
+        "en": "SYN data + split"
+      },
+      "notes": "zapret docs/readme.md, desync modes"
+    },
+    {
+      "id": "tcp-fake-multisplit-badseq-v1",
+      "engine": "zapret",
+      "protocol": "tcpTls",
+      "args": [
+        "--dpi-desync=fake,multisplit",
+        "--dpi-desync-split-pos=1",
+        "--dpi-desync-fooling=badseq"
+      ],
+      "cost": 30,
+      "tags": [],
+      "name": {
+        "tr": "Sahte + bölme",
+        "en": "Fake + split"
+      },
+      "notes": "zapret docs/readme.md, desync modes"
+    },
+    {
+      "id": "tcp-fake-multisplit-autottl-v1",
+      "engine": "zapret",
+      "protocol": "tcpTls",
+      "args": [
+        "--dpi-desync=fake,multisplit",
+        "--dpi-desync-split-pos=midsld",
+        "--dpi-desync-autottl=2"
+      ],
+      "cost": 32,
+      "tags": [],
+      "name": {
+        "tr": "Sahte + bölme (oto TTL)",
+        "en": "Fake + split (auto TTL)"
+      },
+      "notes": "zapret docs/readme.md, desync modes"
+    },
+    {
+      "id": "tcp-fake-multidisorder-badseq-v1",
+      "engine": "zapret",
+      "protocol": "tcpTls",
+      "args": [
+        "--dpi-desync=fake,multidisorder",
+        "--dpi-desync-split-pos=midsld",
+        "--dpi-desync-fooling=badseq",
+        "--dpi-desync-repeats=6"
+      ],
+      "cost": 34,
+      "tags": [],
+      "name": {
+        "tr": "Sahte + ters sıra",
+        "en": "Fake + disorder"
+      },
+      "notes": "zapret docs/readme.md, desync modes"
+    },
+    {
+      "id": "tcp-fake-fakedsplit-ts-v1",
+      "engine": "zapret",
+      "protocol": "tcpTls",
+      "args": [
+        "--dpi-desync=fake,fakedsplit",
+        "--dpi-desync-split-pos=1",
+        "--dpi-desync-fooling=ts",
+        "--dpi-desync-repeats=6"
+      ],
+      "cost": 36,
+      "tags": [],
+      "name": {
+        "tr": "Sahte + sahte parçalı (ts)",
+        "en": "Fake + faked split (ts)"
+      },
+      "notes": "zapret docs/readme.md, desync modes"
+    },
+    {
+      "id": "tcp-fake-multisplit-md5-r11-v1",
+      "engine": "zapret",
+      "protocol": "tcpTls",
+      "args": [
+        "--dpi-desync=fake,multisplit",
+        "--dpi-desync-split-pos=1,midsld",
+        "--dpi-desync-fooling=md5sig,badseq",
+        "--dpi-desync-repeats=11"
+      ],
+      "cost": 40,
+      "tags": [],
+      "name": {
+        "tr": "Ağır sahte + bölme",
+        "en": "Heavy fake + split"
+      },
+      "notes": "zapret docs/readme.md, desync modes"
+    },
+    {
+      "id": "quic-fake-r6-v1",
+      "engine": "zapret",
+      "protocol": "udpQuic",
+      "args": [
+        "--dpi-desync=fake",
+        "--dpi-desync-repeats=6"
+      ],
+      "cost": 10,
+      "tags": [],
+      "name": {
+        "tr": "QUIC sahte (6)",
+        "en": "QUIC fake (6)"
+      },
+      "notes": "zapret docs/readme.md, desync modes"
+    },
+    {
+      "id": "quic-fake-r11-v1",
+      "engine": "zapret",
+      "protocol": "udpQuic",
+      "args": [
+        "--dpi-desync=fake",
+        "--dpi-desync-repeats=11"
+      ],
+      "cost": 14,
+      "tags": [],
+      "name": {
+        "tr": "QUIC sahte (11)",
+        "en": "QUIC fake (11)"
+      },
+      "notes": "zapret docs/readme.md, desync modes"
+    },
+    {
+      "id": "quic-fake-udplen-v1",
+      "engine": "zapret",
+      "protocol": "udpQuic",
+      "args": [
+        "--dpi-desync=fake,udplen",
+        "--dpi-desync-udplen-increment=10",
+        "--dpi-desync-repeats=6"
+      ],
+      "cost": 18,
+      "tags": [],
+      "name": {
+        "tr": "QUIC sahte + uzunluk",
+        "en": "QUIC fake + length"
+      },
+      "notes": "zapret docs/readme.md, desync modes"
+    },
+    {
+      "id": "voice-fake-r6-v1",
+      "engine": "zapret",
+      "protocol": "udpVoice",
+      "args": [
+        "--dpi-desync=fake",
+        "--dpi-desync-repeats=6"
+      ],
+      "cost": 10,
+      "tags": [],
+      "name": {
+        "tr": "Ses sahte (6)",
+        "en": "Voice fake (6)"
+      },
+      "notes": "Discord voice: filtered by --filter-l7=discord,stun"
+    },
+    {
+      "id": "voice-fake-r11-v1",
+      "engine": "zapret",
+      "protocol": "udpVoice",
+      "args": [
+        "--dpi-desync=fake",
+        "--dpi-desync-repeats=11"
+      ],
+      "cost": 14,
+      "tags": [],
+      "name": {
+        "tr": "Ses sahte (11)",
+        "en": "Voice fake (11)"
+      },
+      "notes": "Discord voice: filtered by --filter-l7=discord,stun"
+    },
+    {
+      "id": "voice-fake-udplen-v1",
+      "engine": "zapret",
+      "protocol": "udpVoice",
+      "args": [
+        "--dpi-desync=fake,udplen",
+        "--dpi-desync-udplen-increment=2",
+        "--dpi-desync-repeats=6"
+      ],
+      "cost": 18,
+      "tags": [],
+      "name": {
+        "tr": "Ses sahte + uzunluk",
+        "en": "Voice fake + length"
+      },
+      "notes": "Discord voice: filtered by --filter-l7=discord,stun"
+    }
+  ]
+}

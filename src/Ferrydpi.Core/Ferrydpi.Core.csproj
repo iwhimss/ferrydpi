@@ -12,7 +12,8 @@
 
   <ItemGroup>
     <EmbeddedResource Include="..\..\deps.lock.json" LogicalName="Ferrydpi.Core.deps.lock.json" Link="deps.lock.json" />
-    <EmbeddedResource Include="Data\**\*.json" />
+    <EmbeddedResource Include="..\..\strategies\strategies.json" LogicalName="Ferrydpi.Core.strategies.json" Link="Data\strategies.json" />
+    <EmbeddedResource Include="Data\profiles\*.json" LogicalName="Ferrydpi.Core.profiles.%(Filename).json" />
   </ItemGroup>
 
   <ItemGroup>
@@ -20,6 +21,7 @@
     <PackageReference Include="Serilog" Version="4.2.0" />
     <PackageReference Include="Serilog.Extensions.Hosting" Version="8.0.0" />
     <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.1" />
   </ItemGroup>
 
 </Project>
