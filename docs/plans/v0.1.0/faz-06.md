@@ -1,7 +1,7 @@
 # Faz 6 — Operatör algılama ve tanı raporu
 
 **Sürüm:** v0.1.0
-**Durum:** Bekliyor
+**Durum:** Devam ediyor
 
 ## Amaç
 Uygulama kullanıcının operatörünü ASN üzerinden bilir ve strateji bulucuya bu bilgiyi verir. Kullanıcı tek tuşla, kişisel bilgileri maskelenmiş bir tanı zip'i oluşturup GitHub issue'ya ekleyebilir.
