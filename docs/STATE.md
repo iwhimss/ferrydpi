@@ -5,22 +5,23 @@
 
 **Son güncelleme:** 2026-12-10 — claude
 **Yayındaki sürüm:** yok (henüz yayın yapılmadı)
-**Aktif sürüm:** v0.1.0 → plan henüz yazılmadı (`docs/plans/v0.1.0/plan.md` açılacak)
-**Aktif faz:** — (planlama öncesi)
+**Aktif sürüm:** v0.1.0 → `docs/plans/v0.1.0/plan.md` (durum: Planlanıyor, onay bekliyor)
+**Aktif faz:** — (onaydan sonra Faz 1 — Çözüm iskeleti ve altyapı)
 
 ## Son oturumda yapılanlar
-- Proje netleştirildi; GDD, AGENTS.md, DECISIONS.md dolduruldu.
-- Tasarım dili belirlendi (`docs/DESIGN.md`): Frekans görsel dili + `ferryCrossing` imza hareketi, mikro hareketler seçildi.
-- README, CHANGELOG, `.gitignore` eklendi; git deposu kuruldu ve GitHub'a (iwhimss/ferrydpi) pushlandı.
+- v0.1.0 – v1.0.0 arası tüm sürüm planları yazıldı (`docs/plans/`); yol haritası GDD'de.
+- Dağıtım, imzalama, sürüm sırası ve mimari kararları DECISIONS.md'ye eklendi.
 
 ## Yarım kalanlar
-- Henüz kod yok. `docs/ARCHITECTURE.md` boş; kod iskeletiyle doldurulacak.
-- `LICENSE` (GPLv3 tam metni) ve `THIRD_PARTY_NOTICES` dosyaları henüz yok.
+- Henüz kod yok. Kodlamaya kullanıcı onayı olmadan başlanmayacak.
+- Plan dosyalarındaki "Açık sorular" cevap bekliyor (önce v0.1.0'dakiler).
+- `LICENSE` ve `THIRD_PARTY_NOTICES` v0.1 Faz 2'de eklenecek.
 
 ## Sıradaki adım
-- v0.1.0 planını yaz (`docs/plans/v0.1.0/`), açık soruları kullanıcıyla netleştir, onay al.
+- v0.1.0 açık sorularını cevapla → planı "Onaylandı" yap → Faz 1'e başla.
 
 ## Bilinen sorunlar / dikkat edilecekler
+- Discord ses testinin oturum açmadan yapılıp yapılamayacağı belirsiz (v0.1 Faz 5 araştırma adımı).
 - WinDivert bazı anti-cheat/antivirüslerle çakışabilir; test makinelerinde dikkat.
-- Strateji testleri birden fazla operatörde yapılmalı (beta test ağı).
+- Motor ikilileri ve fontlar indirilirken kullanıcı onayı alınacak.
 - WPF'te taşan easing'ler `KeySpline` ile değil `BackEase` ile yapılmalı (DESIGN.md → Hareket).

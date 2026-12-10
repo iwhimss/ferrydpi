@@ -3,6 +3,26 @@
 > Kalıcı teknik ve tasarım kararları ile "neden böyle yaptık" soruları burada tutulur.
 > Bir oturumda verilen karar sonraki oturumlarda tekrar tartışılmasın diye yazılır. Yeni kayıt en üste eklenir.
 
+## 2026-12-10 — Sürüm yol haritası ve dağıtım ayrıntıları
+- **Karar:** v0.1 çekirdek → v0.2 ByeDPI + uzak strateji listesi → v0.3 kurulum/kaldırma/servis → v0.4 otomatik güncelleme → v0.5 çoklu profil → v0.6 DoH → v0.7 sağlık + oyun uyumluluğu + Defender rehberi → v0.8 gelişmiş mod → v1.0 kararlı. Her v0.x public pre-release.
+- **Neden:** Beta testçilerde "hiç çalışmıyor" sorununu en erken azaltan özellikler (güvenli mod, uzaktan strateji güncellemesi) öne alındı.
+- **Alternatifler:** Kurulum/kaldırmayı v0.2'ye almak; ara sürümleri yalnızca arkadaş ağına dağıtmak.
+
+## 2026-12-10 — Motor ikilileri release paketine gömülü
+- **Karar:** winws, WinDivert, cygwin1.dll ve ByeDPI; build betiğiyle resmi release'ten indirilir, `engines.lock.json` içindeki sabit SHA256 ile doğrulanır ve pakete konur. Repoya ikili girmez. Uygulama her başlatmada bütünlüğü yeniden doğrular.
+- **Neden:** İlk açılışta internet gerekmez; engelli ağlarda da çalışır.
+- **Alternatifler:** İlk çalıştırmada indirme.
+
+## 2026-12-10 — İmzalama: kendi Ed25519 anahtarı + SHA256
+- **Karar:** Strateji listesi ve güncelleme manifest'i Ed25519 ile imzalanır, açık anahtar uygulamaya gömülür. Özel anahtar repoya ve CI'a girmez, imzalama yerelde yapılır. Authenticode yok; SignPath v1.0'da yeniden değerlendirilecek.
+- **Neden:** Ücretsiz ve güçlü bütünlük garantisi. SmartScreen uyarısı kabul edilebilir.
+- **Alternatifler:** Şimdiden SignPath başvurusu, ücretli sertifika.
+
+## 2026-12-10 — Kod mimarisi: Core / App ayrımı, veri ProgramData'da
+- **Karar:** Tüm iş mantığı WPF'e bağımlı olmayan `Ferrydpi.Core`'da; UI `Ferrydpi.App` (MVVM). Veri `%ProgramData%\Ferrydpi`, taşınabilir modda `<exe>\data`.
+- **Neden:** v0.3'teki servis aynı Core'u ve aynı veriyi kullanacak.
+- **Alternatifler:** Tek proje; `%LocalAppData%` (SYSTEM servisi erişemezdi).
+
 ## 2026-12-10 — Tasarım dili: Frekans + Feribot seferi
 - **Karar:** Görsel dil "Frekans" (açık lila-gri zemin, patlıcan birincil, mandalina vurgu, Rubik + DM Mono, büyük yumuşak köşeler, yaylı hareket). İmza hareket ana ekrandaki feribot sahnesi (`ferryCrossing`, arama halinde gidip gelme). Mikro hareketler: `pressSpring`, `slideSwap`, `depthStack`, `floatRise`, `slideHighlight`. Ayrıntılar DESIGN.md'de.
 - **Neden:** Teknik olmayan kullanıcıyı korkutmayan samimi bir görünüm; feribot uygulama adıyla ve "karşı kıyıya geçiş" fikriyle bağ kuruyor.

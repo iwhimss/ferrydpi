@@ -1,0 +1,31 @@
+# v0.5.0 — Çoklu profil
+
+**Durum:** Planlanıyor
+**Başlangıç:** —
+**GDD'den seçilen sistem(ler):** Çoklu profil arayüzü
+
+## Amaç
+Discord'a ek olarak Roblox ve kullanıcının kendi eklediği alan adı listeleri profil olarak açılıp kapatılabilir. Her profilin kendi stratejisi vardır ve yalnızca açık profillerin trafiğine dokunulur.
+
+## Kapsam
+### Yeni özellikler
+- [ ] Sürüm bilgisini güncelle (0.5.0).
+- [ ] Çoklu profilli motor çalıştırma, profil başına strateji ve bulucu, Roblox profili (faz 1)
+- [ ] Profiller ekranı, özel liste düzenleyici, içe/dışa aktarma (faz 2)
+### Sorunlar
+- [ ] v0.4 beta geri bildirimleri
+### Stil değişiklikleri
+- [ ] Ana ekranda birden çok profil kartı ve profil başına durum
+
+## Fazlar
+| # | Faz | Durum | Detay |
+|---|-----|-------|-------|
+| 1 | Çoklu profil motoru ve Roblox | Bekliyor | `faz-01.md` |
+| 2 | Profiller arayüzü ve sürüm sonu | Bekliyor | `faz-02.md` |
+
+## Açık sorular
+- **Roblox ve güvenli mod:** Roblox istemcisi SOCKS proxy desteklemiyor. Bu yüzden Roblox profili yalnızca zapret ile çalışır; güvenli modda devre dışı gösterilir. Onay gerekiyor.
+- **Özel liste için test hedefi:** Kullanıcı tanımlı profillerde bulucu, listedeki ilk N alan adına TLS + HTTPS testi yapar; ses/UDP testi olmaz. Yeterli mi?
+
+## Notlar
+- 

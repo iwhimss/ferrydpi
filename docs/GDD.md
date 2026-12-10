@@ -33,20 +33,35 @@ Türkiye'de erişim engeli olan Discord'u (mesaj + ses) ve diğer engelli sitele
 | Sürücü temizleme | WinDivert servisini durdurup silen "Sürücüyü temizle" (tam kaldırıcının ön adımı) | Yüksek | Planlandı | v0.1.0 |
 | Operatör (ASN) algılama | Operatörü ASN ile bulur; o operatörde çalışmış stratejiler önce denenir | Orta | Planlandı | v0.1.0 |
 | Tanı raporu | Windows sürümü, operatör, strateji, test sonuçları ve son loglar tek zip'te; kişisel bilgiler maskelenir | Orta | Planlandı | v0.1.0 |
-| ByeDPI modu | Sürücüsüz güvenli mod; zapret çalışmazsa geçiş; strateji bulucu iki motoru da test eder | Yüksek | Planlandı | — |
-| Uzak strateji listesi | Strateji listesi repodaki JSON'dan, uygulamadan bağımsız ve hash doğrulamalı güncellenir | Yüksek | Planlandı | — |
-| Tam kaldırma + geri dönüş | Değişen her şeyin (DNS, proxy, servis) yedeği; kaldırıcı her şeyi geri yükler; "Onar / temizle" | Yüksek | Planlandı | — |
-| Otomatik güncelleme | GitHub Releases kontrolü, onay, indirme, imza/hash doğrulama, kurulum | Yüksek | Planlandı | — |
-| Servis olarak kurulum | İsteğe bağlı, Windows açılışında otomatik başlayan servis | Orta | Planlandı | — |
-| Çoklu profil arayüzü | Discord, Roblox ve kullanıcı tanımlı alan adı listeleri; profil başına strateji | Orta | Planlandı | — |
-| DNS koruması (DoH) | DNS zehirlemesine karşı DoH; eski ayarlar yedeklenir, kaldırmada geri yüklenir | Orta | Planlandı | — |
-| Sağlık kontrolü | Çalışırken periyodik erişim testi; bozulursa bildirim + tek tıkla yeniden arama | Orta | Planlandı | — |
-| Oyun uyumluluk modu | Bilinen anti-cheat süreçleri (Vanguard, FACEIT, EAC...) açılınca motoru durdur ya da ByeDPI'a geç | Orta | Planlandı | — |
-| Defender bilgi ekranı + SSS | WinDivert yanlış alarmını açıklar; uygulama Defender'ı asla kapatmaz | Orta | Planlandı | — |
-| Gelişmiş mod | Strateji parametrelerini elle düzenleme, ham motor komutu, özel strateji | Düşük | Planlandı | — |
-| Sistem geri yükleme noktası | İlk kurulumda isteğe bağlı geri yükleme noktası | Düşük | Fikir | — |
+| ByeDPI modu | Sürücüsüz güvenli mod; zapret çalışmazsa geçiş; strateji bulucu iki motoru da test eder | Yüksek | Planlandı | v0.2.0 |
+| Uzak strateji listesi | Strateji listesi repodaki JSON'dan, uygulamadan bağımsız ve Ed25519 imzalı güncellenir | Yüksek | Planlandı | v0.2.0 |
+| Tam kaldırma + geri dönüş | Değişiklik defteri; kaldırıcı her şeyi geri yükler; "Onar / temizle"; Inno Setup kurulum | Yüksek | Planlandı | v0.3.0 |
+| Servis olarak kurulum | İsteğe bağlı, Windows açılışında otomatik başlayan servis (+ zamanlanmış görev seçeneği) | Orta | Planlandı | v0.3.0 |
+| Sistem geri yükleme noktası | İlk kurulumda isteğe bağlı geri yükleme noktası | Düşük | Planlandı | v0.3.0 |
+| Otomatik güncelleme | GitHub Releases kontrolü, onay, indirme, imza/hash doğrulama, kurulum | Yüksek | Planlandı | v0.4.0 |
+| Çoklu profil arayüzü | Discord, Roblox ve kullanıcı tanımlı alan adı listeleri; profil başına strateji | Orta | Planlandı | v0.5.0 |
+| DNS koruması (DoH) | DNS zehirlemesine karşı DoH; eski ayarlar yedeklenir, kaldırmada geri yüklenir | Orta | Planlandı | v0.6.0 |
+| Sağlık kontrolü | Çalışırken periyodik erişim testi; bozulursa bildirim + tek tıkla yeniden arama | Orta | Planlandı | v0.7.0 |
+| Oyun uyumluluk modu | Bilinen anti-cheat süreçleri (Vanguard, FACEIT, EAC...) açılınca motoru durdur ya da ByeDPI'a geç | Orta | Planlandı | v0.7.0 |
+| Defender bilgi ekranı + SSS | WinDivert yanlış alarmını açıklar; uygulama Defender'ı asla kapatmaz | Orta | Planlandı | v0.7.0 |
+| Gelişmiş mod | Strateji parametrelerini elle düzenleme, ham motor komutu, özel strateji | Düşük | Planlandı | v0.8.0 |
 
 <!-- Durum: Fikir / Planlandı / Yapılıyor / Bitti / İptal -->
+
+## Sürüm yol haritası
+Her sürüm GitHub'da public pre-release olarak çıkar; v1.0.0 ilk kararlı sürümdür. Planlar: `docs/plans/v{X.Y.Z}/`.
+
+| Sürüm | Başlık |
+|-------|--------|
+| v0.1.0 | Çekirdek: zapret ile Discord (taşınabilir zip) |
+| v0.2.0 | ByeDPI modu ve uzak strateji listesi |
+| v0.3.0 | Kurulum, tam kaldırma ve servis |
+| v0.4.0 | Otomatik güncelleme |
+| v0.5.0 | Çoklu profil |
+| v0.6.0 | DNS koruması (DoH) |
+| v0.7.0 | Sağlık kontrolü, oyun uyumluluğu, Defender rehberi |
+| v0.8.0 | Gelişmiş mod |
+| v1.0.0 | Kararlı sürüm |
 
 ## Arayüz
 - Sekmeler: Ana Ekran, Profiller, Strateji Bulucu, Ayarlar, Loglar, Hakkında/Güncelleme (v0.1'de olmayan sekmeler gizli kalır).
