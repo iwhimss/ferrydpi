@@ -36,6 +36,12 @@
             <RadioButton Style="{StaticResource Segment}" GroupName="Close" Content="{loc:Str Settings_Close_Tray}" IsChecked="{Binding CloseToTray}" />
             <RadioButton Style="{StaticResource Segment}" GroupName="Close" Content="{loc:Str Settings_Close_Exit}" IsChecked="{Binding CloseExits}" />
           </WrapPanel>
+          <CheckBox Style="{StaticResource Toggle}" Margin="0,24,0,0" IsChecked="{Binding ShowNotifications}" AutomationProperties.Name="{loc:Str Settings_Notifications}">
+            <StackPanel>
+              <TextBlock Text="{loc:Str Settings_Notifications}" Style="{StaticResource Text.Body}" />
+              <TextBlock Text="{loc:Str Settings_Notifications_Help}" Style="{StaticResource Text.Help}" Margin="0,4,0,0" />
+            </StackPanel>
+          </CheckBox>
         </StackPanel>
       </Border>
 

@@ -1,0 +1,191 @@
+using System.ComponentModel;
+using System.Windows;
+using Ferrydpi.App.Localization;
+using Ferrydpi.App.Tray;
+using Ferrydpi.App.ViewModels;
+using Ferrydpi.Core.Control;
+using Ferrydpi.Core.Engines;
+using Ferrydpi.Core.Lifecycle;
+using Ferrydpi.Core.Network;
+using Ferrydpi.Core.Platform;
+using Ferrydpi.Core.Settings;
+using Microsoft.Extensions.Logging;
+
+namespace Ferrydpi.App.Services;
+
+/// <summary>
+/// Window close behaviour, tray menu actions, clean exit bookkeeping, crash recovery at launch,
+/// and the few notifications worth interrupting the user for.
+/// </summary>
+public sealed class LifecycleService(
+    ShellWindow window,
+    ShellViewModel shell,
+    ConnectionController controller,
+    IEngine engine,
+    SettingsStore settings,
+    SessionStateStore session,
+    StartupRecovery recovery,
+    DialogService dialogs,
+    AppActions actions,
+    ILogger<LifecycleService> logger) : IDisposable
+{
+    private TrayIconService? _tray;
+    private bool _exiting;
+    private ConnectionStatus _lastStatus = ConnectionStatus.Stopped;
+    private string? _lastAsn;
+
+    public void Start()
+    {
+        var previous = session.MarkLaunched();
+        engine.StateChanged += OnEngineStateChanged;
+
+        _tray = new TrayIconService(controller, shell);
+        _tray.OpenRequested += (_, _) => window.BringToFront();
+        _tray.SearchRequested += (_, _) =>
+        {
+            window.BringToFront();
+            shell.Navigate(Page.Finder);
+            if (!controller.IsSearching) _ = controller.SearchAsync(fullScan: false);
+        };
+        _tray.ExitRequested += (_, _) => Exit();
+
+        window.CloseRequested += OnCloseRequested;
+        controller.StatusChanged += (_, s) => HomeViewModel.OnUi(() => OnStatus(s));
+        shell.Home.OperatorResolved += (_, info) => OnOperator(info);
+        Application.Current.SessionEnding += (_, e) =>
+        {
+            logger.LogInformation("Windows session ending ({Reason}); stopping the engine", e.ReasonSessionEnding);
+            StopEngineForExit();
+        };
+
+        _ = RecoverAsync(previous);
+    }
+
+    /// <summary>Real exit: from the tray menu, or the close button when the setting says so.</summary>
+    public void Exit()
+    {
+        _exiting = true;
+        Application.Current.Shutdown(0);
+    }
+
+    /// <summary>Called from App.OnExit after everything else has stopped.</summary>
+    public void MarkCleanExit() => session.MarkCleanExit();
+
+    public void Dispose()
+    {
+        engine.StateChanged -= OnEngineStateChanged;
+        _tray?.Dispose();
+    }
+
+    private void StopEngineForExit()
+    {
+        try
+        {
+            controller.StopAsync().Wait(TimeSpan.FromSeconds(3));
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Stopping the engine at exit failed");
+        }
+    }
+
+    private void OnCloseRequested(object? sender, CancelEventArgs e)
+    {
+        if (_exiting) return;
+        if (settings.Current.CloseBehavior == CloseBehavior.Exit)
+        {
+            Exit();
+            return;
+        }
+
+        e.Cancel = true;
+        window.Hide();
+        if (!settings.Current.CloseToTrayNoticeShown)
+        {
+            settings.Update(s => s.CloseToTrayNoticeShown = true);
+            _tray?.Notify(Loc.Get("Tray_Notice_Title"), Loc.Get("Tray_Notice_Body"));
+        }
+    }
+
+    private void OnEngineStateChanged(object? sender, EngineStateChangedEventArgs e)
+    {
+        switch (e.State)
+        {
+            case EngineState.Running:
+                session.EngineStarted((engine as ProcessEngine)?.ProcessId);
+                break;
+            case EngineState.Stopped or EngineState.Faulted:
+                session.EngineStopped();
+                break;
+        }
+    }
+
+    private void OnStatus(ConnectionStatus status)
+    {
+        var previous = _lastStatus;
+        _lastStatus = status;
+        if (status.State != ConnectionState.Error || previous.State == ConnectionState.Error) return;
+
+        // Only failures the user would otherwise miss; the home screen already explains them.
+        var title = previous.State == ConnectionState.Connected ? Loc.Get("Notify_Lost_Title")
+            : status.Problem == ConnectionProblem.StrategyStale ? Loc.Get("Notify_Stale_Title")
+            : Loc.Get("Notify_Error_Title");
+        NotifyIfAway(title, shell.Home.Detail, isError: true);
+    }
+
+    private void OnOperator(AsnInfo? info)
+    {
+        if (info is null) return;
+        var changed = _lastAsn is not null && _lastAsn != info.Asn;
+        _lastAsn = info.Asn;
+        if (!changed) return;
+
+        var savedFor = settings.Current.SelectedStrategies.TryGetValue(controller.Primary.Id, out var saved) ? saved.Asn : null;
+        if (savedFor is not null && savedFor != info.Asn)
+        {
+            logger.LogInformation("Network changed to another operator; the saved strategy was found on a different one");
+            NotifyIfAway(Loc.Get("Notify_Operator_Title"), Loc.Format("Notify_Operator_Body", info.DisplayName), isError: false);
+        }
+    }
+
+    private void NotifyIfAway(string title, string body, bool isError)
+    {
+        if (!settings.Current.ShowNotifications) return;
+        if (window.IsVisible && window.IsActive && window.WindowState != WindowState.Minimized) return;
+        _tray?.Notify(title, body, isError);
+    }
+
+    private async Task RecoverAsync(SessionState previous)
+    {
+        RecoveryReport report;
+        try
+        {
+            report = await Task.Run(() => recovery.Run(previous));
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Startup recovery failed");
+            return;
+        }
+
+        if (!report.NeedsAttention) return;
+
+        var lines = new List<string>();
+        if (report.StoppedOrphans.Count > 0) lines.Add(Loc.Get("Recovery_Stopped"));
+        if (report.UnstoppableOrphans.Count > 0) lines.Add(Loc.Get("Recovery_Unstoppable"));
+        if (report.DriverLeftRunning) lines.Add(Loc.Get("Recovery_Driver"));
+
+        var needsElevation = report.UnstoppableOrphans.Count > 0 && !Elevation.IsElevated;
+        var offerClean = report.DriverLeftRunning && !needsElevation;
+        var ok = await dialogs.ShowAsync(new DialogRequest
+        {
+            Title = Loc.Get("Recovery_Title"),
+            Body = string.Join("\n\n", lines),
+            ConfirmText = needsElevation ? Loc.Get("Elevation_Restart") : offerClean ? Loc.Get("Driver_Clean_Confirm") : Loc.Get("Common_Ok"),
+            CancelText = needsElevation || offerClean ? Loc.Get("FirstRun_Later") : null,
+        });
+        if (!ok) return;
+        if (needsElevation) await actions.RestartElevatedAsync(confirmed: true);
+        else if (offerClean) await actions.CleanDriverAsync(confirmed: true);
+    }
+}

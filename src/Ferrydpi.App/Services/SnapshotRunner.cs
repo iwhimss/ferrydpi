@@ -21,6 +21,16 @@ internal static class SnapshotRunner
         Motion.Motion.OverrideEnabled(false);
         try
         {
+            foreach (var light in new[] { true, false })
+            {
+                foreach (var dot in new[] { null, "Accent", "Success", "Error" })
+                {
+                    using var icon = Tray.IconRenderer.Render(light, dot);
+                    using var bmp = icon.ToBitmap();
+                    bmp.Save(Path.Combine(dir, $"tray-{(light ? "light" : "dark")}-{dot ?? "none"}.png"));
+                }
+            }
+
             foreach (var t in new[] { ThemePreference.Light, ThemePreference.Dark })
             {
                 settings.Update(s => s.Theme = t);

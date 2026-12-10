@@ -34,6 +34,13 @@ public sealed class ConflictDetector
         _processes = processes ?? ListProcesses;
     }
 
+    /// <summary>True for process names of known DPI bypass tools (which also load WinDivert).</summary>
+    public static bool IsDpiToolName(string processName)
+    {
+        var name = processName.ToLowerInvariant();
+        return DpiTools.Any(t => name.StartsWith(t, StringComparison.Ordinal));
+    }
+
     public IReadOnlyList<Conflict> Detect(IReadOnlySet<int> ownProcessIds)
     {
         var result = new List<Conflict>();

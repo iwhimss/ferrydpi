@@ -61,6 +61,9 @@ public sealed partial class HomeViewModel : ObservableObject
 
     public string ProfileName => "Discord";
 
+    /// <summary>Raised on the UI thread after each operator lookup (null when unknown or disabled).</summary>
+    public event EventHandler<AsnInfo?>? OperatorResolved;
+
     [RelayCommand]
     private async Task Primary()
     {
@@ -115,7 +118,11 @@ public sealed partial class HomeViewModel : ObservableObject
         }
 
         var info = await _asn.ResolveAsync(force);
-        OnUi(() => OperatorText = info is null ? Loc.Get("Home_Operator_Unknown") : Loc.Format("Home_Operator", info.DisplayName));
+        OnUi(() =>
+        {
+            OperatorText = info is null ? Loc.Get("Home_Operator_Unknown") : Loc.Format("Home_Operator", info.DisplayName);
+            OperatorResolved?.Invoke(this, info);
+        });
     }
 
     private void Refresh()

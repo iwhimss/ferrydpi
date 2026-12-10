@@ -168,3 +168,19 @@ FirstRun_3_Antivirus	Some antivirus programs flag the WinDivert driver because i
 FirstRun_3_AntiCheat	Some anti-cheat systems (for example Vanguard or FACEIT) may refuse to run next to a packet driver. Stop Ferrydpi before playing those games.	Bazı hile önleme sistemleri (ör. Vanguard ya da FACEIT) paket sürücüsü yanında çalışmayı reddedebilir. Bu oyunları oynamadan önce Ferrydpi'yi durdur.
 FirstRun_Later	Later	Sonra
 FirstRun_Search	Find a strategy	Strateji bul
+Tray_Open	Open window	Pencereyi aç
+Tray_Search	Search for a strategy	Strateji ara
+Tray_Exit	Exit	Çıkış
+Tray_Notice_Title	Ferrydpi is still running	Ferrydpi çalışmaya devam ediyor
+Tray_Notice_Body	It keeps Discord open from the notification area. Right-click the ferry icon to exit, or change this in Settings.	Discord'u bildirim alanından açık tutuyor. Çıkmak için feribot simgesine sağ tıkla ya da bunu Ayarlar'dan değiştir.
+Notify_Lost_Title	Connection lost	Bağlantı koptu
+Notify_Stale_Title	The saved strategy stopped working	Kayıtlı strateji çalışmıyor
+Notify_Error_Title	Ferrydpi could not connect	Ferrydpi bağlanamadı
+Notify_Operator_Title	Different internet provider	Farklı internet operatörü
+Notify_Operator_Body	You are now on {0}. If Discord does not open, search for a strategy again.	Şu an {0} ağındasın. Discord açılmazsa stratejiyi yeniden ara.
+Settings_Notifications	Notifications	Bildirimler
+Settings_Notifications_Help	Only when the connection drops or something needs you, and only while the window is not in front.	Yalnızca bağlantı koptuğunda ya da bir şey sana ihtiyaç duyduğunda, pencere öndeyken değil.
+Recovery_Title	Ferrydpi did not close properly last time	Ferrydpi geçen sefer düzgün kapanmamış
+Recovery_Stopped	An engine process left behind was stopped.	Arkada kalan bir motor işlemi durduruldu.
+Recovery_Unstoppable	An engine process is still running from last time and needs administrator rights to stop.	Geçen seferden kalan bir motor işlemi hâlâ çalışıyor; durdurmak için yönetici izni gerekiyor.
+Recovery_Driver	The WinDivert driver is still loaded but no program is using it. Cleaning it removes the driver service; it is installed again the next time you press Start.	WinDivert sürücüsü hâlâ yüklü ama onu kullanan bir program yok. Temizlemek sürücü servisini kaldırır; bir sonraki Başlat'ta yeniden kurulur.

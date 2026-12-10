@@ -174,4 +174,20 @@ The details were written to the log. You can create a diagnostic report from Set
   <data name="FirstRun_3_AntiCheat" xml:space="preserve"><value>Some anti-cheat systems (for example Vanguard or FACEIT) may refuse to run next to a packet driver. Stop Ferrydpi before playing those games.</value></data>
   <data name="FirstRun_Later" xml:space="preserve"><value>Later</value></data>
   <data name="FirstRun_Search" xml:space="preserve"><value>Find a strategy</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>Open window</value></data>
+  <data name="Tray_Search" xml:space="preserve"><value>Search for a strategy</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Exit</value></data>
+  <data name="Tray_Notice_Title" xml:space="preserve"><value>Ferrydpi is still running</value></data>
+  <data name="Tray_Notice_Body" xml:space="preserve"><value>It keeps Discord open from the notification area. Right-click the ferry icon to exit, or change this in Settings.</value></data>
+  <data name="Notify_Lost_Title" xml:space="preserve"><value>Connection lost</value></data>
+  <data name="Notify_Stale_Title" xml:space="preserve"><value>The saved strategy stopped working</value></data>
+  <data name="Notify_Error_Title" xml:space="preserve"><value>Ferrydpi could not connect</value></data>
+  <data name="Notify_Operator_Title" xml:space="preserve"><value>Different internet provider</value></data>
+  <data name="Notify_Operator_Body" xml:space="preserve"><value>You are now on {0}. If Discord does not open, search for a strategy again.</value></data>
+  <data name="Settings_Notifications" xml:space="preserve"><value>Notifications</value></data>
+  <data name="Settings_Notifications_Help" xml:space="preserve"><value>Only when the connection drops or something needs you, and only while the window is not in front.</value></data>
+  <data name="Recovery_Title" xml:space="preserve"><value>Ferrydpi did not close properly last time</value></data>
+  <data name="Recovery_Stopped" xml:space="preserve"><value>An engine process left behind was stopped.</value></data>
+  <data name="Recovery_Unstoppable" xml:space="preserve"><value>An engine process is still running from last time and needs administrator rights to stop.</value></data>
+  <data name="Recovery_Driver" xml:space="preserve"><value>The WinDivert driver is still loaded but no program is using it. Cleaning it removes the driver service; it is installed again the next time you press Start.</value></data>
 </root>

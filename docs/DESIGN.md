@@ -96,7 +96,7 @@ Tema Windows ayarını izler, Ayarlar'dan elle de seçilebilir.
 | Liste: ekle / sil / sırala | Ekle: `floatRise` (tek öğe). Sil: `itemRemove`. Sıralama: yok. Log satırı: `slideHighlight`. |
 | Sayı ve durum değişimleri | `slideSwap` (durum metni, denenen strateji sayacı, test sonucu etiketleri). Ana durum: `ferryCrossing`. |
 | Butonlar (hover, basma, loading → başarı) | Hover: zemin rengi 150 ms. Basma: `pressSpring`. Loading: etiket `slideSwap` ile "Aranıyor…" olur, sahne arama halinde. Başarı: etiket `slideSwap` ile "Durdur" olur. |
-| Modal / panel / menü | `panelOpen`. Tepsi menüsü Windows'un kendi menüsüdür, animasyon yok. |
+| Modal / panel / menü | `panelOpen`. Tepsi menüsü: yüzey kartı (köşe 12, kenarlık, kart gölgesi, 36 px satırlar, hover katmanı), animasyon yok. |
 | Başarı / hata geri bildirimi | Başarı: `ferryCrossing` bağlandı hali + fener halkası. Hata: `ferryCrossing` hata hali + ikon ve açıklama metni (`slideSwap`). |
 | Boş durum | Feribot sol iskelede bekler, dalgalar durgun; altında ilk adım butonu. Ek hareket yok. |
 | Scroll'a bağlı anlar | Yok. |
@@ -105,7 +105,7 @@ Tema Windows ayarını izler, Ayarlar'dan elle de seçilebilir.
 - **Set:** Lucide (ISC lisansı), outline stil, emoji yok. WPF'te SVG path'leri `Geometry` kaynağı olarak `Icons.xaml` içinde tutulur.
 - **Çizgi:** 2 px (16 px boyutta 1.5 px). **Boyutlar:** 16 / 20 / 24.
 - İkonlar metin rengini izler; rengarenk yapılmaz. Sadece ikon olan butonlarda `ToolTip` ve `AutomationProperties.Name` zorunlu.
-- Tepsi ikonu üç halde: çalışıyor (başarı rengi nokta), durdu (pasif), hata (hata rengi nokta). Uygulama ikonu ve tepsi ikonu aynı feribot silüetinden türetilir.
+- Tepsi ikonu: Lucide `ship` silüeti, görev çubuğu temasının metin renginde (açık görev çubuğu → açık tema metin rengi, koyu → koyu tema). Durum noktası: bağlandı = başarı, aranıyor/başlatılıyor = vurgu, hata = hata, durdu = nokta yok. Nokta silüetten boşlukla ayrılır. Uygulama ikonu ve tepsi ikonu aynı feribot silüetinden türetilir.
 
 ## Bu projede yapılmayacaklar
 - Emoji, dolu/çok renkli ikon setleri, farklı ikon kütüphanelerini karıştırmak.

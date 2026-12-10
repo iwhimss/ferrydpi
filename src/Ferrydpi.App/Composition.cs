@@ -60,6 +60,11 @@ internal static class Composition
             sp.GetRequiredService<StrategyMemory>(), sp.GetRequiredService<ILogger<StrategyFinder>>()));
         services.AddSingleton<ConnectionController>();
         services.AddSingleton<WinDivertService>();
+        services.AddSingleton(sp => new SessionStateStore(sp.GetRequiredService<AppPaths>().State("session.json")));
+        services.AddSingleton(sp => new StartupRecovery(
+            sp.GetRequiredService<AppPaths>().EnginesDirectory,
+            sp.GetRequiredService<WinDivertService>().Overall,
+            sp.GetRequiredService<ILogger<StartupRecovery>>()));
         services.AddSingleton(sp => new DiagnosticReportBuilder(sp.GetRequiredService<AppPaths>().LogsDirectory, sp.GetRequiredService<LogMasker>()));
 
         // App
@@ -74,6 +79,7 @@ internal static class Composition
         services.AddSingleton<FirstRunViewModel>();
         services.AddSingleton<ShellViewModel>();
         services.AddSingleton<ShellWindow>();
+        services.AddSingleton<LifecycleService>();
     }
 
     public static void Start(Application app, IServiceProvider services, SingleInstance singleInstance, string[] args)
@@ -82,7 +88,7 @@ internal static class Composition
         services.GetRequiredService<ThemeManager>().Apply();
         var shell = services.GetRequiredService<ShellWindow>();
         app.MainWindow = shell;
-        shell.CloseRequested += (_, _) => app.Shutdown(0);
+        services.GetRequiredService<LifecycleService>().Start();
         singleInstance.ActivationRequested += (_, _) => app.Dispatcher.Invoke(shell.BringToFront);
         singleInstance.StartListening();
         shell.Show();
@@ -101,5 +107,8 @@ internal static class Composition
         // The job object kills winws anyway; stopping first keeps the log tidy.
         services.GetService<ConnectionController>()?.StopAsync().Wait(TimeSpan.FromSeconds(3));
         services.GetService<EngineProcessFactory>()?.Dispose();
+        var lifecycle = services.GetService<LifecycleService>();
+        lifecycle?.Dispose();
+        lifecycle?.MarkCleanExit();
     }
 }

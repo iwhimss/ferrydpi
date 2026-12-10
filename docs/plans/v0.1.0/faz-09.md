@@ -1,7 +1,7 @@
 # Faz 9 — Paketleme ve sürüm sonu
 
 **Sürüm:** v0.1.0
-**Durum:** Bekliyor
+**Durum:** Devam ediyor
 
 ## Amaç
 Beta test için indirilebilir, self-contained, taşınabilir bir zip. GitHub'da pre-release olarak yayınlanır; sürüm belgeleri tamamlanır.

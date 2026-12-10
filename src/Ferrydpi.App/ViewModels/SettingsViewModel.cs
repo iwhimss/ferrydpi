@@ -42,6 +42,16 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public bool CloseExits { get => S.CloseBehavior == CloseBehavior.Exit; set { if (value) SetClose(CloseBehavior.Exit); } }
 
+    public bool ShowNotifications
+    {
+        get => S.ShowNotifications;
+        set
+        {
+            _settings.Update(s => s.ShowNotifications = value);
+            OnPropertyChanged();
+        }
+    }
+
     public bool AllowAsnLookup
     {
         get => S.AllowAsnLookup;

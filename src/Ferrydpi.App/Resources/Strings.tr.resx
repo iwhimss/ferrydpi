@@ -174,4 +174,20 @@ Ayrıntılar log'a yazıldı. Ayarlar'dan bir tanı raporu oluşturup GitHub'dak
   <data name="FirstRun_3_AntiCheat" xml:space="preserve"><value>Bazı hile önleme sistemleri (ör. Vanguard ya da FACEIT) paket sürücüsü yanında çalışmayı reddedebilir. Bu oyunları oynamadan önce Ferrydpi'yi durdur.</value></data>
   <data name="FirstRun_Later" xml:space="preserve"><value>Sonra</value></data>
   <data name="FirstRun_Search" xml:space="preserve"><value>Strateji bul</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>Pencereyi aç</value></data>
+  <data name="Tray_Search" xml:space="preserve"><value>Strateji ara</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Çıkış</value></data>
+  <data name="Tray_Notice_Title" xml:space="preserve"><value>Ferrydpi çalışmaya devam ediyor</value></data>
+  <data name="Tray_Notice_Body" xml:space="preserve"><value>Discord'u bildirim alanından açık tutuyor. Çıkmak için feribot simgesine sağ tıkla ya da bunu Ayarlar'dan değiştir.</value></data>
+  <data name="Notify_Lost_Title" xml:space="preserve"><value>Bağlantı koptu</value></data>
+  <data name="Notify_Stale_Title" xml:space="preserve"><value>Kayıtlı strateji çalışmıyor</value></data>
+  <data name="Notify_Error_Title" xml:space="preserve"><value>Ferrydpi bağlanamadı</value></data>
+  <data name="Notify_Operator_Title" xml:space="preserve"><value>Farklı internet operatörü</value></data>
+  <data name="Notify_Operator_Body" xml:space="preserve"><value>Şu an {0} ağındasın. Discord açılmazsa stratejiyi yeniden ara.</value></data>
+  <data name="Settings_Notifications" xml:space="preserve"><value>Bildirimler</value></data>
+  <data name="Settings_Notifications_Help" xml:space="preserve"><value>Yalnızca bağlantı koptuğunda ya da bir şey sana ihtiyaç duyduğunda, pencere öndeyken değil.</value></data>
+  <data name="Recovery_Title" xml:space="preserve"><value>Ferrydpi geçen sefer düzgün kapanmamış</value></data>
+  <data name="Recovery_Stopped" xml:space="preserve"><value>Arkada kalan bir motor işlemi durduruldu.</value></data>
+  <data name="Recovery_Unstoppable" xml:space="preserve"><value>Geçen seferden kalan bir motor işlemi hâlâ çalışıyor; durdurmak için yönetici izni gerekiyor.</value></data>
+  <data name="Recovery_Driver" xml:space="preserve"><value>WinDivert sürücüsü hâlâ yüklü ama onu kullanan bir program yok. Temizlemek sürücü servisini kaldırır; bir sonraki Başlat'ta yeniden kurulur.</value></data>
 </root>

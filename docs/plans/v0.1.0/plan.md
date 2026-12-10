@@ -35,8 +35,8 @@ Teknik bilgisi olmayan bir kullanıcı taşınabilir zip'i açıp Ferrydpi'yi ç
 | 5 | Erişim testleri ve strateji bulucu | Bitti | `faz-05.md` |
 | 6 | Operatör algılama ve tanı raporu | Bitti | `faz-06.md` |
 | 7 | Arayüz | Bitti | `faz-07.md` |
-| 8 | Sistem tepsisi ve yaşam döngüsü | Devam ediyor | `faz-08.md` |
-| 9 | Paketleme ve sürüm sonu | Bekliyor | `faz-09.md` |
+| 8 | Sistem tepsisi ve yaşam döngüsü | Bitti | `faz-08.md` |
+| 9 | Paketleme ve sürüm sonu | Devam ediyor | `faz-09.md` |
 
 <!-- Durum: Bekliyor / Devam ediyor / Bitti -->
 

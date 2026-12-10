@@ -33,9 +33,9 @@ public sealed class AppActions(
 
     public static string Version => typeof(AppActions).Assembly.GetName().Version?.ToString(3) ?? "?";
 
-    public async Task RestartElevatedAsync()
+    public async Task RestartElevatedAsync(bool confirmed = false)
     {
-        var ok = await dialogs.ShowAsync(new DialogRequest
+        var ok = confirmed || await dialogs.ShowAsync(new DialogRequest
         {
             Title = Loc.Get("Elevation_Title"),
             Body = Loc.Get("Elevation_Body"),
@@ -48,13 +48,14 @@ public sealed class AppActions(
     }
 
     /// <summary>Stops our engine, then removes the WinDivert service after explicit consent.</summary>
-    public async Task CleanDriverAsync()
+    /// <param name="confirmed">The caller already showed a dialog that explained the cleanup and got consent.</param>
+    public async Task CleanDriverAsync(bool confirmed = false)
     {
         var others = conflicts.Detect(new HashSet<int>()).Where(c => c.Blocks).Select(c => c.ProcessName).Distinct().ToList();
         var body = Loc.Get("Driver_Clean_Body");
         if (others.Count > 0) body += "\n\n" + Loc.Format("Driver_Clean_InUse", string.Join(", ", others));
 
-        var ok = await dialogs.ShowAsync(new DialogRequest
+        var ok = confirmed || await dialogs.ShowAsync(new DialogRequest
         {
             Title = Loc.Get("Driver_Clean_Title"),
             Body = body,
