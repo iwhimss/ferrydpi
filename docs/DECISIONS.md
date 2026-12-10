@@ -3,6 +3,11 @@
 > Kalıcı teknik ve tasarım kararları ile "neden böyle yaptık" soruları burada tutulur.
 > Bir oturumda verilen karar sonraki oturumlarda tekrar tartışılmasın diye yazılır. Yeni kayıt en üste eklenir.
 
+## 2026-12-10 — Font ağırlıkları ve fake paket dosyaları
+- **Karar:** Rubik'in statik Regular/Medium/Bold kesimleri kullanılır; başlıklar 600 yerine 700 (display, sayfa) ve 500 (kart). winws'in `files/fake/*.bin` dosyaları pakete alınmaz, winws'in yerleşik fake verisi kullanılır.
+- **Neden:** WPF değişken font eksenlerini seçemiyor ve Rubik'in statik SemiBold'u yok. Fake dosyaların resmi hash'i zapret'in sha256sum.txt listesinde yok; hash'i doğrulanamayan dosya kullanılmaz.
+- **Alternatifler:** Değişken fonttan statik kesim üretmek (build'e Python/fonttools bağımlılığı ekler); fake dosyaların hash'ini kendimiz sabitlemek.
+
 ## 2026-12-10 — v0.1.0 davranış kararları
 - **Karar:** (1) Ses doğrulanamazsa kullanıcıdan Discord'da kısa bir manuel onay istenir. (2) Kapat (X) tepsiye küçültür, çıkış tepsi menüsünden yapılır. (3) Operatör algılama için RIPEstat kullanılır, ayarlardan kapatılabilir. (4) Engel yoksa "Engel yok, motor gerekmiyor" gösterilir, kullanıcı isterse yine de başlatabilir.
 - **Neden:** Uygulama arka planda çalışmaya devam ettiği için tepside kalması beklenen davranış. RIPE NCC ticari olmayan, anahtarsız bir kaynak. Ses testi için oturum açmadan güvenilir bir yol henüz bilinmiyor.

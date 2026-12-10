@@ -29,8 +29,8 @@ Teknik bilgisi olmayan bir kullanıcı taşınabilir zip'i açıp Ferrydpi'yi ç
 | # | Faz | Durum | Detay |
 |---|-----|-------|-------|
 | 1 | Çözüm iskeleti ve altyapı | Bitti | `faz-01.md` |
-| 2 | Motor ikilisi hattı ve lisanslar | Devam ediyor | `faz-02.md` |
-| 3 | zapret motor yönetimi | Bekliyor | `faz-03.md` |
+| 2 | Motor ikilisi hattı ve lisanslar | Bitti | `faz-02.md` |
+| 3 | zapret motor yönetimi | Devam ediyor | `faz-03.md` |
 | 4 | Profil ve strateji modeli | Bekliyor | `faz-04.md` |
 | 5 | Erişim testleri ve strateji bulucu | Bekliyor | `faz-05.md` |
 | 6 | Operatör algılama ve tanı raporu | Bekliyor | `faz-06.md` |

@@ -37,15 +37,15 @@ Tema Windows ayarını izler, Ayarlar'dan elle de seçilebilir.
 - Kart gölgesi açık temada `0 8 24 rgba(42,33,64,0.08)`, koyu temada `0 8 24 rgba(0,0,0,0.30)`.
 
 ## Tipografi
-- **Başlık ve gövde fontu:** Rubik (400 / 500 / 600). SIL OFL, uygulamaya gömülür.
+- **Başlık ve gövde fontu:** Rubik (400 Regular / 500 Medium / 700 Bold, statik kesimler). SIL OFL, uygulamaya gömülür. WPF değişken font eksenlerini desteklemediği ve Rubik'in statik SemiBold kesimi olmadığı için 600 kullanılmaz.
 - **Teknik metin fontu:** DM Mono (400 / 500). Strateji adı, ham motor komutu ve loglar için. SIL OFL, gömülür.
 - **Ölçek (px):**
 
 | Stil | Boyut / ağırlık | Kullanım |
 |------|-----------------|----------|
-| display | 28 / 600 | Ana ekrandaki durum başlığı ("Bağlandı") |
-| sayfa başlığı | 22 / 600 | Sekme başlığı |
-| kart başlığı | 16 / 600 | Profil kartı, bölüm başlığı |
+| display | 28 / 700 | Ana ekrandaki durum başlığı ("Bağlandı") |
+| sayfa başlığı | 22 / 700 | Sekme başlığı |
+| kart başlığı | 16 / 500 | Profil kartı, bölüm başlığı |
 | gövde | 14 / 400, satır 1.5 | Genel metin |
 | yardımcı | 13 / 400, ikincil metin | Açıklamalar |
 | etiket | 12 / 500 | Chip, rozet, buton altı not |

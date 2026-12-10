@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "engines": [
+    {
+      "id": "zapret",
+      "version": "v72.13",
+      "license": "MIT",
+      "source": "https://github.com/bol-van/zapret",
+      "archive": {
+        "url": "https://github.com/bol-van/zapret/releases/download/v72.13/zapret-v72.13.zip",
+        "checksumsUrl": "https://github.com/bol-van/zapret/releases/download/v72.13/sha256sum.txt"
+      },
+      "files": [
+        { "from": "zapret-v72.13/binaries/windows-x86_64/winws.exe", "to": "zapret/winws.exe", "sha256": "a14bff1df6234ea555d2e0c61b589f0707c0b12d6c9b7eeccda76012154996e8" },
+        { "from": "zapret-v72.13/binaries/windows-x86_64/cygwin1.dll", "to": "zapret/cygwin1.dll", "sha256": "103104a52e5293ce418944725df19e2bf81ad9269b9a120d71d39028e821499b" },
+        { "from": "zapret-v72.13/binaries/windows-x86_64/WinDivert.dll", "to": "zapret/WinDivert.dll", "sha256": "c1e060ee19444a259b2162f8af0f3fe8c4428a1c6f694dce20de194ac8d7d9a2" },
+        { "from": "zapret-v72.13/binaries/windows-x86_64/WinDivert64.sys", "to": "zapret/WinDivert64.sys", "sha256": "8da085332782708d8767bcace5327a6ec7283c17cfb85e40b03cd2323a90ddc2" }
+      ]
+    }
+  ],
+  "fonts": [
+    { "url": "https://raw.githubusercontent.com/googlefonts/rubik/e337a5f69a9bea30e58d05bd40184d79cc099628/old/version-2/fonts/ttf/Rubik-Regular.ttf", "to": "Rubik-Regular.ttf", "sha256": "a66d53c66f8e31520c9b6212eae9e1c6bdd59e01eab2f2068ddd1f80f062c235" },
+    { "url": "https://raw.githubusercontent.com/googlefonts/rubik/e337a5f69a9bea30e58d05bd40184d79cc099628/old/version-2/fonts/ttf/Rubik-Medium.ttf", "to": "Rubik-Medium.ttf", "sha256": "abf4bd674237e66ee6382c434756d66cc507af61f5d37177df37e89874c174cf" },
+    { "url": "https://raw.githubusercontent.com/googlefonts/rubik/e337a5f69a9bea30e58d05bd40184d79cc099628/old/version-2/fonts/ttf/Rubik-Bold.ttf", "to": "Rubik-Bold.ttf", "sha256": "3e8cb87213b78a0143c11754ac4047f99c6d5187430bee46614b497dcbf37ea6" },
+    { "url": "https://raw.githubusercontent.com/google/fonts/986a8089ce76db1064d1baf745dcde8cde756f45/ofl/dmmono/DMMono-Regular.ttf", "to": "DMMono-Regular.ttf", "sha256": "55b4c98f123daebb3ed27947ba47b2af00554fc6284d639a540bcef5e6258ad2" },
+    { "url": "https://raw.githubusercontent.com/google/fonts/986a8089ce76db1064d1baf745dcde8cde756f45/ofl/dmmono/DMMono-Medium.ttf", "to": "DMMono-Medium.ttf", "sha256": "fd327daf461db87b44a87def475d251bf03b997f7c07d9680592d75dbbfaad0b" }
+  ]
+}

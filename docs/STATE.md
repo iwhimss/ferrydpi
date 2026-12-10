@@ -6,18 +6,20 @@
 **Son güncelleme:** 2026-12-10 — claude
 **Yayındaki sürüm:** yok (henüz yayın yapılmadı)
 **Aktif sürüm:** v0.1.0 → `docs/plans/v0.1.0/plan.md` (Uygulanıyor)
-**Aktif faz:** Faz 2 — Motor ikilisi hattı ve lisanslar
+**Aktif faz:** Faz 3 — zapret motor yönetimi
 
 ## Son oturumda yapılanlar
 - Faz 1 bitti: çözüm (Core / App / Tests), ayarlar, maskeli log + log halkası, TR/EN yerelleştirme, tek örnek, global hata yakalama, CI.
+- Faz 2 bitti: `deps.lock.json` + `build/fetch-deps.ps1` (motor + font, SHA256 sabit), çalışma zamanı bütünlük kontrolü, LICENSE, THIRD_PARTY_NOTICES.
 
 ## Yarım kalanlar
-- Faz 2–9.
+- Faz 3–9.
 
 ## Sıradaki adım
-- Faz 2: `engines.lock.json` + `build/fetch-deps.ps1`, motor bütünlük kontrolü, LICENSE ve THIRD_PARTY_NOTICES.
+- Faz 3: IEngine, ZapretEngine, Job Object, WinDivert servis yönetimi, çakışma algılama.
 
 ## Bilinen sorunlar / dikkat edilecekler
+- Bu makinede Defender zapret arşivini karantinaya alıyor; motorlar yerelde yok. Gerçek motor testi için kullanıcı kendi isteğiyle `artifacts` klasörüne istisna ekleyip `build/fetch-deps.ps1` çalıştırmalı.
 - Makinede yalnızca .NET SDK 10 var; projeler net8.0 hedefliyor (global.json rollForward).
 - Debug derlemesi yönetici izni istemez (UI geliştirmesi için); motor işlemleri için Release ya da yönetici gerekir.
 - Discord ses testinin oturum açmadan yapılıp yapılamayacağı belirsiz (Faz 5 araştırma adımı).

@@ -22,4 +22,14 @@
     <ProjectReference Include="..\Ferrydpi.Core\Ferrydpi.Core.csproj" />
   </ItemGroup>
 
+  <!-- Pinned third-party files fetched by build/fetch-deps.ps1 (never committed). -->
+  <ItemGroup>
+    <None Include="..\..\artifacts\engines\**\*" Link="engines\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Resource Include="..\..\artifacts\fonts\*.ttf" Link="Fonts\%(Filename)%(Extension)" />
+    <None Include="..\..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\THIRD_PARTY_NOTICES.md" Link="THIRD_PARTY_NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="Ferrydpi.App.LICENSE.txt" />
+    <EmbeddedResource Include="..\..\THIRD_PARTY_NOTICES.md" LogicalName="Ferrydpi.App.THIRD_PARTY_NOTICES.md" />
+  </ItemGroup>
+
 </Project>

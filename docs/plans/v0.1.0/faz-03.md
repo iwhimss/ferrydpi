@@ -1,7 +1,7 @@
 # Faz 3 — zapret motor yönetimi
 
 **Sürüm:** v0.1.0
-**Durum:** Bekliyor
+**Durum:** Devam ediyor
 
 ## Amaç
 Core katmanı, bir stratejiyi ve profili alıp winws'i güvenle başlatır, izler, durdurur. WinDivert sürücüsünün durumunu bilir ve gerektiğinde temizler. Çakışan araçları (GoodbyeDPI, başka bir winws, başka bir WinDivert kullanıcısı) algılar.
