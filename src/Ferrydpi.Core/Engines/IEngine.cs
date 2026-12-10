@@ -56,4 +56,7 @@ public interface IEngine : IAsyncDisposable
     Task<bool> StartAsync(EngineRequest request, CancellationToken cancellationToken = default);
 
     Task StopAsync();
+
+    /// <summary>Local proxy the engine serves while running (ByeDPI); null for engines that work on all traffic.</summary>
+    System.Net.IPEndPoint? ProxyEndpoint => null;
 }

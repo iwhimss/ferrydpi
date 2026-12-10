@@ -8,7 +8,7 @@ using Ferrydpi.Core.Tests.Infrastructure;
 namespace Ferrydpi.Core.Tests.Finder;
 
 /// <summary>Engine double: records what runs; the active strategy decides which probes pass.</summary>
-internal sealed class FakeEngine : IEngine
+internal sealed class FakeEngine(string id = "zapret") : IEngine
 {
     public List<string> Started { get; } = new();
 
@@ -16,7 +16,7 @@ internal sealed class FakeEngine : IEngine
 
     public string? ActiveTcp { get; private set; }
 
-    public string Id => "zapret";
+    public string Id => id;
 
     public EngineState State { get; private set; }
 
@@ -53,7 +53,7 @@ internal sealed class FakeEngine : IEngine
     public ValueTask DisposeAsync() => ValueTask.CompletedTask;
 }
 
-internal sealed class FakeProbe(ProbeKind kind, Func<string?, bool> passes, FakeEngine engine, Func<Task>? delay = null) : IProbe
+internal sealed class FakeProbe(ProbeKind kind, Func<string?, bool> passes, FakeEngine engine, Func<Task>? delay = null, FakeEngine? other = null) : IProbe
 {
     public ProbeKind Kind => kind;
 
@@ -63,7 +63,8 @@ internal sealed class FakeProbe(ProbeKind kind, Func<string?, bool> passes, Fake
     {
         if (delay is not null) await delay();
         cancellationToken.ThrowIfCancellationRequested();
-        return new ProbeResult(kind, passes(engine.ActiveTcp) ? ProbeOutcome.Passed : ProbeOutcome.Failed, TimeSpan.Zero, "fake");
+        var active = engine.ActiveTcp ?? other?.ActiveTcp;
+        return new ProbeResult(kind, passes(active) ? ProbeOutcome.Passed : ProbeOutcome.Failed, TimeSpan.Zero, "fake");
     }
 }
 
@@ -86,7 +87,7 @@ public class StrategyFinderTests
             new FakeProbe(ProbeKind.Gateway, gateway, engine),
             new FakeProbe(ProbeKind.Dns, _ => true, engine),
         };
-        return (new StrategyFinder(engine, Catalog, probes, memory), engine, memory);
+        return (new StrategyFinder([engine], Catalog, probes, memory), engine, memory);
     }
 
     [Fact]
@@ -209,5 +210,75 @@ public class StrategyFinderTests
         Assert.True(DnsProbe.IsSuspicious(System.Net.IPAddress.Parse("195.175.254.2")));
         Assert.True(DnsProbe.IsSuspicious(System.Net.IPAddress.Parse("10.1.2.3")));
         Assert.False(DnsProbe.IsSuspicious(System.Net.IPAddress.Parse("162.159.137.232")));
+    }
+
+    private static (StrategyFinder, FakeEngine Zapret, FakeEngine ByeDpi) MakeDual(TempDir dir, Func<string?, bool> passes)
+    {
+        var zapret = new FakeEngine();
+        var byedpi = new FakeEngine("byedpi");
+        var memory = new StrategyMemory(dir.File("mem.json"));
+        var probes = new IProbe[]
+        {
+            new FakeProbe(ProbeKind.Tls, passes, zapret, other: byedpi),
+            new FakeProbe(ProbeKind.Gateway, passes, zapret, other: byedpi),
+        };
+        return (new StrategyFinder([zapret, byedpi], Catalog, probes, memory), zapret, byedpi);
+    }
+
+    [Fact]
+    public async Task Falls_back_to_byedpi_when_zapret_cannot_run()
+    {
+        using var dir = new TempDir();
+        var (finder, zapret, byedpi) = MakeDual(dir, s => s?.StartsWith("bd-") == true);
+        zapret.FailWith = EngineErrorKind.DriverLoadFailed;
+
+        var result = await finder.FindAsync(Discord, Fast());
+
+        Assert.Equal(FinderOutcome.Found, result.Outcome);
+        Assert.Equal("byedpi", result.Engine);
+        Assert.True(result.FellBack);
+        Assert.Equal(EngineErrorKind.DriverLoadFailed, result.EngineError!.Kind);
+        Assert.Null(result.Strategies.Voice); // Voice needs zapret.
+        Assert.Single(byedpi.Started);
+    }
+
+    [Fact]
+    public async Task Tries_byedpi_after_every_zapret_candidate_fails()
+    {
+        using var dir = new TempDir();
+        var (finder, zapret, _) = MakeDual(dir, s => s == "bd-tlsrec-sni-v1");
+
+        var result = await finder.FindAsync(Discord, Fast());
+
+        Assert.Equal("byedpi", result.Engine);
+        Assert.Equal("bd-tlsrec-sni-v1", result.Strategies.Tcp!.Id);
+        Assert.Equal(Tcp.Count, zapret.Started.Count);
+        Assert.False(result.FellBack);
+    }
+
+    [Fact]
+    public async Task Safe_only_never_starts_zapret()
+    {
+        using var dir = new TempDir();
+        var (finder, zapret, _) = MakeDual(dir, s => s?.StartsWith("bd-") == true);
+
+        var result = await finder.FindAsync(Discord, new FinderOptions { Warmup = TimeSpan.Zero, Engines = ["byedpi"] });
+
+        Assert.Equal("byedpi", result.Engine);
+        Assert.Empty(zapret.Started);
+    }
+
+    [Fact]
+    public async Task Both_engines_unable_to_run_is_engine_failure()
+    {
+        using var dir = new TempDir();
+        var (finder, zapret, byedpi) = MakeDual(dir, _ => false);
+        zapret.FailWith = EngineErrorKind.NotElevated;
+        byedpi.FailWith = EngineErrorKind.IntegrityFailed;
+
+        var result = await finder.FindAsync(Discord, Fast());
+
+        Assert.Equal(FinderOutcome.EngineFailed, result.Outcome);
+        Assert.Equal(EngineErrorKind.NotElevated, result.EngineError!.Kind);
     }
 }

@@ -197,4 +197,30 @@ Ayrıntılar log'a yazıldı. Ayarlar'dan bir tanı raporu oluşturup GitHub'dak
   <data name="About_StrategyList_BuiltIn" xml:space="preserve"><value>yerleşik</value></data>
   <data name="Notify_ListChanged_Title" xml:space="preserve"><value>Strateji listesi güncellendi</value></data>
   <data name="Notify_ListChanged_Body" xml:space="preserve"><value>Kayıtlı stratejin listeden kaldırıldı. Bir sonraki Başlat'ta Ferrydpi yeniden arayacak.</value></data>
+  <data name="Home_OpenDiscord" xml:space="preserve"><value>Discord'u aç</value></data>
+  <data name="Home_Mode_Safe" xml:space="preserve"><value>Güvenli modu kullan</value></data>
+  <data name="Home_Mode_Normal" xml:space="preserve"><value>Güvenli moddan çık</value></data>
+  <data name="Mode_Auto" xml:space="preserve"><value>Otomatik</value></data>
+  <data name="Mode_SafeFirst" xml:space="preserve"><value>Önce güvenli mod</value></data>
+  <data name="Mode_SafeOnly" xml:space="preserve"><value>Yalnızca güvenli mod</value></data>
+  <data name="Home_Connected_Safe_Detail" xml:space="preserve"><value>Güvenli mod açık. Yalnızca aşağıdaki düğmeyle açılan Discord, Ferrydpi üzerinden bağlanır.</value></data>
+  <data name="Home_Connected_FellBack_Detail" xml:space="preserve"><value>Sürücülü mod bu bilgisayarda çalışamadı, bu yüzden güvenli mod kullanıldı. Discord'u aşağıdaki düğmeyle aç.</value></data>
+  <data name="Status_Voice_SafeMode" xml:space="preserve"><value>Ses: güvenli modda çalışmayabilir</value></data>
+  <data name="Discord_NotFound_Title" xml:space="preserve"><value>Discord bulunamadı</value></data>
+  <data name="Discord_NotFound_Body" xml:space="preserve"><value>Bu kullanıcı için Discord masaüstü uygulaması kurulu değil. Tarayıcıda {0} (SOCKS5) proxy adresini yine de kullanabilirsin.</value></data>
+  <data name="Discord_Restart_Title" xml:space="preserve"><value>Discord yeniden başlatılsın mı?</value></data>
+  <data name="Discord_Restart_Body" xml:space="preserve"><value>Discord zaten açık. Güvenli moddan geçmesi için kapatılıp yeniden açılması gerekiyor. Yazı kutusunda gönderilmemiş mesajlar kaybolabilir.</value></data>
+  <data name="Discord_Restart_Confirm" xml:space="preserve"><value>Discord'u yeniden başlat</value></data>
+  <data name="Discord_Launch_Failed_Title" xml:space="preserve"><value>Discord açılamadı</value></data>
+  <data name="Discord_Launch_Failed_Body" xml:space="preserve"><value>Discord'u kendin kapat (sistem tepsisinden de), sonra Discord'u aç düğmesine tekrar bas.</value></data>
+  <data name="SafeMode_Title" xml:space="preserve"><value>Güvenli moda geçilsin mi?</value></data>
+  <data name="SafeMode_Body_Driver" xml:space="preserve"><value>Normal mod WinDivert ağ sürücüsüne ihtiyaç duyar ve Windows bu sürücünün yüklenmesine izin vermedi. Bu genelde bir antivirüsten, bir oyunun hile koruma yazılımından ya da Secure Boot / sürücü ilkesinden kaynaklanır. Ferrydpi bu ayarları değiştirmez.</value></data>
+  <data name="SafeMode_Body_Crash" xml:space="preserve"><value>Normal mod bu bilgisayarda art arda durdu. Başka bir ağ aracı ya da güvenlik yazılımı onu engelliyor olabilir.</value></data>
+  <data name="SafeMode_Body_Limits" xml:space="preserve"><value>Güvenli mod sürücü gerektirmez. Yalnızca Ferrydpi'den açılan Discord'da (ya da proxy'si ayarlanan programlarda) çalışır ve ses çalışmayabilir.</value></data>
+  <data name="SafeMode_Confirm" xml:space="preserve"><value>Güvenli modu kullan</value></data>
+  <data name="Settings_Mode" xml:space="preserve"><value>Bağlantı modu</value></data>
+  <data name="Settings_Mode_Help" xml:space="preserve"><value>Otomatik önce sürücülü modu (mesaj ve ses), sonra güvenli modu dener. Güvenli mod hiç sürücü yüklemez ama yalnızca onun üzerinden açılan programları kapsar.</value></data>
+  <data name="Settings_Proxy" xml:space="preserve"><value>Proxy adresi</value></data>
+  <data name="Settings_Proxy_Help" xml:space="preserve"><value>Bir tarayıcıda ya da başka bir uygulamada SOCKS5 proxy olarak ayarlarsan o da açılır.</value></data>
+  <data name="Home_ModeLine" xml:space="preserve"><value>Mod: {0}</value></data>
 </root>

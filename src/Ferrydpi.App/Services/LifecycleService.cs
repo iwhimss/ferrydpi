@@ -5,6 +5,7 @@ using Ferrydpi.App.Tray;
 using Ferrydpi.App.ViewModels;
 using Ferrydpi.Core.Control;
 using Ferrydpi.Core.Engines;
+using Ferrydpi.Core.Engines.Zapret;
 using Ferrydpi.Core.Lifecycle;
 using Ferrydpi.Core.Network;
 using Ferrydpi.Core.Platform;
@@ -22,7 +23,7 @@ public sealed class LifecycleService(
     ShellWindow window,
     ShellViewModel shell,
     ConnectionController controller,
-    IEngine engine,
+    ZapretEngine engine,
     SettingsStore settings,
     SessionStateStore session,
     StartupRecovery recovery,

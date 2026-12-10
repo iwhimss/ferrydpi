@@ -4,6 +4,19 @@ public enum ThemePreference { System, Light, Dark }
 
 public enum CloseBehavior { MinimizeToTray, Exit }
 
+/// <summary>Which engines the finder and Start may use, in order.</summary>
+public enum EngineMode
+{
+    /// <summary>zapret first (messages + voice), ByeDPI when zapret cannot run or nothing passes.</summary>
+    Auto,
+
+    /// <summary>ByeDPI first, zapret only if ByeDPI finds nothing.</summary>
+    SafeFirst,
+
+    /// <summary>Safe mode: never load the WinDivert driver.</summary>
+    SafeOnly,
+}
+
 /// <summary>User settings persisted to settings.json. Contains no personal data.</summary>
 public sealed class AppSettings
 {
@@ -29,6 +42,8 @@ public sealed class AppSettings
     public bool AllowStrategyUpdates { get; set; } = true;
 
     public bool ShowNotifications { get; set; } = true;
+
+    public EngineMode EngineMode { get; set; } = EngineMode.Auto;
 
     /// <summary>Profile id -> selected strategy for that profile.</summary>
     public Dictionary<string, SelectedStrategy> SelectedStrategies { get; set; } = new();

@@ -1,6 +1,6 @@
 # v0.2.0 — ByeDPI modu ve uzak strateji listesi
 
-**Durum:** Uygulanıyor
+**Durum:** Test bekliyor
 **Başlangıç:** 2026-12-11
 **GDD'den seçilen sistem(ler):** ByeDPI modu, Uzak strateji listesi
 
@@ -10,20 +10,20 @@ zapret çalışmadığında ya da kullanıcı sürücü istemediğinde, sürüc�
 ## Kapsam
 ### Yeni özellikler
 - [x] Sürüm bilgisini güncelle (0.2.0).
-- [ ] ByeDPI motoru + Discord'u yerel SOCKS üzerinden çalıştırma (faz 1)
-- [ ] Ed25519 imzalı uzak strateji listesi + imza aracı + önbellek ve geri düşüş (faz 2)
-- [ ] Çift motorlu strateji bulucu, güvenli mod anahtarı, otomatik motor önerisi (faz 3)
+- [x] ByeDPI motoru + Discord'u yerel SOCKS üzerinden çalıştırma (faz 1)
+- [x] Ed25519 imzalı uzak strateji listesi + imza aracı + önbellek ve geri düşüş (faz 2)
+- [x] Çift motorlu strateji bulucu, güvenli mod anahtarı, otomatik motor önerisi (faz 3)
 ### Sorunlar
-- [ ] v0.1 beta geri bildirimlerinden gelenler (v0.1 TEST.md "Bulunan sorunlar")
+- [ ] v0.1 beta geri bildirimlerinden gelenler (v0.1 TEST.md "Bulunan sorunlar"). Henüz geri bildirim yok; v0.1 testi bekleniyor.
 ### Stil değişiklikleri
-- [ ] Ana ekrana motor/mod göstergesi (zapret / güvenli mod)
+- [x] Ana ekrana motor/mod göstergesi (zapret / güvenli mod)
 
 ## Fazlar
 | # | Faz | Durum | Detay |
 |---|-----|-------|-------|
 | 1 | ByeDPI motoru ve yönlendirme | Bitti | `faz-01.md` |
 | 2 | İmzalı uzak strateji listesi | Bitti | `faz-02.md` |
-| 3 | Çift motorlu bulucu, güvenli mod, sürüm sonu | Devam ediyor | `faz-03.md` |
+| 3 | Çift motorlu bulucu, güvenli mod, sürüm sonu | Bitti | `faz-03.md` |
 
 ## Açık sorular
 > 2026-12-11: Kullanıcı açık soruları önerilerle çözmeye onay verdi; aşağıdaki öneriler uygulandı.

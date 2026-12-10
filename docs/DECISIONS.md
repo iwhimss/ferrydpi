@@ -97,3 +97,19 @@
 - **Karar:** Geliştirme makinesinde Defender zapret arşivini karantinaya aldığı için yerel derlemeler `fetch-deps.ps1 -SkipEngines` ile yapılır; motorlu paket CI'da üretilir. Defender ayarlarına dokunulmaz, istisna eklenmez.
 - **Neden:** Güvenlik ayarı kapatılmaz kuralı.
 - **Alternatifler:** Defender istisnası (kural dışı).
+
+## 2026-12-11 — Güvenli mod üç seçenekli "Bağlantı modu"
+- **Karar:** Tek bir güvenli mod anahtarı yerine Ayarlar'da üç seçenek: Otomatik (zapret, sonra ByeDPI), Önce güvenli mod (ByeDPI, sonra zapret), Yalnızca güvenli mod (WinDivert hiç yüklenmez). Ana ekranda yalnızca Otomatik ↔ Yalnızca güvenli mod kısayolu var.
+- **Neden:** Planda hem anahtar hem "Önce güvenli modu dene" seçeneği vardı; tek bir seçim ikisini birlikte ve çelişmeden ifade ediyor.
+- **Alternatifler:** Ayrı anahtar + ayrı onay kutusu (iki ayarın birbirini geçersiz kıldığı durumlar).
+
+## 2026-12-11 — Ses yalnızca zapret ile
+- **Karar:** ByeDPI sonucu ses stratejisi içermez; ses rozeti "güvenli modda çalışmayabilir" der. "Yine de başlat (ses için)" Yalnızca güvenli modda gizlenir.
+- **Neden:** Discord UDP sesini SOCKS proxy üzerinden göndermez.
+- **Alternatifler:** ByeDPI'nin UDP desteğini denemek (Discord istemcisi kullanmıyor).
+
+## 2026-12-11 — Strateji imza anahtarı DPAPI ile
+- **Karar:** Ed25519 özel anahtarı parola yerine Windows DPAPI (CurrentUser) ile şifrelenip `%APPDATA%\Ferrydpi-signing\` altında durur. Yedek ve döndürme süreci `docs/strategies.md`'de.
+- **Neden:** Tek geliştiricili projede parola girme adımı olmadan güvenli saklama; anahtar repoya ve CI'a girmez.
+- **Alternatifler:** Parolalı anahtar dosyası; CI gizli değişkeninde anahtar (kural dışı: imza CI'da yapılmaz).
+

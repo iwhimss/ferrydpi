@@ -51,9 +51,18 @@
 
           <Button Style="{StaticResource Button.Primary}" HorizontalAlignment="Center" MinWidth="200" Margin="0,24,0,0"
                   Command="{Binding PrimaryCommand}" c:Ui.Icon="{Binding PrimaryIcon}" c:Ui.IsBusy="{Binding IsBusy}"
-                  AutomationProperties.Name="{Binding PrimaryLabel}">
+                  AutomationProperties.Name="{Binding PrimaryLabel}"
+                  Visibility="{Binding ShowOpenDiscord, Converter={x:Static c:InvertVisibility.Instance}}">
             <m:SwapText Text="{Binding PrimaryLabel}" TextStyle="{StaticResource Text.Button}" Foreground="{DynamicResource Brush.OnPrimary}" MinWidth="60" Height="21" />
           </Button>
+
+          <!-- Safe mode: only a Discord started through the proxy is unblocked, so opening it is the main action. -->
+          <StackPanel HorizontalAlignment="Center" Margin="0,24,0,0" Visibility="{Binding ShowOpenDiscord, Converter={StaticResource Vis}}">
+            <Button Style="{StaticResource Button.Primary}" MinWidth="200" Content="{loc:Str Home_OpenDiscord}"
+                    Command="{Binding OpenDiscordCommand}" c:Ui.Icon="{StaticResource Icon.External}" />
+            <Button Style="{StaticResource Button.Secondary}" HorizontalAlignment="Center" Margin="0,12,0,0"
+                    Content="{Binding PrimaryLabel}" Command="{Binding PrimaryCommand}" c:Ui.Icon="{Binding PrimaryIcon}" />
+          </StackPanel>
 
           <Button Style="{StaticResource Button.Secondary}" HorizontalAlignment="Center" Margin="0,12,0,0"
                   Content="{Binding ErrorActionLabel}" Command="{Binding RunErrorActionCommand}"
@@ -62,6 +71,10 @@
           <Button Style="{StaticResource Button.Text}" HorizontalAlignment="Center" Margin="0,8,0,0"
                   Content="{loc:Str Home_StartAnyway}" Command="{Binding StartAnywayCommand}"
                   Visibility="{Binding ShowStartAnyway, Converter={StaticResource Vis}}" />
+
+          <Button Style="{StaticResource Button.Text}" HorizontalAlignment="Center" Margin="0,8,0,0"
+                  Content="{Binding ModeToggleLabel}" Command="{Binding ToggleSafeModeCommand}" c:Ui.Icon="{StaticResource Icon.ShieldAlert}"
+                  Visibility="{Binding ShowModeToggle, Converter={StaticResource Vis}}" />
 
           <!-- Voice cannot be verified automatically: ask the user once. -->
           <Border Style="{StaticResource Panel.Inner}" Margin="0,24,0,0" Visibility="{Binding ShowVoiceQuestion, Converter={StaticResource Vis}}">
@@ -101,6 +114,10 @@
             <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
               <c:IconView Size="16" Icon="{StaticResource Icon.Network}" Foreground="{DynamicResource Brush.TextSecondary}" Margin="0,0,8,0" VerticalAlignment="Center" />
               <TextBlock Text="{Binding OperatorText}" Style="{StaticResource Text.Help}" VerticalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+              <c:IconView Size="16" Icon="{StaticResource Icon.Lock}" Foreground="{DynamicResource Brush.TextSecondary}" Margin="0,0,8,0" VerticalAlignment="Center" />
+              <TextBlock Text="{Binding ModeText}" Style="{StaticResource Text.Help}" VerticalAlignment="Center" />
             </StackPanel>
           </StackPanel>
         </Grid>

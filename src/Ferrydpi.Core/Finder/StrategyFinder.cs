@@ -37,7 +37,7 @@ public sealed record FinderProgress(
     TimeSpan Elapsed,
     TimeSpan? Remaining);
 
-public sealed record CandidateReport(string StrategyId, int Cost, IReadOnlyList<ProbeResult> Probes)
+public sealed record CandidateReport(string StrategyId, int Cost, IReadOnlyList<ProbeResult> Probes, string Engine = "zapret")
 {
     public int PassedCount => Probes.Count(p => p.Passed);
 
@@ -51,15 +51,20 @@ public sealed record FinderResult(
     IReadOnlyList<ProbeResult> Baseline,
     IReadOnlyList<CandidateReport> Tried,
     TimeSpan Elapsed,
-    EngineError? EngineError = null)
+    EngineError? EngineError = null,
+    string? Engine = null)
 {
+    /// <summary>True when the result came from a later engine because an earlier one could not run at all.</summary>
+    public bool FellBack => EngineError is not null && Engine is not null && Strategies.Tcp is not null;
+
     /// <summary>Voice cannot be verified automatically; the UI asks the user when this is true.</summary>
     public bool VoiceNeedsConfirmation => Strategies.Voice is not null;
 }
 
 public sealed class FinderOptions
 {
-    public string Engine { get; init; } = "zapret";
+    /// <summary>Engines to try, in order. Engines that are not installed are skipped.</summary>
+    public IReadOnlyList<string> Engines { get; init; } = ["zapret", "byedpi"];
 
     public string? Asn { get; init; }
 
@@ -75,12 +80,13 @@ public sealed class FinderOptions
 }
 
 /// <summary>
-/// Tries strategies on the user's own connection. TCP strategies are tested with automatic probes;
-/// the voice strategy is chosen from memory/cost and confirmed by the user (see VoiceProbe).
-/// The engine is always stopped when the finder returns.
+/// Tries strategies on the user's own connection. TCP strategies are tested with automatic probes,
+/// engine by engine (zapret first, then ByeDPI unless the settings say otherwise); an engine that
+/// cannot run at all hands over to the next one. The voice strategy (zapret only) is chosen from
+/// memory/cost and confirmed by the user. Every engine is stopped when the finder returns.
 /// </summary>
 public sealed class StrategyFinder(
-    IEngine engine,
+    IEnumerable<IEngine> engines,
     StrategyCatalog catalog,
     IEnumerable<IProbe> probes,
     StrategyMemory memory,
@@ -93,6 +99,7 @@ public sealed class StrategyFinder(
     ];
 
     private readonly IReadOnlyList<IProbe> _probes = probes.ToList();
+    private readonly IReadOnlyList<IEngine> _engines = engines.ToList();
 
     /// <summary>Raised after each candidate is tested (live list in the UI).</summary>
     public event EventHandler<CandidateReport>? CandidateTested;
@@ -103,69 +110,93 @@ public sealed class StrategyFinder(
         var sw = Stopwatch.StartNew();
         var tried = new List<CandidateReport>();
         var baseline = new List<ProbeResult>();
-        var voice = ChooseVoice(profile, options);
+        EngineError? firstFatal = null;
         try
         {
-            await engine.StopAsync().ConfigureAwait(false);
+            await StopAllAsync().ConfigureAwait(false);
             progress?.Report(new FinderProgress(FinderPhase.Baseline, 0, 0, null, sw.Elapsed, null));
 
             baseline.AddRange(await RunProbesAsync(profile, options.ProbeContext, includeDns: true, cancellationToken).ConfigureAwait(false));
             _logger.LogInformation("Baseline: {Results}", string.Join(", ", baseline));
             var baselineTcp = baseline.Where(p => p.Kind != ProbeKind.Dns).ToList();
+            var voice = ChooseVoice(profile, options);
             if (baselineTcp.Count > 0 && baselineTcp.All(p => p.Passed))
             {
                 return Done(FinderOutcome.NoBlock, new StrategySet(null, null, voice), baselineTcp);
             }
 
-            var candidates = Order(catalog.For(options.Engine, StrategyProtocol.TcpTls), options);
-            CandidateReport? best = null;
-            Strategy? bestStrategy = null;
-            for (var i = 0; i < candidates.Count; i++)
-            {
-                cancellationToken.ThrowIfCancellationRequested();
-                var candidate = candidates[i];
-                TimeSpan? remaining = i == 0 ? null : TimeSpan.FromTicks(sw.Elapsed.Ticks / (i + 1) * (candidates.Count - i));
-                progress?.Report(new FinderProgress(FinderPhase.Tcp, i + 1, candidates.Count, candidate.Id, sw.Elapsed, remaining));
+            var plan = options.Engines
+                .Select(id => _engines.FirstOrDefault(e => e.Id == id))
+                .Where(e => e is not null)
+                .Select(e => (Engine: e!, Candidates: Order(catalog.For(e!.Id, StrategyProtocol.TcpTls), options)))
+                .Where(x => x.Candidates.Count > 0)
+                .ToList();
+            var total = plan.Sum(x => x.Candidates.Count);
 
-                var request = new EngineRequest([new ProfileRun(profile, new StrategySet(candidate, null, null))]);
-                if (!await engine.StartAsync(request, cancellationToken).ConfigureAwait(false))
+            CandidateReport? best = null;
+            (IEngine Engine, Strategy Strategy)? bestPick = null;
+            var index = 0;
+            foreach (var (engine, candidates) in plan)
+            {
+                // A later engine is only needed when nothing passed the message tests so far.
+                if (best is { AllPassed: true }) break;
+
+                for (var i = 0; i < candidates.Count; i++)
                 {
-                    var error = engine.LastError;
-                    if (FatalErrors.Contains(error.Kind))
+                    var candidate = candidates[i];
+                    cancellationToken.ThrowIfCancellationRequested();
+                    index++;
+                    TimeSpan? remaining = index == 1 ? null : TimeSpan.FromTicks(sw.Elapsed.Ticks / index * (total - index + 1));
+                    progress?.Report(new FinderProgress(FinderPhase.Tcp, index, total, candidate.Id, sw.Elapsed, remaining));
+
+                    var request = new EngineRequest([new ProfileRun(profile, new StrategySet(candidate, null, null))]);
+                    if (!await engine.StartAsync(request, cancellationToken).ConfigureAwait(false))
                     {
-                        _logger.LogWarning("Finder stopped: engine cannot run ({Kind})", error.Kind);
-                        return Done(FinderOutcome.EngineFailed, new StrategySet(null, null, null), [], error);
+                        var error = engine.LastError;
+                        if (FatalErrors.Contains(error.Kind))
+                        {
+                            _logger.LogWarning("Engine {Engine} cannot run ({Kind}); moving on", engine.Id, error.Kind);
+                            firstFatal ??= error;
+                            index += candidates.Count - i - 1;
+                            break;
+                        }
+
+                        _logger.LogInformation("Candidate {Id} did not start ({Kind}); skipping", candidate.Id, error.Kind);
+                        continue;
                     }
 
-                    _logger.LogInformation("Candidate {Id} did not start ({Kind}); skipping", candidate.Id, error.Kind);
-                    continue;
+                    await Task.Delay(options.Warmup, cancellationToken).ConfigureAwait(false);
+                    var context = new ProbeContext { Timeout = options.ProbeContext.Timeout, Socks5 = engine.ProxyEndpoint };
+                    var results = await RunProbesAsync(profile, context, includeDns: false, cancellationToken).ConfigureAwait(false);
+                    await engine.StopAsync().ConfigureAwait(false);
+
+                    var report = new CandidateReport(candidate.Id, candidate.Cost, results, engine.Id);
+                    tried.Add(report);
+                    CandidateTested?.Invoke(this, report);
+                    memory.Record(options.Asn, candidate.Id, report.AllPassed);
+                    _logger.LogInformation("Candidate {Engine}/{Id}: {Results}", engine.Id, candidate.Id, string.Join(", ", results));
+
+                    if (Better(report, best))
+                    {
+                        best = report;
+                        bestPick = (engine, candidate);
+                    }
+
+                    if (report.AllPassed && !options.FullScan) break;
                 }
-
-                await Task.Delay(options.Warmup, cancellationToken).ConfigureAwait(false);
-                var results = await RunProbesAsync(profile, options.ProbeContext, includeDns: false, cancellationToken).ConfigureAwait(false);
-                await engine.StopAsync().ConfigureAwait(false);
-
-                var report = new CandidateReport(candidate.Id, candidate.Cost, results);
-                tried.Add(report);
-                CandidateTested?.Invoke(this, report);
-                memory.Record(options.Asn, candidate.Id, report.AllPassed);
-                _logger.LogInformation("Candidate {Id}: {Results}", candidate.Id, string.Join(", ", results));
-
-                if (Better(report, best))
-                {
-                    best = report;
-                    bestStrategy = candidate;
-                }
-
-                if (report.AllPassed && !options.FullScan) break;
             }
 
-            if (best is null || best.PassedCount == 0)
+            if (best is null || best.PassedCount == 0 || bestPick is null)
             {
-                return Done(FinderOutcome.NothingWorked, new StrategySet(null, null, null), []);
+                return tried.Count == 0 && firstFatal is not null
+                    ? Done(FinderOutcome.EngineFailed, new StrategySet(null, null, null), [], firstFatal)
+                    : Done(FinderOutcome.NothingWorked, new StrategySet(null, null, null), [], firstFatal);
             }
 
-            return Done(best.AllPassed ? FinderOutcome.Found : FinderOutcome.Partial, new StrategySet(bestStrategy, null, voice), best.Probes);
+            // Voice runs only on zapret; a proxy engine cannot carry Discord's UDP voice.
+            var (bestEngine, bestStrategy) = bestPick.Value;
+            var set = new StrategySet(bestStrategy, null, bestEngine.Id == "zapret" ? voice : null);
+            return Done(best.AllPassed ? FinderOutcome.Found : FinderOutcome.Partial, set, best.Probes, firstFatal, bestEngine.Id);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -174,15 +205,20 @@ public sealed class StrategyFinder(
         }
         finally
         {
-            await engine.StopAsync().ConfigureAwait(false);
+            await StopAllAsync().ConfigureAwait(false);
         }
 
-        FinderResult Done(FinderOutcome outcome, StrategySet set, IReadOnlyList<ProbeResult> results, EngineError? error = null)
+        FinderResult Done(FinderOutcome outcome, StrategySet set, IReadOnlyList<ProbeResult> results, EngineError? error = null, string? engineId = null)
         {
             progress?.Report(new FinderProgress(FinderPhase.Done, tried.Count, tried.Count, set.Tcp?.Id, sw.Elapsed, TimeSpan.Zero));
-            _logger.LogInformation("Finder finished: {Outcome} [{Ids}] in {Elapsed}", outcome, string.Join(", ", set.Ids), sw.Elapsed);
-            return new FinderResult(outcome, set, results, baseline, tried, sw.Elapsed, error);
+            _logger.LogInformation("Finder finished: {Outcome} {Engine} [{Ids}] in {Elapsed}", outcome, engineId ?? "-", string.Join(", ", set.Ids), sw.Elapsed);
+            return new FinderResult(outcome, set, results, baseline, tried, sw.Elapsed, error, engineId);
         }
+    }
+
+    private async Task StopAllAsync()
+    {
+        foreach (var e in _engines) await e.StopAsync().ConfigureAwait(false);
     }
 
     /// <summary>Light check for a saved strategy while the engine runs: TLS + gateway only.</summary>
@@ -215,7 +251,7 @@ public sealed class StrategyFinder(
     public Strategy? ChooseVoice(Profile profile, FinderOptions options, string? skip = null)
     {
         if (profile.Traffic.Voice is null) return null;
-        var list = catalog.For(options.Engine, StrategyProtocol.UdpVoice);
+        var list = catalog.For("zapret", StrategyProtocol.UdpVoice);
         var confirmed = list.FirstOrDefault(s => memory.Get(options.Asn, s.Id)?.UserConfirmed == true && s.Id != skip);
         if (confirmed is not null) return confirmed;
         var afterSkip = skip is null ? list : list.SkipWhile(s => s.Id != skip).Skip(1).ToList();

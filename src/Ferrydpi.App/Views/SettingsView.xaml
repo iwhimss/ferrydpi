@@ -27,6 +27,34 @@
         </StackPanel>
       </Border>
 
+      <!-- Connection mode -->
+      <Border Style="{StaticResource Card}" Margin="0,24,0,0" m:Motion.FloatRise="1">
+        <StackPanel>
+          <TextBlock Text="{loc:Str Settings_Mode}" Style="{StaticResource Text.CardTitle}" />
+          <TextBlock Text="{loc:Str Settings_Mode_Help}" Style="{StaticResource Text.Help}" Margin="0,8,0,8" />
+          <WrapPanel>
+            <RadioButton Style="{StaticResource Segment}" GroupName="Mode" Content="{loc:Str Mode_Auto}" IsChecked="{Binding ModeAuto}" />
+            <RadioButton Style="{StaticResource Segment}" GroupName="Mode" Content="{loc:Str Mode_SafeFirst}" IsChecked="{Binding ModeSafeFirst}" />
+            <RadioButton Style="{StaticResource Segment}" GroupName="Mode" Content="{loc:Str Mode_SafeOnly}" IsChecked="{Binding ModeSafeOnly}" />
+          </WrapPanel>
+          <Border Style="{StaticResource Panel.Inner}" Margin="0,16,0,0" Visibility="{Binding ProxyAddress, Converter={x:Static c:NullToCollapsed.Instance}}">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{loc:Str Settings_Proxy}" Style="{StaticResource Text.Body}" />
+                <TextBlock Text="{Binding ProxyAddress, StringFormat=socks5://{0}}" Style="{StaticResource Text.Mono}" Margin="0,4,0,0" />
+                <TextBlock Text="{loc:Str Settings_Proxy_Help}" Style="{StaticResource Text.Help}" Margin="0,4,0,0" />
+              </StackPanel>
+              <Button Grid.Column="1" Style="{StaticResource Button.Secondary}" Content="{loc:Str Common_Copy}" Command="{Binding CopyProxyCommand}"
+                      c:Ui.Icon="{StaticResource Icon.Copy}" VerticalAlignment="Center" Margin="16,0,0,0" />
+            </Grid>
+          </Border>
+        </StackPanel>
+      </Border>
+
       <!-- Behaviour -->
       <Border Style="{StaticResource Card}" Margin="0,24,0,0" m:Motion.FloatRise="1">
         <StackPanel>

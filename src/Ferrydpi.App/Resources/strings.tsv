@@ -191,3 +191,29 @@ About_StrategyList	Strategy list v{0} ({1})	Strateji listesi v{0} ({1})
 About_StrategyList_BuiltIn	built-in	yerleşik
 Notify_ListChanged_Title	Strategy list updated	Strateji listesi güncellendi
 Notify_ListChanged_Body	Your saved strategy was removed from the list. Ferrydpi will search again the next time you press Start.	Kayıtlı stratejin listeden kaldırıldı. Bir sonraki Başlat'ta Ferrydpi yeniden arayacak.
+Home_OpenDiscord	Open Discord	Discord'u aç
+Home_Mode_Safe	Use safe mode	Güvenli modu kullan
+Home_Mode_Normal	Leave safe mode	Güvenli moddan çık
+Mode_Auto	Automatic	Otomatik
+Mode_SafeFirst	Safe mode first	Önce güvenli mod
+Mode_SafeOnly	Safe mode only	Yalnızca güvenli mod
+Home_Connected_Safe_Detail	Safe mode is on. Only Discord opened with the button below goes through Ferrydpi.	Güvenli mod açık. Yalnızca aşağıdaki düğmeyle açılan Discord, Ferrydpi üzerinden bağlanır.
+Home_Connected_FellBack_Detail	The driver-based mode could not run here, so safe mode was used. Open Discord with the button below.	Sürücülü mod bu bilgisayarda çalışamadı, bu yüzden güvenli mod kullanıldı. Discord'u aşağıdaki düğmeyle aç.
+Status_Voice_SafeMode	Voice: may not work in safe mode	Ses: güvenli modda çalışmayabilir
+Discord_NotFound_Title	Discord was not found	Discord bulunamadı
+Discord_NotFound_Body	Discord desktop app is not installed for this user. You can still use the proxy address {0} (SOCKS5) in a browser.	Bu kullanıcı için Discord masaüstü uygulaması kurulu değil. Tarayıcıda {0} (SOCKS5) proxy adresini yine de kullanabilirsin.
+Discord_Restart_Title	Restart Discord?	Discord yeniden başlatılsın mı?
+Discord_Restart_Body	Discord is already open. To go through safe mode it has to be closed and opened again. Unsent messages in the text box may be lost.	Discord zaten açık. Güvenli moddan geçmesi için kapatılıp yeniden açılması gerekiyor. Yazı kutusunda gönderilmemiş mesajlar kaybolabilir.
+Discord_Restart_Confirm	Restart Discord	Discord'u yeniden başlat
+Discord_Launch_Failed_Title	Discord could not be opened	Discord açılamadı
+Discord_Launch_Failed_Body	Close Discord yourself (also from the system tray), then press Open Discord again.	Discord'u kendin kapat (sistem tepsisinden de), sonra Discord'u aç düğmesine tekrar bas.
+SafeMode_Title	Switch to safe mode?	Güvenli moda geçilsin mi?
+SafeMode_Body_Driver	The normal mode needs the WinDivert network driver, and Windows did not let it load. This usually comes from an antivirus, a game's anti-cheat, or a Secure Boot / driver policy. Ferrydpi does not change those settings.	Normal mod WinDivert ağ sürücüsüne ihtiyaç duyar ve Windows bu sürücünün yüklenmesine izin vermedi. Bu genelde bir antivirüsten, bir oyunun hile koruma yazılımından ya da Secure Boot / sürücü ilkesinden kaynaklanır. Ferrydpi bu ayarları değiştirmez.
+SafeMode_Body_Crash	The normal mode stopped several times in a row on this computer. Another network tool or security software may be interfering with it.	Normal mod bu bilgisayarda art arda durdu. Başka bir ağ aracı ya da güvenlik yazılımı onu engelliyor olabilir.
+SafeMode_Body_Limits	Safe mode needs no driver. It works only for Discord opened from Ferrydpi (or programs set to use its proxy), and voice may not work.	Güvenli mod sürücü gerektirmez. Yalnızca Ferrydpi'den açılan Discord'da (ya da proxy'si ayarlanan programlarda) çalışır ve ses çalışmayabilir.
+SafeMode_Confirm	Use safe mode	Güvenli modu kullan
+Settings_Mode	Connection mode	Bağlantı modu
+Settings_Mode_Help	Automatic tries the driver-based mode first (messages and voice), then safe mode. Safe mode never loads a driver but only covers programs opened through it.	Otomatik önce sürücülü modu (mesaj ve ses), sonra güvenli modu dener. Güvenli mod hiç sürücü yüklemez ama yalnızca onun üzerinden açılan programları kapsar.
+Settings_Proxy	Proxy address	Proxy adresi
+Settings_Proxy_Help	Set this as a SOCKS5 proxy in a browser or another app to unblock it too.	Bir tarayıcıda ya da başka bir uygulamada SOCKS5 proxy olarak ayarlarsan o da açılır.
+Home_ModeLine	Mode: {0}	Mod: {0}

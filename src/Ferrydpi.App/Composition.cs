@@ -46,6 +46,7 @@ internal static class Composition
             sp.GetRequiredService<EngineIntegrity>(),
             sp.GetRequiredService<IEngineProcessFactory>(),
             sp.GetRequiredService<ILogger<ByeDpiEngine>>()));
+        services.AddSingleton<IEngine>(sp => sp.GetRequiredService<ByeDpiEngine>());
         services.AddSingleton(sp => new DiscordLauncher(sp.GetRequiredService<ILogger<DiscordLauncher>>()));
         services.AddSingleton(sp => new StrategyCatalog(sp.GetRequiredService<ILogger<StrategyCatalog>>()));
         services.AddSingleton<ProfileStore>();
@@ -73,7 +74,7 @@ internal static class Composition
         services.AddSingleton<IProbe, GatewayProbe>();
         services.AddSingleton<IProbe, VoiceProbe>();
         services.AddSingleton(sp => new StrategyFinder(
-            sp.GetRequiredService<IEngine>(), sp.GetRequiredService<StrategyCatalog>(), sp.GetServices<IProbe>(),
+            sp.GetServices<IEngine>(), sp.GetRequiredService<StrategyCatalog>(), sp.GetServices<IProbe>(),
             sp.GetRequiredService<StrategyMemory>(), sp.GetRequiredService<ILogger<StrategyFinder>>()));
         services.AddSingleton<ConnectionController>();
         services.AddSingleton<WinDivertService>();

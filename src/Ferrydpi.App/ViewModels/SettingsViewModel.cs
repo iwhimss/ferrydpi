@@ -5,6 +5,7 @@ using Ferrydpi.App.Services;
 using Ferrydpi.Core.Localization;
 using Ferrydpi.Core.Paths;
 using Ferrydpi.Core.Settings;
+using Ferrydpi.Core.Control;
 
 namespace Ferrydpi.App.ViewModels;
 
@@ -15,12 +16,37 @@ public sealed partial class SettingsViewModel : ObservableObject
     private readonly AppActions _actions;
     private readonly AppPaths _paths;
 
-    public SettingsViewModel(SettingsStore settings, ThemeManager theme, AppActions actions, AppPaths paths)
+    private readonly ConnectionController _controller;
+
+    public SettingsViewModel(SettingsStore settings, ThemeManager theme, AppActions actions, AppPaths paths, ConnectionController controller)
     {
         _settings = settings;
         _theme = theme;
         _actions = actions;
         _paths = paths;
+        _controller = controller;
+        controller.StatusChanged += (_, _) => HomeViewModel.OnUi(() => OnPropertyChanged(nameof(ProxyAddress)));
+        settings.Changed += (_, _) => HomeViewModel.OnUi(() =>
+        {
+            OnPropertyChanged(nameof(ModeAuto));
+            OnPropertyChanged(nameof(ModeSafeFirst));
+            OnPropertyChanged(nameof(ModeSafeOnly));
+        });
+    }
+
+    public bool ModeAuto { get => S.EngineMode == EngineMode.Auto; set { if (value) _controller.SetMode(EngineMode.Auto); } }
+
+    public bool ModeSafeFirst { get => S.EngineMode == EngineMode.SafeFirst; set { if (value) _controller.SetMode(EngineMode.SafeFirst); } }
+
+    public bool ModeSafeOnly { get => S.EngineMode == EngineMode.SafeOnly; set { if (value) _controller.SetMode(EngineMode.SafeOnly); } }
+
+    /// <summary>"127.0.0.1:1080" while safe mode runs; browsers can use it as a SOCKS5 proxy.</summary>
+    public string? ProxyAddress => _controller.Status is { State: ConnectionState.Connected, Proxy: { } p } ? p.ToString() : null;
+
+    [RelayCommand]
+    private void CopyProxy()
+    {
+        if (ProxyAddress is { } address) System.Windows.Clipboard.SetText("socks5://" + address);
     }
 
     private AppSettings S => _settings.Current;

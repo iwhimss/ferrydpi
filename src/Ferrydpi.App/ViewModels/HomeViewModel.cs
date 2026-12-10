@@ -37,6 +37,11 @@ public sealed partial class HomeViewModel : ObservableObject
     [ObservableProperty] private bool _showStartAnyway;
     [ObservableProperty] private Geometry? _detailIcon;
     [ObservableProperty] private Brush? _detailBrush;
+    [ObservableProperty] private bool _showOpenDiscord;
+    [ObservableProperty] private bool _showModeToggle;
+    [ObservableProperty] private string _modeToggleLabel = string.Empty;
+    [ObservableProperty] private string _modeText = string.Empty;
+    private bool _safeModeSuggested;
 
     public HomeViewModel(ConnectionController controller, AsnResolver asn, AppActions actions, ThemeManager theme, SettingsStore settings)
     {
@@ -55,6 +60,7 @@ public sealed partial class HomeViewModel : ObservableObject
         asn.NetworkChanged += (_, _) => _ = RefreshOperatorAsync(force: true);
         Loc.Instance.LanguageChanged += (_, _) => Refresh();
         theme.ThemeChanged += (_, _) => Refresh();
+        settings.Changed += (_, _) => OnUi(Refresh);
         Refresh();
         _ = RefreshOperatorAsync(force: false);
     }
@@ -80,6 +86,14 @@ public sealed partial class HomeViewModel : ObservableObject
                 break;
         }
     }
+
+    [RelayCommand]
+    private Task OpenDiscord() => _controller.Status.Proxy is { } proxy ? _actions.OpenDiscordAsync(proxy) : Task.CompletedTask;
+
+    /// <summary>Safe mode on: ByeDPI only. Off: back to automatic (zapret first).</summary>
+    [RelayCommand]
+    private void ToggleSafeMode() =>
+        _controller.SetMode(_controller.Mode == EngineMode.SafeOnly ? EngineMode.Auto : EngineMode.SafeOnly);
 
     [RelayCommand]
     private Task VoiceWorks() => _controller.ConfirmVoiceAsync(true);
@@ -135,6 +149,11 @@ public sealed partial class HomeViewModel : ObservableObject
         DetailBrush = Res.Brush("TextSecondary");
         _errorAction = ErrorAction.None;
         IsBusy = s.State is ConnectionState.Searching or ConnectionState.Starting;
+        ShowOpenDiscord = s.State == ConnectionState.Connected && s.IsSafeMode && s.Proxy is not null;
+        ShowModeToggle = s.State is ConnectionState.Stopped or ConnectionState.Error;
+        var safeOnly = _controller.Mode == EngineMode.SafeOnly;
+        ModeToggleLabel = Loc.Get(safeOnly ? "Home_Mode_Normal" : "Home_Mode_Safe");
+        ModeText = Loc.Format("Home_ModeLine", Loc.Get("Mode_" + _controller.Mode)) + (s.State == ConnectionState.Connected && s.Engine is { } engine ? $" · {EngineName(engine)}" : string.Empty);
 
         switch (s.State)
         {
@@ -171,7 +190,15 @@ public sealed partial class HomeViewModel : ObservableObject
                 Messages = s.MessagesOk == true
                     ? new(StatusKind.Ok, Loc.Get("Status_Messages_Ok"))
                     : new(StatusKind.Partial, Loc.Get("Status_Messages_Partial"));
-                Voice = !s.VoiceAvailable ? new(StatusKind.Unknown, Loc.Get("Status_Voice_Off"))
+                if (s.IsSafeMode)
+                {
+                    Detail = Loc.Get(s.FellBackFrom is null ? "Home_Connected_Safe_Detail" : "Home_Connected_FellBack_Detail");
+                    DetailIcon = Res.Icon("Info");
+                    DetailBrush = Res.Brush("Info");
+                }
+
+                Voice = s.IsSafeMode ? new(StatusKind.Info, Loc.Get("Status_Voice_SafeMode"))
+                    : !s.VoiceAvailable ? new(StatusKind.Unknown, Loc.Get("Status_Voice_Off"))
                     : s.VoiceConfirmed switch
                     {
                         true => new(StatusKind.Ok, Loc.Get("Status_Voice_Ok")),
@@ -193,6 +220,7 @@ public sealed partial class HomeViewModel : ObservableObject
                 DetailBrush = Res.Brush("Error");
                 ShowErrorAction = _errorAction != ErrorAction.None;
                 ErrorActionLabel = Loc.Get("Action_" + _errorAction);
+                SuggestSafeModeOnce(s);
                 break;
 
             default:
@@ -200,13 +228,24 @@ public sealed partial class HomeViewModel : ObservableObject
                 Title = s.NoBlock ? Loc.Get("Home_NoBlock") : Loc.Get("Home_Stopped");
                 Detail = s.NoBlock ? Loc.Get("Home_NoBlock_Detail")
                     : _controller.HasSavedStrategy ? Loc.Get("Home_Stopped_Detail") : Loc.Get("Home_FirstStart_Detail");
-                ShowStartAnyway = s.NoBlock;
+                ShowStartAnyway = s.NoBlock && _controller.Mode != EngineMode.SafeOnly; // Voice needs zapret.
                 PrimaryLabel = Loc.Get("Home_Start");
                 PrimaryIcon = Res.Icon("Play");
                 Messages = s.NoBlock ? new(StatusKind.Ok, Loc.Get("Status_Messages_Open")) : new(StatusKind.Unknown, Loc.Get("Status_Messages_Off"));
                 Voice = new(StatusKind.Unknown, Loc.Get("Status_Voice_Off"));
                 break;
         }
+    }
+
+    private static string EngineName(string engineId) => engineId == "byedpi" ? "ByeDPI" : "zapret";
+
+    /// <summary>zapret cannot load its driver or keeps crashing: offer the driver-free mode once per session.</summary>
+    private void SuggestSafeModeOnce(ConnectionStatus s)
+    {
+        if (_safeModeSuggested || s.Engine != "zapret" || _controller.Mode == EngineMode.SafeOnly) return;
+        if (s.EngineError?.Kind is not (EngineErrorKind.DriverLoadFailed or EngineErrorKind.AccessDenied or EngineErrorKind.CrashedRepeatedly)) return;
+        _safeModeSuggested = true;
+        _ = _actions.SuggestSafeModeAsync(s.EngineError.Kind);
     }
 
     private static (string, ErrorAction) Explain(ConnectionStatus s) => s.Problem switch

@@ -35,6 +35,8 @@ public sealed class ByeDpiEngine : ProcessEngine
     /// <summary>The proxy address while the engine runs (or the last one used).</summary>
     public IPEndPoint? Endpoint { get; private set; }
 
+    public IPEndPoint? ProxyEndpoint => State == EngineState.Running ? Endpoint : null;
+
     protected override Task<EngineLaunch> PrepareAsync(EngineRequest request, CancellationToken cancellationToken)
     {
         var integrity = _integrity.Verify(EngineId);

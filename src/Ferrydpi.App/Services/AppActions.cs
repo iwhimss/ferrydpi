@@ -12,6 +12,8 @@ using Ferrydpi.Core.Paths;
 using Ferrydpi.Core.Platform;
 using Ferrydpi.Core.Settings;
 using Ferrydpi.Core.Strategies;
+using Ferrydpi.Core.Apps;
+using System.Net;
 using Microsoft.Extensions.Logging;
 using Microsoft.Win32;
 
@@ -25,6 +27,7 @@ public sealed class AppActions(
     DiagnosticReportBuilder reports,
     EngineIntegrity integrity,
     StrategyCatalog catalog,
+    DiscordLauncher discord,
     ConflictDetector conflicts,
     AsnResolver asn,
     SettingsStore settings,
@@ -76,6 +79,56 @@ public sealed class AppActions(
         await controller.StopAsync();
         var cleaned = await Task.Run(driver.Clean);
         await Info(cleaned ? "Driver_Clean_Done" : "Driver_Clean_Failed");
+    }
+
+    /// <summary>Starts Discord through the local proxy, closing a running Discord only after the user agrees.</summary>
+    public async Task OpenDiscordAsync(IPEndPoint proxy)
+    {
+        var install = discord.FindInstalls().FirstOrDefault();
+        if (install is null)
+        {
+            await dialogs.ShowAsync(new DialogRequest
+            {
+                Title = Loc.Get("Discord_NotFound_Title"),
+                Body = Loc.Format("Discord_NotFound_Body", proxy),
+                ConfirmText = Loc.Get("Common_Ok"),
+            });
+            return;
+        }
+
+        if (discord.Running(install).Count > 0)
+        {
+            var ok = await dialogs.ShowAsync(new DialogRequest
+            {
+                Title = Loc.Get("Discord_Restart_Title"),
+                Body = Loc.Get("Discord_Restart_Body"),
+                ConfirmText = Loc.Get("Discord_Restart_Confirm"),
+                CancelText = Loc.Get("Common_Cancel"),
+            });
+            if (!ok) return;
+            if (!await Task.Run(() => discord.CloseRunning(install)))
+            {
+                await Info("Discord_Launch_Failed");
+                return;
+            }
+        }
+
+        if (!discord.Launch(install, proxy)) await Info("Discord_Launch_Failed");
+    }
+
+    /// <summary>Explains why zapret cannot run here and offers the driver-free mode.</summary>
+    public async Task SuggestSafeModeAsync(EngineErrorKind reason)
+    {
+        var ok = await dialogs.ShowAsync(new DialogRequest
+        {
+            Title = Loc.Get("SafeMode_Title"),
+            Body = Loc.Get(reason == EngineErrorKind.CrashedRepeatedly ? "SafeMode_Body_Crash" : "SafeMode_Body_Driver") + "\n\n" + Loc.Get("SafeMode_Body_Limits"),
+            ConfirmText = Loc.Get("SafeMode_Confirm"),
+            CancelText = Loc.Get("FirstRun_Later"),
+        });
+        if (!ok) return;
+        controller.SetMode(EngineMode.SafeOnly);
+        await controller.SearchAsync(fullScan: false);
     }
 
     public async Task CreateReportAsync()
@@ -152,6 +205,7 @@ public sealed class AppActions(
             new("Elevated", Elevation.IsElevated.ToString()),
             new("Operator", asn.Current is { } a ? $"{a.DisplayName} (AS{a.Asn})" : "unknown"),
             new("Strategy list", $"v{catalog.ListVersion} ({catalog.Source})"),
+            new("Engine mode", s.EngineMode.ToString()),
             new("Strategy", s.SelectedStrategies.TryGetValue("discord", out var sel) ? string.Join(", ", sel.StrategyIds) : "none"),
             new("Connection", controller.Status.State + " " + controller.Status.Problem),
             new("Engine", $"{controller.Engine.State} {controller.Engine.LastError.Kind}"),

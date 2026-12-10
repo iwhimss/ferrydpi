@@ -32,10 +32,10 @@ dotnet test Ferrydpi.sln
 ./build/package.ps1         # taşınabilir zip: artifacts/release/
 ```
 
-## İlk sürüm (v0.1) kapsamı
-zapret motoru, Discord profili, strateji bulucu, Başlat/Durdur, log ekranı, Türkçe + İngilizce arayüz, sistem tepsisi, "Sürücüyü temizle", tanı raporu ve operatör algılama.
+## Şu anki kapsam (v0.2)
+zapret motoru ve sürücüsüz güvenli mod (ByeDPI), Discord profili, iki motoru da deneyen strateji bulucu, Başlat/Durdur, güvenli modda "Discord'u aç", imzalı ve uzaktan güncellenen strateji listesi, log ekranı, Türkçe + İngilizce arayüz, sistem tepsisi, "Sürücüyü temizle", tanı raporu ve operatör algılama.
 
-Sonraki sürümler: ByeDPI (sürücüsüz) modu, servis kurulumu, tam kaldırıcı, otomatik güncelleme, uzaktan güncellenen strateji listesi, çoklu profil, DoH, oyun uyumluluk modu. Ayrıntılı yol haritası: [docs/GDD.md](docs/GDD.md).
+Sonraki sürümler: servis kurulumu, tam kaldırıcı, otomatik güncelleme, çoklu profil, DoH, oyun uyumluluk modu. Ayrıntılı yol haritası: [docs/GDD.md](docs/GDD.md).
 
 ## Gereksinimler
 - Windows 10 (1809 ve üstü) veya Windows 11, 64-bit (x64)
@@ -58,4 +58,4 @@ GPLv3. Üçüncü taraf bileşenler: zapret (MIT), ByeDPI (MIT), WinDivert (LGPL
 ---
 
 ## English summary
-Ferrydpi is a Windows tool that unblocks Discord (text **and** voice) and other sites blocked in Turkey, without requiring any technical knowledge. It does not implement its own DPI bypass. It wraps zapret (winws) and ByeDPI with an automatic strategy finder, a one-button UI, good logging, and a clean uninstall. There is no telemetry. The UI is available in Turkish and English. Requires Windows 10 1809+ / 11 x64. Licensed under GPLv3. **Status:** v0.1.0 beta, portable zip on the Releases page.
+Ferrydpi is a Windows tool that unblocks Discord (text **and** voice) and other sites blocked in Turkey, without requiring any technical knowledge. It does not implement its own DPI bypass. It wraps zapret (winws) and ByeDPI with an automatic strategy finder, a one-button UI, good logging, and a clean uninstall. There is no telemetry. The UI is available in Turkish and English. Requires Windows 10 1809+ / 11 x64. Licensed under GPLv3. **Status:** v0.2.0 beta (adds a driver-free safe mode via ByeDPI and a signed, remotely updated strategy list), portable zip on the Releases page.

@@ -197,4 +197,30 @@ The details were written to the log. You can create a diagnostic report from Set
   <data name="About_StrategyList_BuiltIn" xml:space="preserve"><value>built-in</value></data>
   <data name="Notify_ListChanged_Title" xml:space="preserve"><value>Strategy list updated</value></data>
   <data name="Notify_ListChanged_Body" xml:space="preserve"><value>Your saved strategy was removed from the list. Ferrydpi will search again the next time you press Start.</value></data>
+  <data name="Home_OpenDiscord" xml:space="preserve"><value>Open Discord</value></data>
+  <data name="Home_Mode_Safe" xml:space="preserve"><value>Use safe mode</value></data>
+  <data name="Home_Mode_Normal" xml:space="preserve"><value>Leave safe mode</value></data>
+  <data name="Mode_Auto" xml:space="preserve"><value>Automatic</value></data>
+  <data name="Mode_SafeFirst" xml:space="preserve"><value>Safe mode first</value></data>
+  <data name="Mode_SafeOnly" xml:space="preserve"><value>Safe mode only</value></data>
+  <data name="Home_Connected_Safe_Detail" xml:space="preserve"><value>Safe mode is on. Only Discord opened with the button below goes through Ferrydpi.</value></data>
+  <data name="Home_Connected_FellBack_Detail" xml:space="preserve"><value>The driver-based mode could not run here, so safe mode was used. Open Discord with the button below.</value></data>
+  <data name="Status_Voice_SafeMode" xml:space="preserve"><value>Voice: may not work in safe mode</value></data>
+  <data name="Discord_NotFound_Title" xml:space="preserve"><value>Discord was not found</value></data>
+  <data name="Discord_NotFound_Body" xml:space="preserve"><value>Discord desktop app is not installed for this user. You can still use the proxy address {0} (SOCKS5) in a browser.</value></data>
+  <data name="Discord_Restart_Title" xml:space="preserve"><value>Restart Discord?</value></data>
+  <data name="Discord_Restart_Body" xml:space="preserve"><value>Discord is already open. To go through safe mode it has to be closed and opened again. Unsent messages in the text box may be lost.</value></data>
+  <data name="Discord_Restart_Confirm" xml:space="preserve"><value>Restart Discord</value></data>
+  <data name="Discord_Launch_Failed_Title" xml:space="preserve"><value>Discord could not be opened</value></data>
+  <data name="Discord_Launch_Failed_Body" xml:space="preserve"><value>Close Discord yourself (also from the system tray), then press Open Discord again.</value></data>
+  <data name="SafeMode_Title" xml:space="preserve"><value>Switch to safe mode?</value></data>
+  <data name="SafeMode_Body_Driver" xml:space="preserve"><value>The normal mode needs the WinDivert network driver, and Windows did not let it load. This usually comes from an antivirus, a game's anti-cheat, or a Secure Boot / driver policy. Ferrydpi does not change those settings.</value></data>
+  <data name="SafeMode_Body_Crash" xml:space="preserve"><value>The normal mode stopped several times in a row on this computer. Another network tool or security software may be interfering with it.</value></data>
+  <data name="SafeMode_Body_Limits" xml:space="preserve"><value>Safe mode needs no driver. It works only for Discord opened from Ferrydpi (or programs set to use its proxy), and voice may not work.</value></data>
+  <data name="SafeMode_Confirm" xml:space="preserve"><value>Use safe mode</value></data>
+  <data name="Settings_Mode" xml:space="preserve"><value>Connection mode</value></data>
+  <data name="Settings_Mode_Help" xml:space="preserve"><value>Automatic tries the driver-based mode first (messages and voice), then safe mode. Safe mode never loads a driver but only covers programs opened through it.</value></data>
+  <data name="Settings_Proxy" xml:space="preserve"><value>Proxy address</value></data>
+  <data name="Settings_Proxy_Help" xml:space="preserve"><value>Set this as a SOCKS5 proxy in a browser or another app to unblock it too.</value></data>
+  <data name="Home_ModeLine" xml:space="preserve"><value>Mode: {0}</value></data>
 </root>
