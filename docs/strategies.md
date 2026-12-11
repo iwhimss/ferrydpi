@@ -82,3 +82,12 @@ Profiller **hangi trafiğe** dokunulacağını, stratejiler **nasıl** dokunulac
 | `traffic.tcpPorts`, `traffic.quicPorts` | Hostlist ile filtrelenen portlar. |
 | `traffic.voice` | `ports` (ör. `19294-19344,50000-50100`) ve `l7` (`discord`, `stun`). Ses trafiğinde alan adı olmadığı için winws'in L7 protokol algılaması kullanılır. |
 | `tests` | Erişim testlerinin hedefleri: `tlsHosts`, `httpsUrl` + `httpsExpect`, `gatewayUrl`, `hasVoice`. |
+
+## Kullanıcı stratejileri ve topluluk katkısı (v0.8)
+
+- Gelişmiş modda denenip geçen stratejiler `state/user-strategies.json` dosyasına, katalogla aynı şemayla (`schemaVersion: 1`) yazılır. Kimlikleri `user-` ile başlar; en fazla 100 strateji.
+- Her kullanıcı stratejisi yüklenirken, kaydedilirken ve içe aktarılırken katalogla aynı izin listesinden geçer (winws: `--ad=değer` biçimi, ayrılmış önekler yasak; ByeDPI: seçenek/değer çiftleri, izinli seçenekler). Dosya değerleri yalnızca motor klasöründeki bir dosya adı olabilir: sürücü yolu (`C:...`) reddedilir.
+- **Paylaşma:** "Kopyala" stratejiyi tek girdili bir liste olarak (`.ferrystrategy` ile aynı biçim), varsa son test ayrıntılarını ve `testedOn` (ASN) alanını panoya koyar. IP adresi eklenmez.
+- **İçe aktarma:** `.ferrystrategy` dosyası (en fazla 64 KB, 20 girdi). Geçersiz girdiler atlanır, her girdiye yeni bir `user-` kimliği verilir.
+- **Uzak listeye ekleme süreci:** Kullanıcı "Çalışan strateji bildir" ile `calisan-strateji` sorun şablonunu açar ve kopyaladığı metni yapıştırır. Bakımcı: (1) argümanları izin listesine göre kontrol eder, (2) aynı operatörde en az iki bağımsız bildirim ya da kendi testini arar, (3) stratejiyi `strategies/strategies.json` içine anlamlı bir kimlik ve `cost` ile ekler, `listVersion` değerini artırır, (4) listeyi `ferrydpi-sign` ile imzalayıp yayınlar.
+

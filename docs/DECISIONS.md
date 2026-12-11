@@ -143,3 +143,8 @@
 - **Neden:** Yanlış alarm kullanıcıyı gereksiz aramaya iter; oyun sırasında sürücünün yüklenmesi anti-cheat ile çakışma riskidir. Ek bağımlılık (System.Management) gerekmiyor.
 - **Alternatifler:** WMI süreç olayları; katalog girdisi başına ayrı eylem (arayüzü karmaşıklaştırırdı).
 
+## 2026-12-11 — Gelişmiş mod ve kullanıcı stratejileri
+- **Karar:** Parametre düzenleme form yerine protokol başına tek metin kutusu; deneme kaydedilmez, kullanıcı "kaydet" derse `user-` kimlikli kullanıcı stratejisi olur ve seçilir. Kullanıcı stratejileri katalogla aynı izin listesinden geçer; dosya değerlerinde sürücü yolu yasak (tüm winws stratejileri için). Paylaşma panoya (ASN dahil, IP hariç) ve parametresiz sorun şablonu; URL'ye veri konmaz.
+- **Neden:** winws seçenekleri çok ve sürümler arasında değişiyor, form hızla eskirdi. Kullanıcı dosyaları dışarıdan gelebildiği için en az katalog kadar sıkı doğrulanmalı.
+- **Alternatifler:** Seçenek başına form alanları; issue URL'sine önceden doldurulmuş gövde (kişisel veri riskli).
+

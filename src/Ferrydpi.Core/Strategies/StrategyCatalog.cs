@@ -30,14 +30,31 @@ public sealed class StrategyCatalog
 
     public string Source { get; private set; } = "built-in";
 
+    private IReadOnlyList<Strategy> _user = [];
+
     public IReadOnlyList<Strategy> All => _strategies;
 
-    public Strategy? Find(string id) => _strategies.FirstOrDefault(s => s.Id == id);
+    /// <summary>The user's own strategies (advanced mode); always resolvable, searched only when <see cref="SearchUserStrategies"/>.</summary>
+    public IReadOnlyList<Strategy> User => _user;
 
-    /// <summary>Candidates for one engine + protocol, cheapest first.</summary>
-    public IReadOnlyList<Strategy> For(string engine, StrategyProtocol protocol) =>
-        _strategies.Where(s => s.Engine == engine && s.Protocol == protocol && !s.Deprecated)
-            .OrderBy(s => s.Cost).ThenBy(s => s.Id, StringComparer.Ordinal).ToList();
+    public bool SearchUserStrategies { get; set; }
+
+    public Strategy? Find(string id) => _strategies.FirstOrDefault(s => s.Id == id) ?? _user.FirstOrDefault(s => s.Id == id);
+
+    public void SetUserStrategies(IReadOnlyList<Strategy> strategies)
+    {
+        _user = strategies.Where(s => s.Id.StartsWith(UserStrategyStore.IdPrefix, StringComparison.Ordinal)).ToList();
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>Candidates for one engine + protocol, cheapest first (the user's own first when searched).</summary>
+    public IReadOnlyList<Strategy> For(string engine, StrategyProtocol protocol)
+    {
+        var list = _strategies.Where(s => s.Engine == engine && s.Protocol == protocol && !s.Deprecated)
+            .OrderBy(s => s.Cost).ThenBy(s => s.Id, StringComparer.Ordinal);
+        if (!SearchUserStrategies) return list.ToList();
+        return _user.Where(s => s.Engine == engine && s.Protocol == protocol).Concat(list).ToList();
+    }
 
     /// <summary>Parses and validates a list; returns the accepted strategies (skipping bad entries).</summary>
     public List<Strategy> Parse(string json, out int listVersion)

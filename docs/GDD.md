@@ -44,7 +44,7 @@ Türkiye'de erişim engeli olan Discord'u (mesaj + ses) ve diğer engelli sitele
 | Sağlık kontrolü | Çalışırken periyodik erişim testi; bozulursa bildirim + tek tıkla yeniden arama | Orta | Bitti | v0.7.0 |
 | Oyun uyumluluk modu | Bilinen anti-cheat süreçleri (Vanguard, FACEIT, EAC...) açılınca motoru durdur ya da ByeDPI'a geç | Orta | Bitti | v0.7.0 |
 | Defender bilgi ekranı + SSS | WinDivert yanlış alarmını açıklar; uygulama Defender'ı asla kapatmaz | Orta | Bitti | v0.7.0 |
-| Gelişmiş mod | Strateji parametrelerini elle düzenleme, ham motor komutu, özel strateji | Düşük | Planlandı | v0.8.0 |
+| Gelişmiş mod | Strateji parametrelerini elle düzenleme, ham motor komutu, özel strateji | Düşük | Bitti | v0.8.0 |
 
 <!-- Durum: Fikir / Planlandı / Yapılıyor / Bitti / İptal -->
 

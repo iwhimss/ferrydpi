@@ -85,9 +85,11 @@ public sealed class ConnectionController : IConnection, IGameModeTarget
         DnsProtection? dns = null,
         Health.HealthHistory? healthHistory = null,
         HttpClient? internetHttp = null,
-        Func<bool>? removeDriver = null)
+        Func<bool>? removeDriver = null,
+        UserStrategyStore? userStrategies = null)
     {
         _removeDriver = removeDriver;
+        _userStrategies = userStrategies;
         _dns = dns;
         if (dns is not null) dns.Changed += (_, _) => StatusChanged?.Invoke(this, Status);
         _engines = engines.ToList();
@@ -267,12 +269,63 @@ public sealed class ConnectionController : IConnection, IGameModeTarget
 
             await Task.Delay(TimeSpan.FromSeconds(1.5), cancellationToken).ConfigureAwait(false);
             var ok = await _finder.QuickVerifyAsync(Primary, new ProbeContext { Socks5 = _engine.ProxyEndpoint }, cancellationToken).ConfigureAwait(false);
+            _lastTrial = ok ? trial : null;
             Publish(Connected(set, messagesOk: ok, partial: !ok));
             return ok;
         }
         finally
         {
             _gate.Release();
+        }
+    }
+
+    private readonly UserStrategyStore? _userStrategies;
+    private Strategy? _lastTrial;
+
+    /// <summary>Keeps the last passing trial as the user's own strategy and makes it the saved choice for its protocol.</summary>
+    public async Task<string?> SaveTrialAsync(string? name)
+    {
+        if (_userStrategies is null || _lastTrial is not { } trial) return null;
+        await _gate.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            var label = string.IsNullOrWhiteSpace(name) ? null : new LocalizedText { En = name, Tr = name };
+            var stored = _userStrategies.Add(new Strategy { Engine = trial.Engine, Protocol = trial.Protocol, Args = trial.Args, Name = label });
+            if (stored is null) return null;
+            _catalog.SetUserStrategies(_userStrategies.All);
+            var saved = Saved(Primary) ?? new StrategySet(null, null, null);
+            var set = stored.Protocol switch
+            {
+                StrategyProtocol.TcpTls => saved with { Tcp = stored },
+                StrategyProtocol.UdpQuic => saved with { Quic = stored },
+                _ => saved with { Voice = stored },
+            };
+            Save(Primary, set, _asn.Current?.Asn);
+            _lastTrial = null;
+            if (Status.State == ConnectionState.Connected) Publish(Connected(set, messagesOk: true, partial: false));
+            return stored.Id;
+        }
+        finally
+        {
+            _gate.Release();
+        }
+    }
+
+    public Task<bool> RemoveUserStrategyAsync(string id) =>
+        Task.FromResult(id.StartsWith(UserStrategyStore.IdPrefix, StringComparison.Ordinal) && _userStrategies?.Remove(id) == true);
+
+    /// <summary>Imports a shared .ferrystrategy; every entry is validated. Returns how many were added.</summary>
+    public Task<int> ImportUserStrategiesAsync(string json)
+    {
+        if (_userStrategies is null) return Task.FromResult(0);
+        try
+        {
+            return Task.FromResult(_userStrategies.Import(json).Count);
+        }
+        catch (Exception ex) when (ex is System.Text.Json.JsonException or InvalidDataException)
+        {
+            _logger.LogInformation("Strategy import rejected: {Reason}", ex.Message);
+            return Task.FromResult(0);
         }
     }
 

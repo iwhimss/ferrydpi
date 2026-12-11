@@ -4,6 +4,16 @@ Bu projedeki önemli değişiklikler burada tutulur. Sürüm numaraları SemVer 
 
 ## [Yayınlanmadı]
 
+## [v0.8.0] — 2026-12-11
+Gelişmiş mod.
+
+### Eklendi
+- Ayarlar'da Gelişmiş mod. Açıkken Strateji bulucu ham motor komutunu (kişisel yollar gizli), protokol başına parametre düzenleyiciyi ("Geçici dene", kaydedilmez) ve her adayın test ayrıntılarını gösterir.
+- Kendi stratejilerim: geçen bir denemeyi kaydet, aramada önce dene, panoya kopyala (operatör ASN'si ile, IP adresi yok), `.ferrystrategy` olarak dışa/içe aktar, "Çalışan strateji bildir" sorun şablonu.
+
+### Değişti
+- winws strateji argümanlarında dosya değerleri artık sürücü yolu içeremez (yalnızca motor klasöründeki dosya adları).
+
 ## [v0.7.0] — 2026-12-11
 Sağlık kontrolü, oyun uyumluluğu ve yardım sayfası.
 

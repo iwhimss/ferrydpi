@@ -55,6 +55,20 @@ internal static class SnapshotRunner
                         shell.Profiles.CancelEditCommand.Execute(null);
                     }
 
+                    if (page == Page.Finder)
+                    {
+                        settings.Update(s => s.AdvancedMode = true);
+                        await Save(window, Path.Combine(dir, $"{t}-{(int)page + 1}-{page}-advanced-top.png"));
+                        if (FindScroll(window) is { } fs)
+                        {
+                            fs.ScrollToEnd();
+                            await Save(window, Path.Combine(dir, $"{t}-{(int)page + 1}-{page}-advanced.png"));
+                            fs.ScrollToHome();
+                        }
+
+                        settings.Update(s => s.AdvancedMode = original.AdvancedMode);
+                    }
+
                     if (page == Page.Settings && FindScroll(window) is { } scroll)
                     {
                         scroll.ScrollToVerticalOffset(scroll.ScrollableHeight / 2);
@@ -80,6 +94,7 @@ internal static class SnapshotRunner
             {
                 s.Theme = original.Theme;
                 s.FirstRunCompleted = original.FirstRunCompleted;
+                s.AdvancedMode = original.AdvancedMode;
             });
             Application.Current.Shutdown(0);
         }

@@ -457,4 +457,22 @@ Ayrıntılar log'a yazıldı. Ayarlar'dan bir tanı raporu oluşturup GitHub'dak
   <data name="Advanced_Trying" xml:space="preserve"><value>Deneniyor...</value></data>
   <data name="Advanced_TryPassed" xml:space="preserve"><value>Çalışıyor. Durdurana ya da yeniden bağlanana kadar açık.</value></data>
   <data name="Advanced_TryFailed" xml:space="preserve"><value>Geçmedi ya da parametreler reddedildi. Ayrıntılar Loglar'da.</value></data>
+  <data name="Advanced_Name_Hint" xml:space="preserve"><value>Ad (isteğe bağlı)</value></data>
+  <data name="Advanced_Save" xml:space="preserve"><value>Kendi stratejim olarak kaydet</value></data>
+  <data name="Advanced_Saved" xml:space="preserve"><value>Kaydedildi ve seçildi. Bundan sonra bu kullanılacak.</value></data>
+  <data name="Advanced_SaveFailed" xml:space="preserve"><value>Kaydedilemedi. Önce geçen bir deneme yap.</value></data>
+  <data name="Advanced_Mine" xml:space="preserve"><value>Kendi stratejilerim</value></data>
+  <data name="Advanced_Mine_Empty" xml:space="preserve"><value>Henüz yok. Geçen bir denemeyi kaydet ya da bir .ferrystrategy dosyası içe aktar.</value></data>
+  <data name="Advanced_Share" xml:space="preserve"><value>Kopyala</value></data>
+  <data name="Advanced_Export" xml:space="preserve"><value>Dışa aktar</value></data>
+  <data name="Advanced_Delete" xml:space="preserve"><value>Sil</value></data>
+  <data name="Advanced_SearchMine" xml:space="preserve"><value>Ararken kendi stratejilerimi de dene</value></data>
+  <data name="Advanced_SearchMine_Help" xml:space="preserve"><value>Önce bunlar denenir. Yalnızca gelişmiş mod açıkken.</value></data>
+  <data name="Advanced_Import" xml:space="preserve"><value>İçe aktar</value></data>
+  <data name="Advanced_Report" xml:space="preserve"><value>Çalışan strateji bildir</value></data>
+  <data name="Advanced_Copied" xml:space="preserve"><value>Kopyalandı: strateji, son test ayrıntıları ve operatör (IP adresi yok). Bildirime yapıştırabilirsin.</value></data>
+  <data name="Advanced_FileType" xml:space="preserve"><value>Ferrydpi stratejisi</value></data>
+  <data name="Advanced_FileFailed" xml:space="preserve"><value>Dosya yazılamadı.</value></data>
+  <data name="Advanced_Imported" xml:space="preserve"><value>{0} strateji eklendi.</value></data>
+  <data name="Advanced_ImportFailed" xml:space="preserve"><value>Hiçbir şey eklenmedi: dosya geçersiz ya da Ferrydpi'nin izin vermediği seçenekler içeriyor.</value></data>
 </root>

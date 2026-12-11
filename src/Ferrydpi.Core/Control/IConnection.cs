@@ -67,5 +67,13 @@ public interface IConnection
     Task SetDnsProtectionAsync(bool enabled, string providerId);
 
     /// <summary>Advanced mode: run once with edited arguments for one protocol; nothing is saved.</summary>
+    /// <summary>Advanced mode: keep the last passing trial as the user's own strategy. Returns its id.</summary>
+    Task<string?> SaveTrialAsync(string? name);
+
+    Task<bool> RemoveUserStrategyAsync(string id);
+
+    /// <summary>Imports a .ferrystrategy document; returns how many strategies were added.</summary>
+    Task<int> ImportUserStrategiesAsync(string json);
+
     Task<bool> TryStrategyAsync(Strategies.StrategyProtocol protocol, IReadOnlyList<string> args, CancellationToken cancellationToken = default);
 }

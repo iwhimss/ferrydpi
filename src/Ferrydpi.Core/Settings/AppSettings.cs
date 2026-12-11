@@ -59,6 +59,9 @@ public sealed class AppSettings
     /// <summary>Shows raw engine commands, parameter editing and test details in the finder.</summary>
     public bool AdvancedMode { get; set; }
 
+    /// <summary>The finder also tries the user's own strategies (first), when advanced mode is on.</summary>
+    public bool SearchUserStrategies { get; set; } = true;
+
     public GameCompat.GameAction GameAction { get; set; } = GameCompat.GameAction.SafeMode;
 
     /// <summary>Extra process names (without .exe) the user wants treated like an anti-cheat.</summary>

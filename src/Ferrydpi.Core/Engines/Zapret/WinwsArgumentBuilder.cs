@@ -103,6 +103,12 @@ public static partial class WinwsArgumentBuilder
             {
                 throw new StrategyValidationException($"{strategy.Id}: argument '{arg}' is reserved for Ferrydpi");
             }
+
+            // File values (fake payloads, patterns) may only name a file in the engine folder: no drive paths.
+            if (arg.IndexOf('=') is var eq and > 0 && DrivePath().IsMatch(arg[(eq + 1)..]))
+            {
+                throw new StrategyValidationException($"{strategy.Id}: argument '{arg}' points outside the Ferrydpi folder");
+            }
         }
 
         return strategy.Args;
@@ -134,6 +140,9 @@ public static partial class WinwsArgumentBuilder
 
     [GeneratedRegex(@"^\d{1,5}(-\d{1,5})?(,\d{1,5}(-\d{1,5})?)*$")]
     private static partial Regex PortSpec();
+
+    [GeneratedRegex(@"^[A-Za-z]:")]
+    private static partial Regex DrivePath();
 
     [GeneratedRegex(@"^[a-z0-9_]+$")]
     private static partial Regex L7Name();

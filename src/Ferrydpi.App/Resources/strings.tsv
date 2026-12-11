@@ -451,3 +451,21 @@ Advanced_Try	Try temporarily	Geçici dene
 Advanced_Trying	Testing...	Deneniyor...
 Advanced_TryPassed	Works. Running until you stop or reconnect.	Çalışıyor. Durdurana ya da yeniden bağlanana kadar açık.
 Advanced_TryFailed	Did not pass, or the parameters were rejected. Details are in Logs.	Geçmedi ya da parametreler reddedildi. Ayrıntılar Loglar'da.
+Advanced_Name_Hint	Name (optional)	Ad (isteğe bağlı)
+Advanced_Save	Save as my strategy	Kendi stratejim olarak kaydet
+Advanced_Saved	Saved and selected. It is used from now on.	Kaydedildi ve seçildi. Bundan sonra bu kullanılacak.
+Advanced_SaveFailed	Could not save. Run a passing trial first.	Kaydedilemedi. Önce geçen bir deneme yap.
+Advanced_Mine	My strategies	Kendi stratejilerim
+Advanced_Mine_Empty	None yet. Save a passing trial or import a .ferrystrategy file.	Henüz yok. Geçen bir denemeyi kaydet ya da bir .ferrystrategy dosyası içe aktar.
+Advanced_Share	Copy	Kopyala
+Advanced_Export	Export	Dışa aktar
+Advanced_Delete	Delete	Sil
+Advanced_SearchMine	Also try my strategies when searching	Ararken kendi stratejilerimi de dene
+Advanced_SearchMine_Help	They are tried first. Only while advanced mode is on.	Önce bunlar denenir. Yalnızca gelişmiş mod açıkken.
+Advanced_Import	Import	İçe aktar
+Advanced_Report	Report a working strategy	Çalışan strateji bildir
+Advanced_Copied	Copied: strategy, last test details and operator (no IP address). Paste it into the report.	Kopyalandı: strateji, son test ayrıntıları ve operatör (IP adresi yok). Bildirime yapıştırabilirsin.
+Advanced_FileType	Ferrydpi strategy	Ferrydpi stratejisi
+Advanced_FileFailed	The file could not be written.	Dosya yazılamadı.
+Advanced_Imported	{0} strategies added.	{0} strateji eklendi.
+Advanced_ImportFailed	Nothing was imported: the file is invalid or uses options Ferrydpi does not allow.	Hiçbir şey eklenmedi: dosya geçersiz ya da Ferrydpi'nin izin vermediği seçenekler içeriyor.

@@ -2,12 +2,16 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Ferrydpi.App.Localization;
+using Ferrydpi.App.Services;
 using Ferrydpi.Core.Control;
 using Ferrydpi.Core.Finder;
 using Ferrydpi.Core.Probes;
 using Ferrydpi.Core.Strategies;
 
 namespace Ferrydpi.App.ViewModels;
+
+/// <summary>One of the user's own strategies in the advanced panel.</summary>
+public sealed record UserStrategyRow(Strategy Strategy, string Name, string Detail);
 
 public sealed record TriedRow(string StrategyId, string Name, StatusItem Result, string Duration, string Details = "");
 
@@ -34,8 +38,13 @@ public sealed partial class FinderViewModel : ObservableObject
     [RelayCommand]
     private void OpenDnsSettings() => OpenDnsSettingsRequested?.Invoke(this, EventArgs.Empty);
 
-    public FinderViewModel(IConnection controller, StrategyCatalog catalog, Ferrydpi.Core.Settings.SettingsStore settings)
+    public FinderViewModel(IConnection controller, StrategyCatalog catalog, Ferrydpi.Core.Settings.SettingsStore settings,
+        UserStrategyStore userStrategies, Ferrydpi.Core.Network.AsnResolver asn)
     {
+        _userStore = userStrategies;
+        _asn = asn;
+        userStrategies.Changed += (_, _) => HomeViewModel.OnUi(RefreshUserStrategies);
+        RefreshUserStrategies();
         _controller = controller;
         _catalog = catalog;
         _settings = settings;
@@ -60,7 +69,11 @@ public sealed partial class FinderViewModel : ObservableObject
 
     public bool Advanced => _settings.Current.AdvancedMode;
 
-    [ObservableProperty] private string? _command;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CommandDisplay))]
+    private string? _command;
+
+    public string CommandDisplay => Command ?? Loc.Get("Advanced_NoCommand");
     [ObservableProperty] private string _trialArgs = string.Empty;
     [ObservableProperty] private string? _trialResult;
     [ObservableProperty] private bool _trialBusy;
@@ -97,6 +110,105 @@ public sealed partial class FinderViewModel : ObservableObject
         TrialResult = null;
     }
 
+    // ---------- the user's own strategies ----------
+    private readonly UserStrategyStore _userStore;
+    private readonly Ferrydpi.Core.Network.AsnResolver _asn;
+
+    [ObservableProperty] private bool _trialPassed;
+    [ObservableProperty] private string _trialName = string.Empty;
+    [ObservableProperty] private string? _userMessage;
+
+    public ObservableCollection<UserStrategyRow> UserStrategies { get; } = new();
+
+    public bool SearchUserStrategies
+    {
+        get => _settings.Current.SearchUserStrategies;
+        set
+        {
+            _settings.Update(s => s.SearchUserStrategies = value);
+            OnPropertyChanged();
+        }
+    }
+
+    private void RefreshUserStrategies()
+    {
+        UserStrategies.Clear();
+        foreach (var s in _userStore.All)
+        {
+            var name = s.Name?.For(Loc.Instance.LanguageCode) is { Length: > 0 } n ? n : s.Id;
+            UserStrategies.Add(new UserStrategyRow(s, name, $"{s.Engine} · {s.Protocol} · {string.Join(' ', s.Args)}"));
+        }
+    }
+
+    [RelayCommand]
+    private async Task SaveTrial()
+    {
+        var id = await _controller.SaveTrialAsync(TrialName.Trim());
+        _userStore.Reload(); // the service may have written the file
+        TrialPassed = false;
+        TrialName = string.Empty;
+        UserMessage = id is null ? Loc.Get("Advanced_SaveFailed") : Loc.Get("Advanced_Saved");
+    }
+
+    [RelayCommand]
+    private async Task DeleteUser(UserStrategyRow row)
+    {
+        await _controller.RemoveUserStrategyAsync(row.Strategy.Id);
+        _userStore.Reload();
+    }
+
+    /// <summary>Copies the strategy, its last test details and the operator (ASN, never the IP) for a community report.</summary>
+    [RelayCommand]
+    private void ShareUser(UserStrategyRow row)
+    {
+        var tests = Tried.LastOrDefault(t => t.StrategyId == row.Strategy.Id)?.Details;
+        var text = UserStrategyStore.Export(row.Strategy, _asn.Current?.Asn);
+        if (!string.IsNullOrEmpty(tests)) text += Environment.NewLine + Environment.NewLine + tests;
+        System.Windows.Clipboard.SetText(text);
+        UserMessage = Loc.Get("Advanced_Copied");
+    }
+
+    [RelayCommand]
+    private void ExportUser(UserStrategyRow row)
+    {
+        var dialog = new Microsoft.Win32.SaveFileDialog
+        {
+            FileName = row.Strategy.Id + UserStrategyStore.FileExtension,
+            Filter = $"{Loc.Get("Advanced_FileType")}|*{UserStrategyStore.FileExtension}",
+            AddExtension = true,
+        };
+        if (dialog.ShowDialog() != true) return;
+        try
+        {
+            File.WriteAllText(dialog.FileName, UserStrategyStore.Export(row.Strategy));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            UserMessage = Loc.Get("Advanced_FileFailed");
+        }
+    }
+
+    [RelayCommand]
+    private async Task ImportUser()
+    {
+        var dialog = new Microsoft.Win32.OpenFileDialog { Filter = $"{Loc.Get("Advanced_FileType")}|*{UserStrategyStore.FileExtension}" };
+        if (dialog.ShowDialog() != true) return;
+        try
+        {
+            if (new FileInfo(dialog.FileName).Length > 64 * 1024) throw new InvalidDataException("too large");
+            var added = await _controller.ImportUserStrategiesAsync(await File.ReadAllTextAsync(dialog.FileName));
+            _userStore.Reload();
+            UserMessage = added > 0 ? Loc.Format("Advanced_Imported", added) : Loc.Get("Advanced_ImportFailed");
+        }
+        catch (Exception ex) when (ex is InvalidDataException or IOException or UnauthorizedAccessException)
+        {
+            UserMessage = Loc.Get("Advanced_ImportFailed");
+        }
+    }
+
+    [RelayCommand]
+    private static void ReportWorking() => AppActions.OpenUrl($"{AppActions.RepositoryUrl}/issues/new?template=calisan-strateji.yml");
+
     [RelayCommand]
     private void CopyCommand()
     {
@@ -113,6 +225,7 @@ public sealed partial class FinderViewModel : ObservableObject
         try
         {
             var ok = await _controller.TryStrategyAsync(_trialProtocol, args);
+            TrialPassed = ok;
             TrialResult = Loc.Get(ok ? "Advanced_TryPassed" : "Advanced_TryFailed");
         }
         finally

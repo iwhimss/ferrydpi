@@ -145,6 +145,16 @@ public sealed class IpcServer : IAsyncDisposable
                 case IpcCommand.SetDns when request.Enabled is { } on && (!on || Dns.DohProvider.All.Any(p => p.Id == request.ProviderId)):
                     await _connection.SetDnsProtectionAsync(on, request.ProviderId ?? Dns.DohProvider.DefaultId).ConfigureAwait(false);
                     break;
+                case IpcCommand.SaveTrial when request.Text is null or { Length: <= 60 }:
+                    response.Value = await _connection.SaveTrialAsync(request.Text).ConfigureAwait(false);
+                    response.Ok = response.Value is not null;
+                    break;
+                case IpcCommand.RemoveUserStrategy when request.Text is { Length: <= 40 } rid:
+                    response.Ok = await _connection.RemoveUserStrategyAsync(rid).ConfigureAwait(false);
+                    break;
+                case IpcCommand.ImportStrategies when request.Text is { Length: > 0 and <= 65536 } doc:
+                    response.Value = (await _connection.ImportUserStrategiesAsync(doc).ConfigureAwait(false)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    break;
                 case IpcCommand.TryStrategy when request.Protocol is { } proto && request.Args is { Count: > 0 and <= 64 } args && args.All(x => x.Length <= 512):
                     response.Ok = await _connection.TryStrategyAsync(proto, args).ConfigureAwait(false);
                     break;

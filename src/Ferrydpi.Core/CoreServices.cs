@@ -46,7 +46,24 @@ public static class CoreServices
             sp.GetRequiredService<ILogger<ByeDpiEngine>>()));
         services.AddSingleton<IEngine>(sp => sp.GetRequiredService<ByeDpiEngine>());
         services.AddSingleton(sp => new DiscordLauncher(sp.GetRequiredService<ILogger<DiscordLauncher>>()));
-        services.AddSingleton(sp => new StrategyCatalog(sp.GetRequiredService<ILogger<StrategyCatalog>>()));
+        services.AddSingleton(sp => new UserStrategyStore(System.IO.Path.Combine(sp.GetRequiredService<AppPaths>().StateDirectory, "user-strategies.json"),
+            sp.GetRequiredService<ILogger<UserStrategyStore>>()));
+        services.AddSingleton(sp =>
+        {
+            var catalog = new StrategyCatalog(sp.GetRequiredService<ILogger<StrategyCatalog>>());
+            var user = sp.GetRequiredService<UserStrategyStore>();
+            var settings = sp.GetRequiredService<SettingsStore>();
+            void Sync()
+            {
+                catalog.SearchUserStrategies = settings.Current.AdvancedMode && settings.Current.SearchUserStrategies;
+                catalog.SetUserStrategies(user.All);
+            }
+
+            user.Changed += (_, _) => Sync();
+            settings.Changed += (_, _) => catalog.SearchUserStrategies = settings.Current.AdvancedMode && settings.Current.SearchUserStrategies;
+            Sync();
+            return catalog;
+        });
         services.AddSingleton(sp => new ProfileStore(System.IO.Path.Combine(sp.GetRequiredService<AppPaths>().DataDirectory, "profiles")));
         services.AddSingleton(_ => new SignatureVerifier());
         services.AddSingleton(sp =>
@@ -92,7 +109,8 @@ public static class CoreServices
             sp.GetServices<IEngine>(), sp.GetRequiredService<StrategyFinder>(), sp.GetRequiredService<StrategyCatalog>(),
             sp.GetRequiredService<ProfileStore>(), sp.GetRequiredService<SettingsStore>(), sp.GetRequiredService<StrategyMemory>(),
             sp.GetRequiredService<AsnResolver>(), sp.GetRequiredService<ILogger<ConnectionController>>(), sp.GetRequiredService<Dns.DnsProtection>(),
-            sp.GetRequiredService<Health.HealthHistory>(), removeDriver: sp.GetRequiredService<WinDivertService>().Clean));
+            sp.GetRequiredService<Health.HealthHistory>(), removeDriver: sp.GetRequiredService<WinDivertService>().Clean,
+            userStrategies: sp.GetRequiredService<UserStrategyStore>()));
         services.AddSingleton(sp => new GameCompat.GameCompatMonitor(sp.GetRequiredService<ConnectionController>(), sp.GetRequiredService<SettingsStore>(),
             sp.GetRequiredService<ILogger<GameCompat.GameCompatMonitor>>()));
         services.AddSingleton(sp => new Health.HealthHistory(sp.GetRequiredService<AppPaths>().State("health-history.json")));

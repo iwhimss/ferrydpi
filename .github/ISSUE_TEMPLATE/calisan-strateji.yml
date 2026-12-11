@@ -1,0 +1,37 @@
+name: Çalışan strateji / Working strategy
+description: Kendi ağında çalışan bir strateji paylaş / Share a strategy that works on your network
+labels: [strategy]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ferrydpi > Strateji bulucu > Gelişmiş > Kendi stratejilerim > **Kopyala** ile panoya alınan metni aşağıya yapıştır. Metin operatörü (ASN) içerir, IP adresini içermez.
+        Paste the text from Find strategy > Advanced > My strategies > **Copy**. It contains the operator (ASN), never your IP address.
+  - type: textarea
+    id: strategy
+    attributes:
+      label: Strateji ve test sonuçları / Strategy and test results
+      render: json
+    validations:
+      required: true
+  - type: dropdown
+    id: works
+    attributes:
+      label: Neler çalışıyor? / What works?
+      multiple: true
+      options:
+        - Discord mesajlar / Discord messages
+        - Discord ses / Discord voice
+        - Roblox
+        - Başka bir site / Another site
+    validations:
+      required: true
+  - type: input
+    id: since
+    attributes:
+      label: Ne zamandan beri? / Working since
+      placeholder: 2026-12
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notlar / Notes

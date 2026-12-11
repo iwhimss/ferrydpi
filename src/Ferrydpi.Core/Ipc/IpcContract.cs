@@ -25,6 +25,9 @@ public enum IpcCommand
     ApplyProfiles,
     SetDns,
     TryStrategy,
+    SaveTrial,
+    RemoveUserStrategy,
+    ImportStrategies,
 }
 
 public enum IpcMessageType { Request, Response, Event }
@@ -78,6 +81,12 @@ public sealed class IpcMessage
 
     /// <summary>TryStrategy only.</summary>
     public List<string>? Args { get; set; }
+
+    /// <summary>SaveTrial: display name; RemoveUserStrategy: id; ImportStrategies: the document (checked by the service).</summary>
+    public string? Text { get; set; }
+
+    /// <summary>Response to SaveTrial (id) and ImportStrategies (count).</summary>
+    public string? Value { get; set; }
 
     // Response
     public bool Ok { get; set; }

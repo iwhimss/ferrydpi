@@ -128,6 +128,15 @@ public sealed class RemoteConnection : IConnection, IAsyncDisposable
     public Task SetDnsProtectionAsync(bool enabled, string providerId) =>
         SendAsync(new IpcMessage { Command = IpcCommand.SetDns, Enabled = enabled, ProviderId = providerId }, TimeSpan.FromSeconds(60));
 
+    public async Task<string?> SaveTrialAsync(string? name) =>
+        (await SendAsync(new IpcMessage { Command = IpcCommand.SaveTrial, Text = name }, CommandTimeout).ConfigureAwait(false))?.Value;
+
+    public async Task<bool> RemoveUserStrategyAsync(string id) =>
+        (await SendAsync(new IpcMessage { Command = IpcCommand.RemoveUserStrategy, Text = id }, CommandTimeout).ConfigureAwait(false))?.Ok == true;
+
+    public async Task<int> ImportUserStrategiesAsync(string json) =>
+        int.TryParse((await SendAsync(new IpcMessage { Command = IpcCommand.ImportStrategies, Text = json }, CommandTimeout).ConfigureAwait(false))?.Value, out var n) ? n : 0;
+
     public async Task<bool> TryStrategyAsync(Strategies.StrategyProtocol protocol, IReadOnlyList<string> args, CancellationToken cancellationToken = default)
     {
         var r = await SendAsync(new IpcMessage { Command = IpcCommand.TryStrategy, Protocol = protocol, Args = args.ToList() }, TimeSpan.FromSeconds(60)).ConfigureAwait(false);

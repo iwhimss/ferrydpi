@@ -139,7 +139,7 @@
               <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <TextBox Style="{StaticResource Input.Area}" IsReadOnly="True" FontFamily="{StaticResource Font.Mono}" MinHeight="64" TextWrapping="Wrap"
-                     Text="{Binding Command, Mode=OneWay, TargetNullValue={loc:Str Advanced_NoCommand}}" AutomationProperties.Name="{loc:Str Advanced_Command}" />
+                     Text="{Binding CommandDisplay, Mode=OneWay}" AutomationProperties.Name="{loc:Str Advanced_Command}" />
             <Button Grid.Column="1" Style="{StaticResource Button.Text}" Content="{loc:Str Advanced_Copy}" Command="{Binding CopyCommandCommand}" c:Ui.Icon="{StaticResource Icon.Copy}" Margin="8,0,0,0" VerticalAlignment="Top" />
           </Grid>
           <TextBlock Text="{loc:Str Advanced_Edit}" Style="{StaticResource Text.Label}" Margin="0,24,0,8" />
@@ -155,6 +155,65 @@
             <Button Style="{StaticResource Button.Secondary}" Content="{loc:Str Advanced_Try}" Command="{Binding TryArgsCommand}" c:Ui.Icon="{StaticResource Icon.Play}" />
             <TextBlock Text="{Binding TrialResult}" Style="{StaticResource Text.Body}" VerticalAlignment="Center" Margin="16,0,0,0" />
           </StackPanel>
+          <Grid Margin="0,16,0,0" Visibility="{Binding TrialPassed, Converter={StaticResource Vis}}">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox Style="{StaticResource Input}" Text="{Binding TrialName, UpdateSourceTrigger=PropertyChanged}" MaxLength="60"
+                     Tag="{loc:Str Advanced_Name_Hint}" AutomationProperties.Name="{loc:Str Advanced_Name_Hint}" />
+            <Button Grid.Column="1" Style="{StaticResource Button.Secondary}" Content="{loc:Str Advanced_Save}" Command="{Binding SaveTrialCommand}" c:Ui.Icon="{StaticResource Icon.Download}" Margin="8,0,0,0" />
+          </Grid>
+
+          <TextBlock Text="{loc:Str Advanced_Mine}" Style="{StaticResource Text.Label}" Margin="0,24,0,8" />
+          <TextBlock Text="{loc:Str Advanced_Mine_Empty}" TextWrapping="Wrap">
+            <TextBlock.Style>
+              <Style TargetType="TextBlock" BasedOn="{StaticResource Text.Help}">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding UserStrategies.Count}" Value="0">
+                    <Setter Property="Visibility" Value="Visible" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </TextBlock.Style>
+          </TextBlock>
+          <ItemsControl ItemsSource="{Binding UserStrategies}" Focusable="False">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Grid Margin="0,0,0,12" m:Motion.FloatRise="0">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Name}" Style="{StaticResource Text.Body}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding Detail}" Style="{StaticResource Text.Mono}" Foreground="{DynamicResource Brush.TextSecondary}" TextTrimming="CharacterEllipsis" Margin="0,4,0,0" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource Button.Text}" Content="{loc:Str Advanced_Share}" c:Ui.Icon="{StaticResource Icon.Copy}" Margin="8,0,0,0"
+                            Command="{Binding DataContext.ShareUserCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" />
+                    <Button Style="{StaticResource Button.Text}" Content="{loc:Str Advanced_Export}" c:Ui.Icon="{StaticResource Icon.Upload}" Margin="8,0,0,0"
+                            Command="{Binding DataContext.ExportUserCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" />
+                    <Button Style="{StaticResource Button.Text}" Content="{loc:Str Advanced_Delete}" c:Ui.Icon="{StaticResource Icon.Trash}" Margin="8,0,0,0"
+                            Command="{Binding DataContext.DeleteUserCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" />
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <CheckBox Style="{StaticResource Toggle}" Margin="0,16,0,0" IsChecked="{Binding SearchUserStrategies}" AutomationProperties.Name="{loc:Str Advanced_SearchMine}">
+            <StackPanel>
+              <TextBlock Text="{loc:Str Advanced_SearchMine}" Style="{StaticResource Text.Body}" />
+              <TextBlock Text="{loc:Str Advanced_SearchMine_Help}" Style="{StaticResource Text.Help}" Margin="0,4,0,0" />
+            </StackPanel>
+          </CheckBox>
+          <WrapPanel Margin="0,16,0,0">
+            <Button Style="{StaticResource Button.Secondary}" Content="{loc:Str Advanced_Import}" Command="{Binding ImportUserCommand}" c:Ui.Icon="{StaticResource Icon.Download}" Margin="0,0,8,8" />
+            <Button Style="{StaticResource Button.Text}" Content="{loc:Str Advanced_Report}" Command="{Binding ReportWorkingCommand}" c:Ui.Icon="{StaticResource Icon.External}" Margin="0,0,8,8" />
+          </WrapPanel>
+          <TextBlock Text="{Binding UserMessage}" Style="{StaticResource Text.Help}" TextWrapping="Wrap"
+                     Visibility="{Binding UserMessage, Converter={x:Static c:NullToCollapsed.Instance}}" />
         </StackPanel>
       </Border>
     </StackPanel>
