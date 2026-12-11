@@ -59,4 +59,7 @@ public interface IEngine : IAsyncDisposable
 
     /// <summary>Local proxy the engine serves while running (ByeDPI); null for engines that work on all traffic.</summary>
     System.Net.IPEndPoint? ProxyEndpoint => null;
+
+    /// <summary>Executable name and arguments of the running process (advanced view); null when not running.</summary>
+    IReadOnlyList<string>? CommandLine => null;
 }

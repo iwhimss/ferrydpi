@@ -56,6 +56,9 @@ public sealed class AppSettings
     /// <summary>React when an anti-cheat starts (games such as Valorant, FACEIT matches).</summary>
     public bool GameCompatEnabled { get; set; } = true;
 
+    /// <summary>Shows raw engine commands, parameter editing and test details in the finder.</summary>
+    public bool AdvancedMode { get; set; }
+
     public GameCompat.GameAction GameAction { get; set; } = GameCompat.GameAction.SafeMode;
 
     /// <summary>Extra process names (without .exe) the user wants treated like an anti-cheat.</summary>

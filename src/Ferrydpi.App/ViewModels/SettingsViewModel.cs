@@ -171,6 +171,16 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public bool DnsHasProblem => _controller.Dns.State == Ferrydpi.Core.Dns.DnsProtectionState.Failed;
 
+    public bool AdvancedMode
+    {
+        get => S.AdvancedMode;
+        set
+        {
+            _settings.Update(s => s.AdvancedMode = value);
+            OnPropertyChanged();
+        }
+    }
+
     public bool DnsCheckWithDoh
     {
         get => S.DnsCheckWithDoh;

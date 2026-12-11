@@ -145,6 +145,9 @@ public sealed class IpcServer : IAsyncDisposable
                 case IpcCommand.SetDns when request.Enabled is { } on && (!on || Dns.DohProvider.All.Any(p => p.Id == request.ProviderId)):
                     await _connection.SetDnsProtectionAsync(on, request.ProviderId ?? Dns.DohProvider.DefaultId).ConfigureAwait(false);
                     break;
+                case IpcCommand.TryStrategy when request.Protocol is { } proto && request.Args is { Count: > 0 and <= 64 } args && args.All(x => x.Length <= 512):
+                    response.Ok = await _connection.TryStrategyAsync(proto, args).ConfigureAwait(false);
+                    break;
                 default:
                     response.Ok = false;
                     response.Error = "unsupported";

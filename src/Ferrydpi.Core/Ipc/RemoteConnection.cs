@@ -128,6 +128,12 @@ public sealed class RemoteConnection : IConnection, IAsyncDisposable
     public Task SetDnsProtectionAsync(bool enabled, string providerId) =>
         SendAsync(new IpcMessage { Command = IpcCommand.SetDns, Enabled = enabled, ProviderId = providerId }, TimeSpan.FromSeconds(60));
 
+    public async Task<bool> TryStrategyAsync(Strategies.StrategyProtocol protocol, IReadOnlyList<string> args, CancellationToken cancellationToken = default)
+    {
+        var r = await SendAsync(new IpcMessage { Command = IpcCommand.TryStrategy, Protocol = protocol, Args = args.ToList() }, TimeSpan.FromSeconds(60)).ConfigureAwait(false);
+        return r?.Ok == true;
+    }
+
     public void CancelSearch() => _ = Command(IpcCommand.CancelSearch);
 
     public Task ConfirmVoiceAsync(bool works) => SendAsync(new IpcMessage { Command = IpcCommand.ConfirmVoice, Works = works }, CommandTimeout);

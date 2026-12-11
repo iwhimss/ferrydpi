@@ -52,6 +52,8 @@ public abstract class ProcessEngine : IEngine
 
     public EngineRequest? CurrentRequest { get; private set; }
 
+    public IReadOnlyList<string>? CommandLine { get; private set; }
+
     /// <summary>Process ids of engine processes we own (used to avoid flagging ourselves as a conflict).</summary>
     public int? ProcessId => _process is { HasExited: false } p ? p.Id : null;
 
@@ -116,6 +118,7 @@ public abstract class ProcessEngine : IEngine
         }
 
         lock (_lastLines) _lastLines.Clear();
+        CommandLine = [Path.GetFileName(launch.FileName), .. launch.Arguments];
 
         IEngineProcess process;
         try

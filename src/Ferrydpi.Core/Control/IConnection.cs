@@ -65,4 +65,7 @@ public interface IConnection
 
     /// <summary>Saves the choice and turns protection on (provider) or off (everything restored).</summary>
     Task SetDnsProtectionAsync(bool enabled, string providerId);
+
+    /// <summary>Advanced mode: run once with edited arguments for one protocol; nothing is saved.</summary>
+    Task<bool> TryStrategyAsync(Strategies.StrategyProtocol protocol, IReadOnlyList<string> args, CancellationToken cancellationToken = default);
 }

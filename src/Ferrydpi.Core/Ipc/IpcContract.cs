@@ -24,6 +24,7 @@ public enum IpcCommand
     SearchAll,
     ApplyProfiles,
     SetDns,
+    TryStrategy,
 }
 
 public enum IpcMessageType { Request, Response, Event }
@@ -71,6 +72,12 @@ public sealed class IpcMessage
 
     /// <summary>SetDns only; a known provider id (checked by the service).</summary>
     public string? ProviderId { get; set; }
+
+    /// <summary>TryStrategy only; validated against the engine allow-list by the service.</summary>
+    public Strategies.StrategyProtocol? Protocol { get; set; }
+
+    /// <summary>TryStrategy only.</summary>
+    public List<string>? Args { get; set; }
 
     // Response
     public bool Ok { get; set; }

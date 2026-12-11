@@ -74,6 +74,12 @@ internal sealed class FakeConnection : IConnection
 
     public Ferrydpi.Core.Dns.DnsStatus Dns { get; set; } = Ferrydpi.Core.Dns.DnsStatus.Off;
 
+    public Task<bool> TryStrategyAsync(Strategies.StrategyProtocol protocol, IReadOnlyList<string> args, CancellationToken cancellationToken = default)
+    {
+        Calls.Add($"try:{protocol}:{string.Join(' ', args)}");
+        return Task.FromResult(true);
+    }
+
     public Task SetDnsProtectionAsync(bool enabled, string providerId)
     {
         Calls.Add($"dns:{enabled}:{providerId}");

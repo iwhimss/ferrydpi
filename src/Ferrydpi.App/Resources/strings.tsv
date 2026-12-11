@@ -437,3 +437,17 @@ Help_uninstall_Title	How do I remove Ferrydpi completely?	Ferrydpi'yi tamamen na
 Help_uninstall_Body	Installed version: Windows Settings > Apps > Ferrydpi > Uninstall. The uninstaller stops the engine, removes the service, the scheduled task and the WinDivert driver, and puts DNS settings back.||Portable version: Settings > "Clean Ferrydpi from the system" does the same, then you can delete the folder. Settings > "Repair and clean up" fixes leftovers without removing anything.	Kurulu sürüm: Windows Ayarları > Uygulamalar > Ferrydpi > Kaldır. Kaldırıcı motoru durdurur; servisi, zamanlanmış görevi ve WinDivert sürücüsünü kaldırır, DNS ayarlarını geri yükler.||Taşınabilir sürüm: Ayarlar > "Ferrydpi'yi sistemden temizle" aynısını yapar, ardından klasörü silebilirsin. Ayarlar > "Onar ve temizle" hiçbir şeyi kaldırmadan kalıntıları düzeltir.
 Help_operator_Title	What happens when I change networks or operators?	Ağ ya da operatör değiştirince ne olur?
 Help_operator_Body	Blocking differs between operators. Ferrydpi remembers which strategies worked on each operator's network. When you move to another network, the health check notices if the current strategy stops working and offers a new search, which starts with what worked there before.	Engelleme operatörden operatöre değişir. Ferrydpi hangi stratejinin hangi operatörün ağında çalıştığını hatırlar. Başka bir ağa geçtiğinde, mevcut strateji çalışmayı bırakırsa sağlık kontrolü bunu fark eder ve yeni arama önerir; arama o ağda daha önce çalışanlarla başlar.
+Settings_Advanced	Advanced mode	Gelişmiş mod
+Settings_Advanced_Help	Shows the raw engine command, a parameter editor and test details in Find strategy. Not needed for normal use.	Strateji bulucuda ham motor komutunu, parametre düzenleyiciyi ve test ayrıntılarını gösterir. Normal kullanım için gerekmez.
+Advanced_Title	Advanced	Gelişmiş
+Advanced_Command	Running engine command	Çalışan motor komutu
+Advanced_NoCommand	Not connected.	Bağlı değil.
+Advanced_Copy	Copy	Kopyala
+Advanced_Edit	Try your own parameters	Kendi parametrelerini dene
+Advanced_Edit_Hint	e.g. --dpi-desync=fake,split2 --dpi-desync-ttl=4	ör. --dpi-desync=fake,split2 --dpi-desync-ttl=4
+Advanced_Edit_Help	Only desync options are accepted; filters, files and logging are set by Ferrydpi. The trial runs once and is not saved.	Yalnızca desync seçenekleri kabul edilir; filtreleri, dosyaları ve logları Ferrydpi belirler. Deneme bir kez çalışır ve kaydedilmez.
+Advanced_Voice	Voice	Ses
+Advanced_Try	Try temporarily	Geçici dene
+Advanced_Trying	Testing...	Deneniyor...
+Advanced_TryPassed	Works. Running until you stop or reconnect.	Çalışıyor. Durdurana ya da yeniden bağlanana kadar açık.
+Advanced_TryFailed	Did not pass, or the parameters were rejected. Details are in Logs.	Geçmedi ya da parametreler reddedildi. Ayrıntılar Loglar'da.

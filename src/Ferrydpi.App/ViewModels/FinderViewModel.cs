@@ -9,7 +9,7 @@ using Ferrydpi.Core.Strategies;
 
 namespace Ferrydpi.App.ViewModels;
 
-public sealed record TriedRow(string StrategyId, string Name, StatusItem Result, string Duration);
+public sealed record TriedRow(string StrategyId, string Name, StatusItem Result, string Duration, string Details = "");
 
 public sealed partial class FinderViewModel : ObservableObject
 {
@@ -34,10 +34,14 @@ public sealed partial class FinderViewModel : ObservableObject
     [RelayCommand]
     private void OpenDnsSettings() => OpenDnsSettingsRequested?.Invoke(this, EventArgs.Empty);
 
-    public FinderViewModel(IConnection controller, StrategyCatalog catalog)
+    public FinderViewModel(IConnection controller, StrategyCatalog catalog, Ferrydpi.Core.Settings.SettingsStore settings)
     {
         _controller = controller;
         _catalog = catalog;
+        _settings = settings;
+        settings.Changed += (_, _) => HomeViewModel.OnUi(() => OnPropertyChanged(nameof(Advanced)));
+        controller.StatusChanged += (_, s) => HomeViewModel.OnUi(() => OnAdvancedStatus(s));
+        OnAdvancedStatus(controller.Status);
         controller.StatusChanged += (_, s) => HomeViewModel.OnUi(() => UpdateState());
         controller.FinderProgressChanged += (_, p) => HomeViewModel.OnUi(() => OnProgress(p));
         controller.CandidateTested += (_, r) => HomeViewModel.OnUi(() => OnCandidate(r));
@@ -48,6 +52,74 @@ public sealed partial class FinderViewModel : ObservableObject
     }
 
     public ObservableCollection<TriedRow> Tried { get; } = new();
+
+    // ---------- advanced mode ----------
+    private readonly Ferrydpi.Core.Settings.SettingsStore _settings;
+    private StrategyProtocol _trialProtocol = StrategyProtocol.TcpTls;
+    private IReadOnlyList<string> _activeIds = [];
+
+    public bool Advanced => _settings.Current.AdvancedMode;
+
+    [ObservableProperty] private string? _command;
+    [ObservableProperty] private string _trialArgs = string.Empty;
+    [ObservableProperty] private string? _trialResult;
+    [ObservableProperty] private bool _trialBusy;
+
+    public bool TrialTcp { get => _trialProtocol == StrategyProtocol.TcpTls; set { if (value) SetTrialProtocol(StrategyProtocol.TcpTls); } }
+
+    public bool TrialQuic { get => _trialProtocol == StrategyProtocol.UdpQuic; set { if (value) SetTrialProtocol(StrategyProtocol.UdpQuic); } }
+
+    public bool TrialVoice { get => _trialProtocol == StrategyProtocol.UdpVoice; set { if (value) SetTrialProtocol(StrategyProtocol.UdpVoice); } }
+
+    private void SetTrialProtocol(StrategyProtocol protocol)
+    {
+        _trialProtocol = protocol;
+        OnPropertyChanged(nameof(TrialTcp));
+        OnPropertyChanged(nameof(TrialQuic));
+        OnPropertyChanged(nameof(TrialVoice));
+        FillTrialArgs();
+    }
+
+    private void OnAdvancedStatus(ConnectionStatus s)
+    {
+        Command = s.Command;
+        var ids = s.StrategyIds ?? [];
+        if (ids.SequenceEqual(_activeIds)) return;
+        _activeIds = ids;
+        FillTrialArgs();
+    }
+
+    /// <summary>Starts the editor from the active strategy of the chosen protocol.</summary>
+    private void FillTrialArgs()
+    {
+        var active = _activeIds.Select(_catalog.Find).FirstOrDefault(st => st?.Protocol == _trialProtocol);
+        TrialArgs = active is null ? string.Empty : string.Join(' ', active.Args);
+        TrialResult = null;
+    }
+
+    [RelayCommand]
+    private void CopyCommand()
+    {
+        if (Command is { Length: > 0 } c) System.Windows.Clipboard.SetText(c);
+    }
+
+    [RelayCommand]
+    private async Task TryArgs()
+    {
+        var args = TrialArgs.Split([' ', '\t', '\r', '\n'], StringSplitOptions.RemoveEmptyEntries);
+        if (args.Length == 0 || TrialBusy) return;
+        TrialBusy = true;
+        TrialResult = Loc.Get("Advanced_Trying");
+        try
+        {
+            var ok = await _controller.TryStrategyAsync(_trialProtocol, args);
+            TrialResult = Loc.Get(ok ? "Advanced_TryPassed" : "Advanced_TryFailed");
+        }
+        finally
+        {
+            TrialBusy = false;
+        }
+    }
 
     [RelayCommand]
     private async Task Primary()
@@ -101,7 +173,8 @@ public sealed partial class FinderViewModel : ObservableObject
             : r.PassedCount > 0 ? new StatusItem(StatusKind.Partial, Loc.Format("Finder_PassedSome", r.PassedCount, r.Probes.Count))
             : new StatusItem(StatusKind.Fail, Loc.Get("Finder_Failed"));
         var duration = r.Probes.Count > 0 ? $"{r.Probes.Max(p => p.Duration).TotalSeconds:0.0} s" : "-";
-        Tried.Add(new TriedRow(r.StrategyId, name, result, duration));
+        var details = string.Join("\n", r.Probes.Select(p => $"{p.Kind,-8} {p.Outcome,-8} {p.Duration.TotalMilliseconds,6:0} ms  {p.Reason}"));
+        Tried.Add(new TriedRow(r.StrategyId, name, result, duration, details));
         ShowTests(r.Probes);
     }
 

@@ -443,4 +443,18 @@ Ayrıntılar log'a yazıldı. Ayarlar'dan bir tanı raporu oluşturup GitHub'dak
   <data name="Help_uninstall_Body" xml:space="preserve"><value>Kurulu sürüm: Windows Ayarları &gt; Uygulamalar &gt; Ferrydpi &gt; Kaldır. Kaldırıcı motoru durdurur; servisi, zamanlanmış görevi ve WinDivert sürücüsünü kaldırır, DNS ayarlarını geri yükler.||Taşınabilir sürüm: Ayarlar &gt; "Ferrydpi'yi sistemden temizle" aynısını yapar, ardından klasörü silebilirsin. Ayarlar &gt; "Onar ve temizle" hiçbir şeyi kaldırmadan kalıntıları düzeltir.</value></data>
   <data name="Help_operator_Title" xml:space="preserve"><value>Ağ ya da operatör değiştirince ne olur?</value></data>
   <data name="Help_operator_Body" xml:space="preserve"><value>Engelleme operatörden operatöre değişir. Ferrydpi hangi stratejinin hangi operatörün ağında çalıştığını hatırlar. Başka bir ağa geçtiğinde, mevcut strateji çalışmayı bırakırsa sağlık kontrolü bunu fark eder ve yeni arama önerir; arama o ağda daha önce çalışanlarla başlar.</value></data>
+  <data name="Settings_Advanced" xml:space="preserve"><value>Gelişmiş mod</value></data>
+  <data name="Settings_Advanced_Help" xml:space="preserve"><value>Strateji bulucuda ham motor komutunu, parametre düzenleyiciyi ve test ayrıntılarını gösterir. Normal kullanım için gerekmez.</value></data>
+  <data name="Advanced_Title" xml:space="preserve"><value>Gelişmiş</value></data>
+  <data name="Advanced_Command" xml:space="preserve"><value>Çalışan motor komutu</value></data>
+  <data name="Advanced_NoCommand" xml:space="preserve"><value>Bağlı değil.</value></data>
+  <data name="Advanced_Copy" xml:space="preserve"><value>Kopyala</value></data>
+  <data name="Advanced_Edit" xml:space="preserve"><value>Kendi parametrelerini dene</value></data>
+  <data name="Advanced_Edit_Hint" xml:space="preserve"><value>ör. --dpi-desync=fake,split2 --dpi-desync-ttl=4</value></data>
+  <data name="Advanced_Edit_Help" xml:space="preserve"><value>Yalnızca desync seçenekleri kabul edilir; filtreleri, dosyaları ve logları Ferrydpi belirler. Deneme bir kez çalışır ve kaydedilmez.</value></data>
+  <data name="Advanced_Voice" xml:space="preserve"><value>Ses</value></data>
+  <data name="Advanced_Try" xml:space="preserve"><value>Geçici dene</value></data>
+  <data name="Advanced_Trying" xml:space="preserve"><value>Deneniyor...</value></data>
+  <data name="Advanced_TryPassed" xml:space="preserve"><value>Çalışıyor. Durdurana ya da yeniden bağlanana kadar açık.</value></data>
+  <data name="Advanced_TryFailed" xml:space="preserve"><value>Geçmedi ya da parametreler reddedildi. Ayrıntılar Loglar'da.</value></data>
 </root>

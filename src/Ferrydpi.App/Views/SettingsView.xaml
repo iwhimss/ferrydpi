@@ -211,6 +211,16 @@
         </StackPanel>
       </Border>
 
+      <!-- Advanced -->
+      <Border Style="{StaticResource Card}" Margin="0,24,0,0" m:Motion.FloatRise="3">
+        <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding AdvancedMode}" AutomationProperties.Name="{loc:Str Settings_Advanced}">
+          <StackPanel>
+            <TextBlock Text="{loc:Str Settings_Advanced}" Style="{StaticResource Text.CardTitle}" />
+            <TextBlock Text="{loc:Str Settings_Advanced_Help}" Style="{StaticResource Text.Help}" Margin="0,4,0,0" />
+          </StackPanel>
+        </CheckBox>
+      </Border>
+
       <!-- Troubleshooting -->
       <Border Style="{StaticResource Card}" Margin="0,24,0,0" m:Motion.FloatRise="3">
         <StackPanel>

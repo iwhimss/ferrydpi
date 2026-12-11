@@ -115,10 +115,46 @@
                     <TextBlock Text="{Binding Result.Text}" Style="{StaticResource Text.Label}" VerticalAlignment="Center" />
                   </StackPanel>
                   <TextBlock Grid.Column="2" Text="{Binding Duration}" Style="{StaticResource Text.Mono}" Foreground="{DynamicResource Brush.TextSecondary}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                  <Grid.ToolTip>
+                    <ToolTip Visibility="{Binding DataContext.Advanced, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource Vis}}">
+                      <TextBlock Text="{Binding Details}" FontFamily="{StaticResource Font.Mono}" />
+                    </ToolTip>
+                  </Grid.ToolTip>
                 </Grid>
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <!-- Advanced mode: raw command and parameter editor -->
+      <Border Style="{StaticResource Card}" Margin="0,24,0,0" m:Motion.FloatRise="2"
+              Visibility="{Binding Advanced, Converter={StaticResource Vis}}">
+        <StackPanel>
+          <TextBlock Text="{loc:Str Advanced_Title}" Style="{StaticResource Text.CardTitle}" />
+          <TextBlock Text="{loc:Str Advanced_Command}" Style="{StaticResource Text.Label}" Margin="0,16,0,8" />
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox Style="{StaticResource Input.Area}" IsReadOnly="True" FontFamily="{StaticResource Font.Mono}" MinHeight="64" TextWrapping="Wrap"
+                     Text="{Binding Command, Mode=OneWay, TargetNullValue={loc:Str Advanced_NoCommand}}" AutomationProperties.Name="{loc:Str Advanced_Command}" />
+            <Button Grid.Column="1" Style="{StaticResource Button.Text}" Content="{loc:Str Advanced_Copy}" Command="{Binding CopyCommandCommand}" c:Ui.Icon="{StaticResource Icon.Copy}" Margin="8,0,0,0" VerticalAlignment="Top" />
+          </Grid>
+          <TextBlock Text="{loc:Str Advanced_Edit}" Style="{StaticResource Text.Label}" Margin="0,24,0,8" />
+          <WrapPanel>
+            <RadioButton Style="{StaticResource Chip.Toggle}" GroupName="TrialProto" Content="TCP / TLS" IsChecked="{Binding TrialTcp}" Margin="0,0,8,8" />
+            <RadioButton Style="{StaticResource Chip.Toggle}" GroupName="TrialProto" Content="QUIC" IsChecked="{Binding TrialQuic}" Margin="0,0,8,8" />
+            <RadioButton Style="{StaticResource Chip.Toggle}" GroupName="TrialProto" Content="{loc:Str Advanced_Voice}" IsChecked="{Binding TrialVoice}" Margin="0,0,8,8" />
+          </WrapPanel>
+          <TextBox Style="{StaticResource Input.Area}" FontFamily="{StaticResource Font.Mono}" Height="80" Text="{Binding TrialArgs, UpdateSourceTrigger=PropertyChanged}"
+                   Tag="{loc:Str Advanced_Edit_Hint}" AutomationProperties.Name="{loc:Str Advanced_Edit}" />
+          <TextBlock Text="{loc:Str Advanced_Edit_Help}" Style="{StaticResource Text.Help}" Margin="0,8,0,0" TextWrapping="Wrap" />
+          <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+            <Button Style="{StaticResource Button.Secondary}" Content="{loc:Str Advanced_Try}" Command="{Binding TryArgsCommand}" c:Ui.Icon="{StaticResource Icon.Play}" />
+            <TextBlock Text="{Binding TrialResult}" Style="{StaticResource Text.Body}" VerticalAlignment="Center" Margin="16,0,0,0" />
+          </StackPanel>
         </StackPanel>
       </Border>
     </StackPanel>

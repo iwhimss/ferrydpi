@@ -6,7 +6,7 @@
 **Son güncelleme:** 2026-12-11 — claude
 **Yayındaki sürüm:** yok (v0.1.0–v0.7.0 kullanıcı testi bekliyor; etiket atılmadı)
 **Aktif sürüm:** v0.8.0 → `docs/plans/v0.8.0/plan.md`
-**Aktif faz:** Faz 1 (başlanmadı)
+**Aktif faz:** Faz 2 — Özel stratejiler ve sürüm sonu
 
 ## Son oturumda yapılanlar
 - v0.3.0–v0.7.0 bitti (Test bekliyor). v0.7.0: sağlık kontrolü, oyun uyumluluk modu, Defender karantina tespiti, Yardım/SSS. 195 test geçiyor. Testler: `docs/plans/v0.7.0/TEST.md`.
@@ -15,7 +15,7 @@
 - v0.1.0 ve v0.2.0 TEST.md maddeleri kullanıcı testinde; motorla ilgili (★) maddeler gerçek engelli bağlantıda ilk kez orada çalışacak.
 
 ## Sıradaki adım
-- v0.8.0 planını oku ve Faz 1'e başla.
+- v0.8.0 faz 2: kullanıcı stratejileri (`state/user-strategies.json`), paylaşma/içe aktarma, sürüm sonu.
 
 ## Bilinen sorunlar / dikkat edilecekler
 - Bu makinede Defender zapret arşivini (`Trojan:Win32/Suschil!rfn`, sezgisel tespit) karantinaya alıyor; kullanıcıya anlatıldı, karar onda; zapret yerelde yok. ByeDPI var (`artifacts/engines/byedpi`). Motorlu paket CI'da (`v*` etiketi) üretilir. Defender ayarlarına dokunulmaz.

@@ -46,7 +46,8 @@ public sealed record ConnectionStatus(
     EngineError? FellBackFrom = null,
     IReadOnlyList<string>? ActiveProfiles = null,
     Health.HealthReport? Health = null,
-    string? GameMode = null)
+    string? GameMode = null,
+    string? Command = null)
 {
     public static readonly ConnectionStatus Stopped = new(ConnectionState.Stopped);
 
@@ -219,6 +220,55 @@ public sealed class ConnectionController : IConnection, IGameModeTarget
             }
 
             Publish(Connected(saved, messagesOk: true, partial: false));
+        }
+        finally
+        {
+            _gate.Release();
+        }
+    }
+
+    /// <summary>
+    /// Advanced mode: runs the saved strategies with one protocol's arguments replaced, then quick-checks.
+    /// Nothing is saved; the arguments go through the same allow-list as every catalog strategy.
+    /// </summary>
+    public async Task<bool> TryStrategyAsync(StrategyProtocol protocol, IReadOnlyList<string> args, CancellationToken cancellationToken = default)
+    {
+        if (InBlockingGameMode) return false;
+        var saved = Saved(Primary) ?? new StrategySet(null, null, null);
+        var engineId = SavedEngineId(Primary);
+        var trial = new Strategy { Id = "try-" + protocol.ToString().ToLowerInvariant(), Engine = engineId, Protocol = protocol, Args = args.ToList() };
+        try
+        {
+            if (engineId == ByeDpiEngine.EngineId) ByeDpiArgumentBuilder.Validated(trial);
+            else WinwsArgumentBuilder.Validated(trial, protocol);
+        }
+        catch (StrategyValidationException ex)
+        {
+            _logger.LogInformation("Trial strategy rejected: {Reason}", ex.Message);
+            return false;
+        }
+
+        var set = protocol switch
+        {
+            StrategyProtocol.TcpTls => saved with { Tcp = trial },
+            StrategyProtocol.UdpQuic => saved with { Quic = trial },
+            _ => saved with { Voice = trial },
+        };
+        await _gate.WaitAsync(cancellationToken).ConfigureAwait(false);
+        try
+        {
+            Publish(new ConnectionStatus(ConnectionState.Starting));
+            await Use(engineId).ConfigureAwait(false);
+            if (!await _engine.StartAsync(Request(Primary, set), cancellationToken).ConfigureAwait(false))
+            {
+                Publish(new ConnectionStatus(ConnectionState.Error, ConnectionProblem.Engine, _engine.LastError, Engine: _engine.Id));
+                return false;
+            }
+
+            await Task.Delay(TimeSpan.FromSeconds(1.5), cancellationToken).ConfigureAwait(false);
+            var ok = await _finder.QuickVerifyAsync(Primary, new ProbeContext { Socks5 = _engine.ProxyEndpoint }, cancellationToken).ConfigureAwait(false);
+            Publish(Connected(set, messagesOk: ok, partial: !ok));
+            return ok;
         }
         finally
         {
@@ -519,6 +569,7 @@ public sealed class ConnectionController : IConnection, IGameModeTarget
     private void Publish(ConnectionStatus status)
     {
         status = status with { GameMode = _gameMode };
+        if (status.State == ConnectionState.Connected && _engine.CommandLine is { } cmd) status = status with { Command = CommandText.Format(cmd) };
         if (status.State == ConnectionState.Connected)
         {
             if (!_health.IsRunning) _health.Start();
