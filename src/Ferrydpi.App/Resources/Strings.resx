@@ -223,4 +223,19 @@ The details were written to the log. You can create a diagnostic report from Set
   <data name="Settings_Proxy" xml:space="preserve"><value>Proxy address</value></data>
   <data name="Settings_Proxy_Help" xml:space="preserve"><value>Set this as a SOCKS5 proxy in a browser or another app to unblock it too.</value></data>
   <data name="Home_ModeLine" xml:space="preserve"><value>Mode: {0}</value></data>
+  <data name="Settings_Changes" xml:space="preserve"><value>Changes made to this computer</value></data>
+  <data name="Settings_Changes_Help" xml:space="preserve"><value>Everything Ferrydpi changed in Windows is recorded here and can be undone. Uninstalling also undoes it.</value></data>
+  <data name="Settings_Changes_None" xml:space="preserve"><value>No changes right now.</value></data>
+  <data name="Settings_Changes_RevertAll" xml:space="preserve"><value>Undo all changes</value></data>
+  <data name="Change_windivert-driver" xml:space="preserve"><value>WinDivert network driver installed (used by the normal mode)</value></data>
+  <data name="Change_Unknown" xml:space="preserve"><value>Unknown change ({0})</value></data>
+  <data name="Changes_Nothing_Title" xml:space="preserve"><value>Nothing to undo</value></data>
+  <data name="Changes_Nothing_Body" xml:space="preserve"><value>Ferrydpi has no changes on this computer right now.</value></data>
+  <data name="Changes_Revert_Title" xml:space="preserve"><value>Undo all changes?</value></data>
+  <data name="Changes_Revert_Body" xml:space="preserve"><value>The connection will stop and these will be undone, newest first:</value></data>
+  <data name="Changes_Revert_Confirm" xml:space="preserve"><value>Undo all</value></data>
+  <data name="Changes_Revert_Done_Title" xml:space="preserve"><value>Changes undone</value></data>
+  <data name="Changes_Revert_Done_Body" xml:space="preserve"><value>Your computer is back to how it was before Ferrydpi changed it.</value></data>
+  <data name="Changes_Revert_Failed_Title" xml:space="preserve"><value>Some changes could not be undone</value></data>
+  <data name="Changes_Revert_Failed_Body" xml:space="preserve"><value>These are still in place. Close other network tools (or restart Windows) and try again:</value></data>
 </root>

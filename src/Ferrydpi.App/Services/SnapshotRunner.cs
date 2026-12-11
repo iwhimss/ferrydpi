@@ -45,6 +45,12 @@ internal static class SnapshotRunner
                 {
                     shell.Navigate(page);
                     await Save(window, Path.Combine(dir, $"{t}-{(int)page + 1}-{page}.png"));
+                    if (page == Page.Settings && FindScroll(window) is { } scroll)
+                    {
+                        scroll.ScrollToEnd();
+                        await Save(window, Path.Combine(dir, $"{t}-{(int)page + 1}-{page}-end.png"));
+                        scroll.ScrollToHome();
+                    }
                 }
 
                 shell.Navigate(Page.Home);
@@ -65,6 +71,21 @@ internal static class SnapshotRunner
             });
             Application.Current.Shutdown(0);
         }
+    }
+
+    /// <summary>The visible page's scroll viewer (the last one in the tree is the page content).</summary>
+    private static System.Windows.Controls.ScrollViewer? FindScroll(DependencyObject root)
+    {
+        System.Windows.Controls.ScrollViewer? found = null;
+        var stack = new Stack<DependencyObject>([root]);
+        while (stack.Count > 0)
+        {
+            var node = stack.Pop();
+            if (node is System.Windows.Controls.ScrollViewer { IsVisible: true, ScrollableHeight: > 0 } sv) found = sv;
+            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(node); i++) stack.Push(VisualTreeHelper.GetChild(node, i));
+        }
+
+        return found;
     }
 
     private static async Task Save(Window window, string path)

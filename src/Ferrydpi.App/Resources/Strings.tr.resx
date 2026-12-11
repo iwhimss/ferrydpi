@@ -223,4 +223,19 @@ Ayrıntılar log'a yazıldı. Ayarlar'dan bir tanı raporu oluşturup GitHub'dak
   <data name="Settings_Proxy" xml:space="preserve"><value>Proxy adresi</value></data>
   <data name="Settings_Proxy_Help" xml:space="preserve"><value>Bir tarayıcıda ya da başka bir uygulamada SOCKS5 proxy olarak ayarlarsan o da açılır.</value></data>
   <data name="Home_ModeLine" xml:space="preserve"><value>Mod: {0}</value></data>
+  <data name="Settings_Changes" xml:space="preserve"><value>Bu bilgisayarda yaptığım değişiklikler</value></data>
+  <data name="Settings_Changes_Help" xml:space="preserve"><value>Ferrydpi'nin Windows'ta değiştirdiği her şey burada kayıtlıdır ve geri alınabilir. Kaldırırken de geri alınır.</value></data>
+  <data name="Settings_Changes_None" xml:space="preserve"><value>Şu an hiçbir değişiklik yok.</value></data>
+  <data name="Settings_Changes_RevertAll" xml:space="preserve"><value>Tüm değişiklikleri geri al</value></data>
+  <data name="Change_windivert-driver" xml:space="preserve"><value>WinDivert ağ sürücüsü kuruldu (normal mod kullanır)</value></data>
+  <data name="Change_Unknown" xml:space="preserve"><value>Bilinmeyen değişiklik ({0})</value></data>
+  <data name="Changes_Nothing_Title" xml:space="preserve"><value>Geri alınacak bir şey yok</value></data>
+  <data name="Changes_Nothing_Body" xml:space="preserve"><value>Ferrydpi'nin şu an bu bilgisayarda bir değişikliği yok.</value></data>
+  <data name="Changes_Revert_Title" xml:space="preserve"><value>Tüm değişiklikler geri alınsın mı?</value></data>
+  <data name="Changes_Revert_Body" xml:space="preserve"><value>Bağlantı durur ve şunlar en yeniden başlayarak geri alınır:</value></data>
+  <data name="Changes_Revert_Confirm" xml:space="preserve"><value>Hepsini geri al</value></data>
+  <data name="Changes_Revert_Done_Title" xml:space="preserve"><value>Değişiklikler geri alındı</value></data>
+  <data name="Changes_Revert_Done_Body" xml:space="preserve"><value>Bilgisayarın, Ferrydpi değiştirmeden önceki haline döndü.</value></data>
+  <data name="Changes_Revert_Failed_Title" xml:space="preserve"><value>Bazı değişiklikler geri alınamadı</value></data>
+  <data name="Changes_Revert_Failed_Body" xml:space="preserve"><value>Bunlar hâlâ duruyor. Diğer ağ araçlarını kapat (ya da Windows'u yeniden başlat) ve tekrar dene:</value></data>
 </root>

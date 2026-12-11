@@ -6,6 +6,7 @@ using Ferrydpi.Core.Localization;
 using Ferrydpi.Core.Paths;
 using Ferrydpi.Core.Settings;
 using Ferrydpi.Core.Control;
+using Ferrydpi.Core.Changes;
 
 namespace Ferrydpi.App.ViewModels;
 
@@ -17,14 +18,18 @@ public sealed partial class SettingsViewModel : ObservableObject
     private readonly AppPaths _paths;
 
     private readonly ConnectionController _controller;
+    private readonly ChangeLedger _ledger;
 
-    public SettingsViewModel(SettingsStore settings, ThemeManager theme, AppActions actions, AppPaths paths, ConnectionController controller)
+    public SettingsViewModel(SettingsStore settings, ThemeManager theme, AppActions actions, AppPaths paths, ConnectionController controller, ChangeLedger ledger)
     {
         _settings = settings;
         _theme = theme;
         _actions = actions;
         _paths = paths;
         _controller = controller;
+        _ledger = ledger;
+        ledger.Changed += (_, _) => HomeViewModel.OnUi(RefreshChanges);
+        RefreshChanges();
         controller.StatusChanged += (_, _) => HomeViewModel.OnUi(() => OnPropertyChanged(nameof(ProxyAddress)));
         settings.Changed += (_, _) => HomeViewModel.OnUi(() =>
         {
@@ -99,6 +104,21 @@ public sealed partial class SettingsViewModel : ObservableObject
     }
 
     public string DataDirectory => _paths.DataDirectory;
+
+    /// <summary>"Changes Ferrydpi made to this computer", newest first.</summary>
+    public System.Collections.ObjectModel.ObservableCollection<string> Changes { get; } = new();
+
+    public bool HasChanges => Changes.Count > 0;
+
+    private void RefreshChanges()
+    {
+        Changes.Clear();
+        foreach (var e in _ledger.Entries.Reverse()) Changes.Add(AppActions.Describe(e));
+        OnPropertyChanged(nameof(HasChanges));
+    }
+
+    [RelayCommand]
+    private Task RevertAll() => _actions.RevertAllChangesAsync();
 
     [RelayCommand]
     private Task CleanDriver() => _actions.CleanDriverAsync();

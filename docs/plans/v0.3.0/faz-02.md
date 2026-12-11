@@ -1,7 +1,7 @@
 # Faz 2 — Windows servisi ve IPC
 
 **Sürüm:** v0.3.0
-**Durum:** Bekliyor
+**Durum:** Devam ediyor
 
 ## Amaç
 İsteğe bağlı `FerrydpiService`, Windows açılışında seçili stratejiyle motoru başlatır. UI açıkken servisi yönetir. Servis kurulu değilse uygulama v0.2'deki gibi kendi içinde çalışır.

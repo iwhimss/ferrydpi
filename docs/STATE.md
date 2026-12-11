@@ -6,7 +6,7 @@
 **Son güncelleme:** 2026-12-11 — claude
 **Yayındaki sürüm:** yok (v0.1.0 ve v0.2.0 kullanıcı testi bekliyor; etiket atılmadı)
 **Aktif sürüm:** v0.3.0 → `docs/plans/v0.3.0/plan.md`
-**Aktif faz:** Faz 1 — Değişiklik defteri ve geri alma (yarım)
+**Aktif faz:** Faz 2 — Windows servisi ve IPC
 
 ## Son oturumda yapılanlar
 - v0.2.0 tüm fazlar bitti (Test bekliyor): ByeDPI motoru (güvenli mod), çift motorlu bulucu, 3 seçenekli bağlantı modu, "Discord'u aç", güvenli mod önerisi, Ed25519 imzalı uzak strateji listesi + `ferrydpi-sign`. Testler: `docs/plans/v0.2.0/TEST.md`.
@@ -15,10 +15,10 @@
 - v0.1.0 ve v0.2.0 TEST.md maddeleri kullanıcı testinde; motorla ilgili (★) maddeler gerçek engelli bağlantıda ilk kez orada çalışacak.
 
 ## Sıradaki adım
-- v0.3.0 Faz 1 devam: `Core/Changes/` (ChangeLedger, IChange, DriverChange) yazıldı, testli (6 test), uygulamaya bağlandı (açılışta yarım değişiklik kurtarma + zapret başlayınca sürücü kaydı). Kalan: Ayarlar'da "Sistemde yaptığım değişiklikler" listesi + "Hepsini geri al", CleanDriver sonrası `ledger.Prune()`, plan işaretleri.
+- v0.3.0 Faz 2: Windows servisi + UI ile güvenli IPC + açılışta otomatik başlatma (servis ve zamanlanmış görev deftere `IChange` olarak bağlanacak). Faz 1 bitti: `Core/Changes/` defteri, Ayarlar'da değişiklik listesi + "Tüm değişiklikleri geri al".
 
 ## Bilinen sorunlar / dikkat edilecekler
-- Bu makinede Defender zapret arşivini karantinaya alıyor; zapret yerelde yok. ByeDPI var (`artifacts/engines/byedpi`). Motorlu paket CI'da (`v*` etiketi) üretilir. Defender ayarlarına dokunulmaz.
+- Bu makinede Defender zapret arşivini (`Trojan:Win32/Suschil!rfn`, sezgisel tespit) karantinaya alıyor; kullanıcıya anlatıldı, karar onda; zapret yerelde yok. ByeDPI var (`artifacts/engines/byedpi`). Motorlu paket CI'da (`v*` etiketi) üretilir. Defender ayarlarına dokunulmaz.
 - Bu makinede Discord engelli değil: bulucu "Engel yok" der; engel aşma etkisi burada ölçülemez.
 - Strateji listesini düzenledikten sonra `dotnet run --project tools/Ferrydpi.Sign -- sign strategies/strategies.json` şart; test imzayı doğrular. İmza anahtarı `%APPDATA%\Ferrydpi-signing\ed25519.key` (DPAPI) — kullanıcı yedeklemeli.
 - Makinede yalnızca .NET SDK 10 var; projeler net8.0 hedefliyor (global.json rollForward).

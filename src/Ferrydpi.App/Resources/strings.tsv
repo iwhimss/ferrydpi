@@ -217,3 +217,18 @@ Settings_Mode_Help	Automatic tries the driver-based mode first (messages and voi
 Settings_Proxy	Proxy address	Proxy adresi
 Settings_Proxy_Help	Set this as a SOCKS5 proxy in a browser or another app to unblock it too.	Bir tarayıcıda ya da başka bir uygulamada SOCKS5 proxy olarak ayarlarsan o da açılır.
 Home_ModeLine	Mode: {0}	Mod: {0}
+Settings_Changes	Changes made to this computer	Bu bilgisayarda yaptığım değişiklikler
+Settings_Changes_Help	Everything Ferrydpi changed in Windows is recorded here and can be undone. Uninstalling also undoes it.	Ferrydpi'nin Windows'ta değiştirdiği her şey burada kayıtlıdır ve geri alınabilir. Kaldırırken de geri alınır.
+Settings_Changes_None	No changes right now.	Şu an hiçbir değişiklik yok.
+Settings_Changes_RevertAll	Undo all changes	Tüm değişiklikleri geri al
+Change_windivert-driver	WinDivert network driver installed (used by the normal mode)	WinDivert ağ sürücüsü kuruldu (normal mod kullanır)
+Change_Unknown	Unknown change ({0})	Bilinmeyen değişiklik ({0})
+Changes_Nothing_Title	Nothing to undo	Geri alınacak bir şey yok
+Changes_Nothing_Body	Ferrydpi has no changes on this computer right now.	Ferrydpi'nin şu an bu bilgisayarda bir değişikliği yok.
+Changes_Revert_Title	Undo all changes?	Tüm değişiklikler geri alınsın mı?
+Changes_Revert_Body	The connection will stop and these will be undone, newest first:	Bağlantı durur ve şunlar en yeniden başlayarak geri alınır:
+Changes_Revert_Confirm	Undo all	Hepsini geri al
+Changes_Revert_Done_Title	Changes undone	Değişiklikler geri alındı
+Changes_Revert_Done_Body	Your computer is back to how it was before Ferrydpi changed it.	Bilgisayarın, Ferrydpi değiştirmeden önceki haline döndü.
+Changes_Revert_Failed_Title	Some changes could not be undone	Bazı değişiklikler geri alınamadı
+Changes_Revert_Failed_Body	These are still in place. Close other network tools (or restart Windows) and try again:	Bunlar hâlâ duruyor. Diğer ağ araçlarını kapat (ya da Windows'u yeniden başlat) ve tekrar dene:

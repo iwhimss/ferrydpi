@@ -13,6 +13,7 @@ using Ferrydpi.Core.Platform;
 using Ferrydpi.Core.Settings;
 using Ferrydpi.Core.Strategies;
 using Ferrydpi.Core.Apps;
+using Ferrydpi.Core.Changes;
 using System.Net;
 using Microsoft.Extensions.Logging;
 using Microsoft.Win32;
@@ -28,6 +29,7 @@ public sealed class AppActions(
     EngineIntegrity integrity,
     StrategyCatalog catalog,
     DiscordLauncher discord,
+    ChangeLedger ledger,
     ConflictDetector conflicts,
     AsnResolver asn,
     SettingsStore settings,
@@ -78,7 +80,62 @@ public sealed class AppActions(
 
         await controller.StopAsync();
         var cleaned = await Task.Run(driver.Clean);
+        ledger.Prune();
         await Info(cleaned ? "Driver_Clean_Done" : "Driver_Clean_Failed");
+    }
+
+    /// <summary>User-facing text of a ledger entry.</summary>
+    public static string Describe(LedgerEntry entry)
+    {
+        if (entry.Change is null) return Loc.Format("Change_Unknown", entry.Record.Kind);
+        var text = entry.Change.Describe();
+        return text.Args.Length == 0 ? Loc.Get(text.Key) : Loc.Format(text.Key, text.Args);
+    }
+
+    /// <summary>Undoes every recorded system change, newest first, after the user sees the list and agrees.</summary>
+    public async Task RevertAllChangesAsync()
+    {
+        ledger.Prune();
+        var entries = ledger.Entries;
+        if (entries.Count == 0)
+        {
+            await Info("Changes_Nothing");
+            return;
+        }
+
+        var ok = await dialogs.ShowAsync(new DialogRequest
+        {
+            Title = Loc.Get("Changes_Revert_Title"),
+            Body = Loc.Get("Changes_Revert_Body"),
+            Items = entries.Select(Describe).ToList(),
+            ConfirmText = Loc.Get("Changes_Revert_Confirm"),
+            CancelText = Loc.Get("Common_Cancel"),
+            IsDanger = true,
+        });
+        if (!ok) return;
+
+        // Removing services and drivers needs administrator rights.
+        if (!Elevation.IsElevated)
+        {
+            await RestartElevatedAsync();
+            return;
+        }
+
+        await controller.StopAsync();
+        var result = await Task.Run(() => ledger.RevertAllAsync());
+        if (result.AllReverted)
+        {
+            await Info("Changes_Revert_Done");
+            return;
+        }
+
+        await dialogs.ShowAsync(new DialogRequest
+        {
+            Title = Loc.Get("Changes_Revert_Failed_Title"),
+            Body = Loc.Get("Changes_Revert_Failed_Body"),
+            Items = result.Failed.Select(f => Describe(f.Entry)).ToList(),
+            ConfirmText = Loc.Get("Common_Ok"),
+        });
     }
 
     /// <summary>Starts Discord through the local proxy, closing a running Discord only after the user agrees.</summary>
