@@ -138,3 +138,8 @@
 - **Neden:** Tüm sistemin DNS'i değişiyor; kapanmış bir yönlendiriciye bakan DNS internetin tamamen kesilmesi demek. Geri düşme, zehirlenmiş cevabı geri getirir.
 - **Alternatifler:** Hep yerel yönlendirici (Win11'de gereksiz port 53 riski); NRPT ile yalnızca profil alan adları (ev sürümlerinde DoH ile birlikte güvenilir değil).
 
+## 2026-12-11 — Sağlık kontrolü ve oyun modu kuralları
+- **Karar:** Sağlık kontrolü yalnızca art arda üç başarısızlıkta ve Windows'un kendi bağlantı testi (msftconnecttest.com) çalışırken "bozuldu" der; aralık 5/10/30 dk ya da kapalı (kapalıyken bu istek de gitmez). Oyun modunda varsayılan eylem güvenli mod; WinDivert kaldırılır, kayıtlı strateji değiştirilmez, oyun boyunca arama yapılmaz, son anti-cheat kapandıktan 10 sn sonra eski duruma dönülür. Süreç izleme WMI yerine 3 sn'lik yoklama; anti-cheat kataloğu şimdilik gömülü (uzak listeye eklemek şema değişikliği ister). Defender geçmişi yalnızca okunur, istisna eklenmez.
+- **Neden:** Yanlış alarm kullanıcıyı gereksiz aramaya iter; oyun sırasında sürücünün yüklenmesi anti-cheat ile çakışma riskidir. Ek bağımlılık (System.Management) gerekmiyor.
+- **Alternatifler:** WMI süreç olayları; katalog girdisi başına ayrı eylem (arayüzü karmaşıklaştırırdı).
+

@@ -206,7 +206,7 @@ public sealed partial class FirstRunViewModel : ObservableObject
     }
 }
 
-public enum Page { Home, Profiles, Finder, Logs, Settings, About }
+public enum Page { Home, Profiles, Finder, Logs, Settings, Help, About }
 
 public sealed partial class ShellViewModel : ObservableObject
 {
@@ -222,13 +222,16 @@ public sealed partial class ShellViewModel : ObservableObject
         FinderViewModel finder,
         LogsViewModel logs,
         SettingsViewModel settings,
+        HelpViewModel help,
         AboutViewModel about,
         FirstRunViewModel firstRun,
         DialogService dialogs,
         SettingsStore store,
         IConnection controller)
     {
-        _pages = [home, profiles, finder, logs, settings, about];
+        _pages = [home, profiles, finder, logs, settings, help, about];
+        Help = help;
+        home.HelpRequested += (_, topic) => OpenHelp(topic);
         Profiles = profiles;
         home._settingsAction = () => store.Current.GameAction.ToString();
         finder.OpenDnsSettingsRequested += (_, _) => Navigate(Page.Settings);
@@ -271,6 +274,17 @@ public sealed partial class ShellViewModel : ObservableObject
 
     public bool IsAbout { get => Current == Page.About; set { if (value) Navigate(Page.About); } }
 
+    public bool IsHelp { get => Current == Page.Help; set { if (value) Navigate(Page.Help); } }
+
+    public HelpViewModel Help { get; }
+
+    /// <summary>Deep link from an error screen to one FAQ topic.</summary>
+    public void OpenHelp(string topicId)
+    {
+        Navigate(Page.Help);
+        Help.Open(topicId);
+    }
+
     public void Navigate(Page page)
     {
         if (page == Current) return;
@@ -284,5 +298,6 @@ public sealed partial class ShellViewModel : ObservableObject
         OnPropertyChanged(nameof(IsLogs));
         OnPropertyChanged(nameof(IsSettings));
         OnPropertyChanged(nameof(IsAbout));
+        OnPropertyChanged(nameof(IsHelp));
     }
 }

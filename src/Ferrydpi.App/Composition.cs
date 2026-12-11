@@ -41,6 +41,7 @@ internal static class Composition
         services.AddSingleton<AppActions>();
         services.AddSingleton<HomeViewModel>();
         services.AddSingleton<ProfilesViewModel>();
+        services.AddSingleton<HelpViewModel>();
         services.AddSingleton<FinderViewModel>();
         services.AddSingleton<LogsViewModel>();
         services.AddSingleton<SettingsViewModel>();

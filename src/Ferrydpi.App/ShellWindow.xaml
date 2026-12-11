@@ -25,6 +25,7 @@
     <DataTemplate DataType="{x:Type vm:LogsViewModel}"><v:LogsView /></DataTemplate>
     <DataTemplate DataType="{x:Type vm:SettingsViewModel}"><v:SettingsView /></DataTemplate>
     <DataTemplate DataType="{x:Type vm:AboutViewModel}"><v:AboutView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:HelpViewModel}"><v:HelpView /></DataTemplate>
   </Window.Resources>
 
   <Grid x:Name="Root">
@@ -66,6 +67,7 @@
         <RadioButton Style="{StaticResource Nav.Tab}" GroupName="Nav" Content="{loc:Str Nav_Finder}" c:Ui.Icon="{StaticResource Icon.Radar}" IsChecked="{Binding IsFinder}" />
         <RadioButton Style="{StaticResource Nav.Tab}" GroupName="Nav" Content="{loc:Str Nav_Logs}" c:Ui.Icon="{StaticResource Icon.Logs}" IsChecked="{Binding IsLogs}" />
         <RadioButton Style="{StaticResource Nav.Tab}" GroupName="Nav" Content="{loc:Str Nav_Settings}" c:Ui.Icon="{StaticResource Icon.Settings}" IsChecked="{Binding IsSettings}" />
+        <RadioButton Style="{StaticResource Nav.Tab}" GroupName="Nav" Content="{loc:Str Nav_Help}" c:Ui.Icon="{StaticResource Icon.Help}" IsChecked="{Binding IsHelp}" />
         <RadioButton Style="{StaticResource Nav.Tab}" GroupName="Nav" Content="{loc:Str Nav_About}" c:Ui.Icon="{StaticResource Icon.Info}" IsChecked="{Binding IsAbout}" />
       </StackPanel>
     </Grid>

@@ -4,6 +4,16 @@ Bu projedeki önemli değişiklikler burada tutulur. Sürüm numaraları SemVer 
 
 ## [Yayınlanmadı]
 
+## [v0.7.0] — 2026-12-11
+Sağlık kontrolü, oyun uyumluluğu ve yardım sayfası.
+
+### Eklendi
+- Sağlık kontrolü: bağlıyken düzenli hafif test; art arda üç hata ve internet çalışıyorsa bildirim ve tek tıkla yeniden arama (önce ikinci en iyi strateji). İnternet kesintisinde strateji suçlanmaz. Aralık Ayarlar'dan seçilir ya da kapatılır.
+- Oyun uyumluluk modu: Riot Vanguard, FACEIT, Easy Anti-Cheat, BattlEye, ESEA ve Ricochet (ve kendi eklediğin oyunlar) açılınca güvenli moda geçiş, durma ya da yalnızca bildirim; oyun kapanınca eski duruma dönüş. Açılışta yüklenen anti-cheat sürücüleri için öneri.
+- Yardım sayfası (çevrimdışı, TR/EN) ve repoda `docs/SSS.md` / `docs/FAQ.md`.
+- Motor dosyası eksikse Windows Defender geçmişine salt okunur bakılır ve karantina açıkça söylenir.
+- Tanı raporuna sağlık geçmişi ve DNS koruması durumu.
+
 ## [v0.6.0] — 2026-12-11
 DNS koruması: DNS zehirlemesi olan ağlarda sorgular şifreli (DoH) gider.
 

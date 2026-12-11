@@ -12,7 +12,7 @@ using Ferrydpi.Core.Settings;
 
 namespace Ferrydpi.App.ViewModels;
 
-public enum ErrorAction { None, Retry, Research, RestartElevated, CleanDriver, Report, RestartApp }
+public enum ErrorAction { None, Retry, Research, RestartElevated, CleanDriver, Report, RestartApp, OpenHelp }
 
 public sealed partial class HomeViewModel : ObservableObject
 {
@@ -43,8 +43,10 @@ public sealed partial class HomeViewModel : ObservableObject
     [ObservableProperty] private string _modeText = string.Empty;
     private bool _safeModeSuggested;
 
-    public HomeViewModel(IConnection controller, AsnResolver asn, AppActions actions, ThemeManager theme, SettingsStore settings)
+    public HomeViewModel(IConnection controller, AsnResolver asn, AppActions actions, ThemeManager theme, SettingsStore settings,
+        Ferrydpi.Core.Platform.DefenderHistory defender, Ferrydpi.Core.Paths.AppPaths paths)
     {
+        DefenderCheck = () => defender.QuarantinedIn(paths.EnginesDirectory);
         _controller = controller;
         _asn = asn;
         _actions = actions;
@@ -72,6 +74,31 @@ public sealed partial class HomeViewModel : ObservableObject
 
     /// <summary>Set by the composition root: the chosen game action, for the home line.</summary>
     internal Func<string> _settingsAction = () => "SafeMode";
+
+    /// <summary>Error screens link to a help topic; the shell opens the help page there.</summary>
+    public event EventHandler<string>? HelpRequested;
+
+    private bool _quarantined;
+    private bool _quarantineChecked;
+
+    /// <summary>Engine files missing: ask Defender's history once (read-only) so the message can name it.</summary>
+    private void CheckQuarantine(ConnectionStatus s)
+    {
+        if (_quarantineChecked || s.EngineError?.Kind != EngineErrorKind.IntegrityFailed || DefenderCheck is null) return;
+        _quarantineChecked = true;
+        _ = Task.Run(() =>
+        {
+            if (!DefenderCheck()) return;
+            OnUi(() =>
+            {
+                _quarantined = true;
+                Refresh();
+            });
+        });
+    }
+
+    /// <summary>Set by the composition root.</summary>
+    internal Func<bool>? DefenderCheck { get; set; }
 
     // ---------- health ----------
     [ObservableProperty] private string? _healthText;
@@ -162,6 +189,7 @@ public sealed partial class HomeViewModel : ObservableObject
             case ErrorAction.CleanDriver: await _actions.CleanDriverAsync(); break;
             case ErrorAction.Report: await _actions.CreateReportAsync(); break;
             case ErrorAction.RestartApp: AppActions.RestartApp(); break;
+            case ErrorAction.OpenHelp: HelpRequested?.Invoke(this, "antivirus"); break;
         }
     }
 
@@ -199,6 +227,7 @@ public sealed partial class HomeViewModel : ObservableObject
         var safeOnly = _controller.Mode == EngineMode.SafeOnly;
         ModeToggleLabel = Loc.Get(safeOnly ? "Home_Mode_Normal" : "Home_Mode_Safe");
         UpdateHealth(s);
+        CheckQuarantine(s);
         GameText = s.GameMode is { } game ? Loc.Format("Home_Game", game, Loc.Get("Home_Game_" + _settingsAction())) : null;
         ModeText = Loc.Format("Home_ModeLine", Loc.Get("Mode_" + _controller.Mode)) + (s.State == ConnectionState.Connected && s.Engine is { } engine ? $" · {EngineName(engine)}" : string.Empty);
 
@@ -295,7 +324,7 @@ public sealed partial class HomeViewModel : ObservableObject
         _ = _actions.SuggestSafeModeAsync(s.EngineError.Kind);
     }
 
-    private static (string, ErrorAction) Explain(ConnectionStatus s) => s.Problem switch
+    private (string, ErrorAction) Explain(ConnectionStatus s) => s.Problem switch
     {
         ConnectionProblem.StrategyStale => (Loc.Get("Error_Stale"), ErrorAction.Research),
         ConnectionProblem.NothingWorked => (Loc.Get("Error_NothingWorked"), ErrorAction.Report),
@@ -303,7 +332,7 @@ public sealed partial class HomeViewModel : ObservableObject
         _ => s.EngineError?.Kind switch
         {
             EngineErrorKind.NotElevated => (Loc.Get("Error_NotElevated"), ErrorAction.RestartElevated),
-            EngineErrorKind.IntegrityFailed => (Loc.Get("Error_Integrity"), ErrorAction.Report),
+            EngineErrorKind.IntegrityFailed => (Loc.Get(_quarantined ? "Error_Quarantined" : "Error_Integrity"), ErrorAction.OpenHelp),
             EngineErrorKind.ConflictDetected => (Loc.Format("Error_Conflict", s.EngineError.Detail), ErrorAction.Retry),
             EngineErrorKind.DriverLoadFailed or EngineErrorKind.AccessDenied => (Loc.Get("Error_Driver"), ErrorAction.CleanDriver),
             EngineErrorKind.CrashedRepeatedly => (Loc.Get("Error_Crashed"), ErrorAction.Retry),

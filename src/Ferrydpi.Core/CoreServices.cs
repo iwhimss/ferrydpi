@@ -67,6 +67,7 @@ public static class CoreServices
                 sp.GetRequiredService<AppPaths>().State("asn-cache.json"), sp.GetRequiredService<ILogger<AsnResolver>>());
         });
         services.AddSingleton<Dns.ICommandRunner, Dns.ProcessCommandRunner>();
+        services.AddSingleton(sp => new DefenderHistory(sp.GetRequiredService<Dns.ICommandRunner>()));
         services.AddSingleton(sp => new Dns.DnsLedger(sp.GetRequiredService<AppPaths>().State("dns-ledger.json")));
         services.AddSingleton<Dns.IAdapterDns>(sp => new Dns.WindowsAdapterDns(sp.GetRequiredService<Dns.ICommandRunner>()));
         services.AddSingleton(sp => Dns.Win11NativeDoh.IsSupported()

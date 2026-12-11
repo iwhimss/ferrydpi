@@ -27,6 +27,28 @@ public partial class ProfilesView : UserControl
     public ProfilesView() => InitializeComponent();
 }
 
+public partial class HelpView : UserControl
+{
+    public HelpView()
+    {
+        InitializeComponent();
+        DataContextChanged += (_, e) =>
+        {
+            if (e.NewValue is ViewModels.HelpViewModel vm) vm.TopicRequested += (_, topic) => Dispatcher.BeginInvoke(() => ScrollTo(topic), System.Windows.Threading.DispatcherPriority.Loaded);
+        };
+    }
+
+    private void ScrollTo(ViewModels.HelpTopic topic)
+    {
+        TopicList.UpdateLayout();
+        if (TopicList.ItemContainerGenerator.ContainerFromItem(topic) is System.Windows.FrameworkElement el)
+        {
+            var y = el.TransformToAncestor(Scroll).Transform(new System.Windows.Point(0, 0)).Y;
+            Scroll.ScrollToVerticalOffset(Scroll.VerticalOffset + y - 16);
+        }
+    }
+}
+
 public partial class AboutView : UserControl
 {
     public AboutView() => InitializeComponent();
