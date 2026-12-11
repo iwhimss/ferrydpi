@@ -7,6 +7,9 @@ using Serilog;
 
 // Runs only as an installed Windows service ("FerrydpiService", LocalSystem), from the install folder.
 var paths = AppPaths.ForCurrentProcess();
+
+// Standard users may create files in new %ProgramData% subfolders by default; the service reads its state from here.
+if (!paths.IsPortable && !Ferrydpi.Core.Platform.SecureDirectory.IsRestricted(paths.DataDirectory)) Ferrydpi.Core.Platform.SecureDirectory.Restrict(paths.DataDirectory);
 var masker = LogMasker.ForCurrentUser;
 var ring = new LogRing(masker);
 Log.Logger = LoggingSetup.Create(paths, ring, masker, args.Contains("--debug-log"), LoggingSetup.ServiceFilePrefix);

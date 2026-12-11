@@ -5,8 +5,8 @@
 
 **Son güncelleme:** 2026-12-11 — claude
 **Yayındaki sürüm:** yok (v0.1.0–v0.8.0 kullanıcı testi bekliyor; etiket atılmadı)
-**Aktif sürüm:** v0.9.0 → `docs/plans/v0.9.0/plan.md`
-**Aktif faz:** Faz 1 (başlanmadı)
+**Aktif sürüm:** v1.0.0 → `docs/plans/v1.0.0/plan.md` (v0.9.0 planı yok)
+**Aktif faz:** Faz 2 — Erişilebilirlik, çeviri, belgeler
 
 ## Son oturumda yapılanlar
 - v0.3.0–v0.8.0 bitti (Test bekliyor). v0.8.0: Gelişmiş mod (ham komut, geçici deneme, kendi stratejilerim, paylaşma/içe aktarma). 202 test geçiyor. Testler: `docs/plans/v0.8.0/TEST.md`.
@@ -15,7 +15,7 @@
 - v0.1.0 ve v0.2.0 TEST.md maddeleri kullanıcı testinde; motorla ilgili (★) maddeler gerçek engelli bağlantıda ilk kez orada çalışacak.
 
 ## Sıradaki adım
-- v0.9.0 planını oku ve Faz 1'e başla.
+- v1.0.0 faz 2: Narrator/klavye/yüksek karşıtlık geçişi, metin gözden geçirmesi, CONTRIBUTING.md, SECURITY.md. Faz 1'in kullanıcı maddeleri (72 saat testi, beta sorunları, motor güncellemesi) ve faz 3 (temiz makinelerde test, yayın) kullanıcıyı bekliyor.
 
 ## Bilinen sorunlar / dikkat edilecekler
 - Bu makinede Defender zapret arşivini (`Trojan:Win32/Suschil!rfn`, sezgisel tespit) karantinaya alıyor; kullanıcıya anlatıldı, karar onda; zapret yerelde yok. ByeDPI var (`artifacts/engines/byedpi`). Motorlu paket CI'da (`v*` etiketi) üretilir. Defender ayarlarına dokunulmaz.

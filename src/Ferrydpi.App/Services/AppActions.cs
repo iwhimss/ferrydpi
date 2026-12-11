@@ -366,7 +366,12 @@ public sealed class AppActions(
         OpenFolder(Path.GetDirectoryName(dialog.FileName)!);
     }
 
-    public static void OpenUrl(string url) => Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+    /// <summary>Opens a web page. Only https addresses: the shell would otherwise run anything it is given.</summary>
+    public static void OpenUrl(string url)
+    {
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps) return;
+        Process.Start(new ProcessStartInfo(uri.AbsoluteUri) { UseShellExecute = true });
+    }
 
     public static void OpenFolder(string path)
     {

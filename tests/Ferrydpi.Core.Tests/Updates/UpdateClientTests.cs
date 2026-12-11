@@ -56,8 +56,8 @@ public sealed class UpdateCheckerTests : IDisposable
         Assert.True(list[1].Draft);
     }
 
-    private string Manifest(string version, string? assetTag = null, string? minFrom = null) => $$"""
-        {"schemaVersion":1,"version":"{{version}}","channel":"beta","publishedAt":"2026-12-11T00:00:00Z","minUpgradeFrom":{{(minFrom is null ? "null" : $"\"{minFrom}\"")}},
+    private string Manifest(string version, string? assetTag = null, string? minFrom = null, string channel = "beta") => $$"""
+        {"schemaVersion":1,"version":"{{version}}","channel":"{{channel}}","publishedAt":"2026-12-11T00:00:00Z","minUpgradeFrom":{{(minFrom is null ? "null" : $"\"{minFrom}\"")}},
          "notes":{"tr":"Yeni","en":"New"},
          "assets":[{"kind":"installer","url":"{{Base}}v{{assetTag ?? version}}/Ferrydpi-{{version}}-win-x64-setup.exe","size":10,"sha256":"{{new string('b', 64)}}"}]}
         """;
@@ -71,7 +71,7 @@ public sealed class UpdateCheckerTests : IDisposable
         return SignatureVerifier.Format(SignatureVerifier.KeyId(_key.GeneratePublicKey().GetEncoded()), signer.GenerateSignature());
     }
 
-    private (UpdateChecker Checker, SettingsStore Settings) Create(string tag, string manifest, string? signature = null, Action<AppSettings>? configure = null)
+    private (UpdateChecker Checker, SettingsStore Settings) Create(string tag, string manifest, string? signature = null, Action<AppSettings>? configure = null, string current = "0.4.0", bool prerelease = true)
     {
         var settings = new SettingsStore(_dir.File("settings.json"));
         settings.Update(s =>
@@ -80,7 +80,7 @@ public sealed class UpdateCheckerTests : IDisposable
             configure?.Invoke(s);
         });
         var releases = $$"""
-            [{"tag_name":"{{tag}}","draft":false,"prerelease":true,"assets":[
+            [{"tag_name":"{{tag}}","draft":false,"prerelease":{{(prerelease ? "true" : "false")}},"assets":[
             {"name":"update.json","browser_download_url":"{{Base}}{{tag}}/update.json"},
             {"name":"update.json.sig","browser_download_url":"{{Base}}{{tag}}/update.json.sig"}]}]
             """;
@@ -92,7 +92,7 @@ public sealed class UpdateCheckerTests : IDisposable
             return path.EndsWith(".sig", StringComparison.Ordinal) ? sig : path.EndsWith("update.json", StringComparison.Ordinal) ? manifest : releases;
         }));
         var verifier = new SignatureVerifier([Convert.ToBase64String(_key.GeneratePublicKey().GetEncoded())]);
-        return (new UpdateChecker(http, verifier, settings, _dir.File("update-check.json"), SemVersion.Parse("0.4.0")), settings);
+        return (new UpdateChecker(http, verifier, settings, _dir.File("update-check.json"), SemVersion.Parse(current)), settings);
     }
 
     [Fact]
@@ -105,6 +105,20 @@ public sealed class UpdateCheckerTests : IDisposable
         Assert.Equal("0.4.1", result.Manifest!.Version);
         Assert.False(result.ManualOnly);
         Assert.NotNull(checker.LastChecked);
+    }
+
+    [Fact]
+    public async Task Stable_channel_needs_a_signed_stable_manifest_not_just_the_github_flag()
+    {
+        // Release marked non-prerelease on GitHub, but the signed manifest says beta: a stable user is not offered it.
+        var (beta, _) = Create("v1.0.1", Manifest("1.0.1"), current: "1.0.0", prerelease: false);
+        Assert.Equal(UpdateCheckOutcome.UpToDate, (await beta.CheckAsync(manual: true)).Outcome);
+
+        var (stable, _) = Create("v1.0.1", Manifest("1.0.1", channel: "stable"), current: "1.0.0", prerelease: false);
+        Assert.Equal(UpdateCheckOutcome.Available, (await stable.CheckAsync(manual: true)).Outcome);
+
+        var (optedIn, _) = Create("v1.0.1", Manifest("1.0.1"), current: "1.0.0", prerelease: true, configure: s => s.IncludeBetaUpdates = true);
+        Assert.Equal(UpdateCheckOutcome.Available, (await optedIn.CheckAsync(manual: true)).Outcome);
     }
 
     [Fact]

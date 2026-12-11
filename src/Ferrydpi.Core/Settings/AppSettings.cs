@@ -40,7 +40,11 @@ public sealed class AppSettings
     public bool AllowUpdateCheck { get; set; } = true;
 
     /// <summary>Also offer pre-releases. Every 0.x release is a pre-release, so this is forced on before 1.0.</summary>
-    public bool IncludeBetaUpdates { get; set; } = true;
+    /// <summary>
+    /// Beta channel. Off for new installs from v1.0; settings written by a v0.x beta keep it on (the user joined the beta).
+    /// Before v1.0 every release is beta, so the checker ignores this.
+    /// </summary>
+    public bool IncludeBetaUpdates { get; set; }
 
     /// <summary>DNS protection (DoH). Off by default: it changes the DNS of the whole system.</summary>
     public bool DnsProtection { get; set; }

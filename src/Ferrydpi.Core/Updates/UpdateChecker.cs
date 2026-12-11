@@ -234,6 +234,10 @@ public sealed class UpdateChecker : IDisposable
         var version = manifest.ParsedVersion;
         if (version != SemVersion.Parse(tag)) return new UpdateCheckResult(UpdateCheckOutcome.Rejected, Reason: "tag mismatch");
         if (version <= Current) return new UpdateCheckResult(UpdateCheckOutcome.UpToDate);
+
+        // GitHub's prerelease flag is not signed: the stable channel also requires the signed manifest to say so.
+        var beta = s.IncludeBetaUpdates || Current.Major == 0 || Current.IsPreRelease;
+        if (!beta && (manifest.Channel != "stable" || version.IsPreRelease)) return new UpdateCheckResult(UpdateCheckOutcome.UpToDate);
         var tagPrefix = $"{UpdateManifest.AllowedUrlPrefix}v{version}/";
         if (manifest.Assets.Any(a => !a.Url.StartsWith(tagPrefix, StringComparison.Ordinal)))
         {

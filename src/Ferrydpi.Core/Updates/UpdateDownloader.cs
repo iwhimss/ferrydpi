@@ -166,19 +166,8 @@ public sealed partial class UpdateDownloader
 
     private void PrepareDirectory()
     {
-        var dir = System.IO.Directory.CreateDirectory(_directory);
-        if (!_restrictAccess || !OperatingSystem.IsWindows()) return;
-        var security = new DirectorySecurity();
-        security.SetAccessRuleProtection(isProtected: true, preserveInheritance: false);
-        const InheritanceFlags inherit = InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit;
-        foreach (var sid in new[] { WellKnownSidType.LocalSystemSid, WellKnownSidType.BuiltinAdministratorsSid })
-        {
-            security.AddAccessRule(new FileSystemAccessRule(new SecurityIdentifier(sid, null), FileSystemRights.FullControl, inherit, PropagationFlags.None, AccessControlType.Allow));
-        }
-
-        security.AddAccessRule(new FileSystemAccessRule(new SecurityIdentifier(WellKnownSidType.BuiltinUsersSid, null),
-            FileSystemRights.ReadAndExecute, inherit, PropagationFlags.None, AccessControlType.Allow));
-        dir.SetAccessControl(security);
+        if (_restrictAccess) Platform.SecureDirectory.Restrict(_directory);
+        else System.IO.Directory.CreateDirectory(_directory);
     }
 
     private static void TryDelete(string path)

@@ -75,3 +75,18 @@ public class UserStrategyTests
         Assert.False(await c.RemoveUserStrategyAsync("zapret-1"));
     }
 }
+
+public class SecureDirectoryTests
+{
+    [Fact]
+    public void Restricted_folder_gives_users_read_only()
+    {
+        // Needs admin rights (afterwards only admins may delete the folder); skipped in a normal test run.
+        if (!Ferrydpi.Core.Platform.Elevation.IsElevated) return;
+        using var dir = new TempDir();
+        var path = Path.Combine(dir.Path, "data");
+        Assert.False(Ferrydpi.Core.Platform.SecureDirectory.IsRestricted(path));
+        Ferrydpi.Core.Platform.SecureDirectory.Restrict(path);
+        Assert.True(Ferrydpi.Core.Platform.SecureDirectory.IsRestricted(path));
+    }
+}

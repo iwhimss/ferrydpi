@@ -41,6 +41,11 @@ public partial class App : Application
         }
 
         var paths = AppPaths.ForCurrentProcess();
+        if (!paths.IsPortable && Core.Platform.Elevation.IsElevated && !Core.Platform.SecureDirectory.IsRestricted(paths.DataDirectory))
+        {
+            Core.Platform.SecureDirectory.Restrict(paths.DataDirectory);
+        }
+
         var masker = LogMasker.ForCurrentUser;
         var ring = new LogRing(masker);
 #if DEBUG
