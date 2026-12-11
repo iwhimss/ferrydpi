@@ -4,6 +4,18 @@ Bu projedeki önemli değişiklikler burada tutulur. Sürüm numaraları SemVer 
 
 ## [Yayınlanmadı]
 
+## [v1.0.0] — 2026-12-11
+İlk kararlı sürüm. Yeni özellik yok; güvenlik, erişilebilirlik ve belgeler.
+
+### Değişti
+- Kararlı ve beta güncelleme kanalları ayrıldı: yeni kurulumlarda beta kapalı (v0.x betasından gelenlerde açık kalır). Kararlı kanal, GitHub işaretine ek olarak imzalı güncelleme bilgisinde de "stable" ister.
+- Kurulu sürümde `%ProgramData%\Ferrydpi` klasörü yalnızca SYSTEM ve Yöneticiler tarafından yazılabilir; standart kullanıcılar okuyabilir.
+- Uygulama yalnızca https bağlantıları açar.
+
+### Eklendi
+- Windows yüksek karşıtlık teması desteği.
+- CONTRIBUTING.md, SECURITY.md (özel güvenlik bildirimi), issue şablonu ayarları.
+
 ## [v0.8.0] — 2026-12-11
 Gelişmiş mod.
 

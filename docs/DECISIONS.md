@@ -148,3 +148,8 @@
 - **Neden:** winws seçenekleri çok ve sürümler arasında değişiyor, form hızla eskirdi. Kullanıcı dosyaları dışarıdan gelebildiği için en az katalog kadar sıkı doğrulanmalı.
 - **Alternatifler:** Seçenek başına form alanları; issue URL'sine önceden doldurulmuş gövde (kişisel veri riskli).
 
+## 2026-12-11 — v1.0 kanal ve izin kararları
+- **Karar:** Beta güncellemeleri yeni kurulumlarda kapalı; v0.x'ten gelenlerde kayıtlı değer (açık) korunur. Kararlı kanal imzalı manifestte `channel: stable` ister. Kurulu sürümde veri klasörü SYSTEM/Yöneticiler tam, Users okuma; sahibi Yöneticiler.
+- **Neden:** GitHub'ın pre-release bayrağı imzasız ve depoya yazabilen biri tarafından değiştirilebilir. `%ProgramData%` varsayılanı standart kullanıcılara yeni dosya oluşturma izni verir; servis bu klasörden okur.
+- **Alternatifler:** Beta testçilerini de kararlıya taşımak (habersiz kanal değişikliği olurdu); izinleri yalnızca kurulumda ayarlamak (taşınma, onarım ve elle oluşturulan klasörleri kaçırırdı).
+

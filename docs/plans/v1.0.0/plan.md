@@ -1,6 +1,6 @@
 # v1.0.0 — Kararlı sürüm
 
-**Durum:** Uygulanıyor
+**Durum:** Test bekliyor
 **Başlangıç:** 2026-12-11
 **GDD'den seçilen sistem(ler):** — (yeni sistem yok; kararlılık, kalite ve yayın)
 
@@ -14,7 +14,7 @@ Beta turlarında biriken sorunlar kapatılır. Erişilebilirlik, çeviri ve belg
 ### Sorunlar
 - [ ] v0.1–v0.8 beta turlarından açık kalan tüm Kritik ve Önemli sorunlar
 ### Stil değişiklikleri
-- [ ] Tüm ekranlarda DESIGN.md ve skill teslim listesiyle son gözden geçirme
+- [x] Tüm ekranlarda DESIGN.md ve skill teslim listesiyle son gözden geçirme (açık, koyu ve yüksek karşıtlık görüntüleriyle)
 
 ## Fazlar
 | # | Faz | Durum | Detay |
@@ -34,9 +34,9 @@ Beta turlarında biriken sorunlar kapatılır. Erişilebilirlik, çeviri ve belg
 - [x] Kullanıcı rehberi (README + uygulama içi), `CONTRIBUTING.md`, `SECURITY.md` (güvenlik açığı bildirme), issue şablonlarının son hali.
 - [x] Authenticode imzası için SignPath Foundation başvurusunu yeniden değerlendir (SmartScreen uyarısını azaltmak için).
 ## Faz 3 — Yayın
-- [ ] Tüm sürümlerin TEST.md Kritik maddelerini temiz Windows 10 ve 11'de baştan koş.
-- [ ] v0.x'ten v1.0'a yükseltme testi (kurulu ve taşınabilir).
-- [ ] CHANGELOG, STATE, GDD, ARCHITECTURE, README; kararlı release + imzalı `update.json` (kararlı kanal).
+- [ ] (Kullanıcı) Tüm sürümlerin TEST.md Kritik maddelerini temiz Windows 10 ve 11'de baştan koş.
+- [ ] (Kullanıcı) v0.x'ten v1.0'a yükseltme testi (kurulu ve taşınabilir).
+- [ ] CHANGELOG, STATE, GDD, ARCHITECTURE, README; kararlı release + imzalı `update.json` (kararlı kanal). (Belgeler hazır; release ve imza kullanıcıda.)
 
 ## Açık sorular
 - 

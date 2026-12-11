@@ -1,0 +1,42 @@
+# v1.0.0 — Test Listesi
+
+> Bu dosya kullanıcının (senin) okuması içindir. Sürüm sonunda ajan doldurur.
+> **Kritik:** Kesinlikle test edilmeli, bozulursa uygulama kullanılamaz.
+> **Önemli:** Test edilmeli, bozulursa ciddi rahatsızlık yaratır.
+> **Opsiyonel:** Vakit olursa bakılır.
+
+**Not:** v1.0.0 yeni özellik getirmez; kararlılık, güvenlik ve yayın sürümüdür. Kararlı yayından önce **v0.1.0–v0.8.0 TEST.md dosyalarındaki tüm Kritik maddeler** temiz bir Windows 10 ve Windows 11'de (GoodbyeDPI vb. kurulu olmayan) baştan koşulmalı.
+
+## Bu sürümde eklenen / değişenler
+| # | Sistem | Özet | Önem |
+|---|--------|------|------|
+| 1 | Kararlı / beta kanalı | Yeni kurulumda beta kapalı; kararlı kanal imzalı manifestte "stable" ister | Kritik |
+| 2 | Veri klasörü izinleri | `%ProgramData%\Ferrydpi`: SYSTEM/Yöneticiler tam, Users yalnızca okuma | Kritik |
+| 3 | Yüksek karşıtlık | Windows yüksek karşıtlıkta sistem renkleri | Önemli |
+| 4 | Belgeler | CONTRIBUTING.md, SECURITY.md, issue şablonları | Opsiyonel |
+
+## Test adımları
+
+### 1. Kararlı / beta kanalı — Kritik
+- [ ] Temiz kurulum → Ayarlar > "Beta sürümleri de al" kapalı ve değiştirilebilir.
+- [ ] v0.8.0 kuruluyken v1.0.0'a yükselt → anahtar açık kalır (beta testçisi); kapatılabilir.
+- [ ] (Yayından sonra) v1.0.0'dan, yalnızca beta olan bir v1.0.1-beta.1 sunulmaz; kararlı v1.0.1 sunulur.
+
+### 2. Veri klasörü izinleri — Kritik
+- [ ] Kurulu sürümü bir kez aç (ya da servisi başlat) → `icacls C:\ProgramData\Ferrydpi` çıktısında yalnızca SYSTEM (F), Administrators (F), Users (RX).
+- [ ] Standart (yönetici olmayan) bir kullanıcıyla `echo x > C:\ProgramData\Ferrydpi\state\deneme.txt` → "Erişim engellendi".
+- [ ] Ayarlar, profiller, kendi stratejilerim, DNS koruması ve servis eskisi gibi çalışıyor (izin sorunu yok).
+- [ ] Taşınabilir sürümde klasör izinleri değişmiyor.
+
+### 3. Yüksek karşıtlık — Önemli
+- [ ] Windows Ayarlar > Erişilebilirlik > Karşıtlık temaları → bir tema seç → Ferrydpi açıkken anında sistem renklerine geçer; tüm metinler okunur, düğmeler ve odak halkası görünür. Kapatınca seçili temaya döner.
+- [ ] Narrator (Ctrl+Win+Enter) ile: Ana ekran, Başlat, Strateji bulucu, Ayarlar anahtarları adlarıyla okunuyor; tüm akış yalnızca klavyeyle (Tab / Boşluk / Enter) yapılabiliyor.
+
+### 4. Yayın — Kritik
+- [ ] v0.x'ten v1.0'a yükseltme: kurulu (uygulama içi güncelleme) ve taşınabilir (zip'i üzerine aç) → ayarlar, profiller, kayıtlı strateji korunuyor.
+- [ ] `./build/verify-release.ps1 -Version 1.0.0` temiz geçiyor; release "pre-release" işaretsiz.
+- [ ] GitHub'da Settings > Security > "Private vulnerability reporting" açık (SECURITY.md buna dayanıyor).
+
+## Bulunan sorunlar
+| # | Sorun | Önem | Durum |
+|---|-------|------|-------|
