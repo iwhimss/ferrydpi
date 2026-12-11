@@ -1,7 +1,7 @@
 # Faz 2 — Güncelleme istemcisi ve sürüm sonu
 
 **Sürüm:** v0.4.0
-**Durum:** Bekliyor
+**Durum:** Devam ediyor
 
 ## Amaç
 Kullanıcı yeni sürümü uygulama içinden görür, tek onayla kurar. Bir şey ters giderse eski sürüm çalışmaya devam eder.

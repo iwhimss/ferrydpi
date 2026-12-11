@@ -1,7 +1,7 @@
 # v0.4.0 — Otomatik güncelleme
 
-**Durum:** Planlanıyor
-**Başlangıç:** —
+**Durum:** Uygulanıyor
+**Başlangıç:** 2026-12-11
 **GDD'den seçilen sistem(ler):** Otomatik güncelleme
 
 ## Amaç
@@ -9,8 +9,8 @@ Uygulama GitHub Releases'tan yeni sürümü kendisi bulur. Kullanıcıya sorar, 
 
 ## Kapsam
 ### Yeni özellikler
-- [ ] Sürüm bilgisini güncelle (0.4.0).
-- [ ] İmzalı release hattı ve güncelleme manifest'i (faz 1)
+- [x] Sürüm bilgisini güncelle (0.4.0).
+- [x] İmzalı release hattı ve güncelleme manifest'i (faz 1)
 - [ ] Güncelleme denetimi, indirme, doğrulama ve uygulama; kurulu ve taşınabilir sürüm için (faz 2)
 ### Sorunlar
 - [ ] v0.3 beta geri bildirimleri
@@ -20,10 +20,11 @@ Uygulama GitHub Releases'tan yeni sürümü kendisi bulur. Kullanıcıya sorar, 
 ## Fazlar
 | # | Faz | Durum | Detay |
 |---|-----|-------|-------|
-| 1 | İmzalı release hattı | Bekliyor | `faz-01.md` |
-| 2 | Güncelleme istemcisi ve sürüm sonu | Bekliyor | `faz-02.md` |
+| 1 | İmzalı release hattı | Bitti | `faz-01.md` |
+| 2 | Güncelleme istemcisi ve sürüm sonu | Devam ediyor | `faz-02.md` |
 
 ## Açık sorular
+> 2026-12-11: Öneriyle devam: Ayarlar'da "Beta sürümleri de al"; v1.0'a kadar tüm sürümler beta kanalında olduğu için anahtar v1.0 öncesi açık ve değiştirilemez.
 - **Pre-release kanalı:** v1.0'dan sonra kararlı ve beta kanalları ayrılsın mı? Önerim: Ayarlar'da "Beta sürümleri de al" anahtarı (v1.0 öncesi zorunlu açık).
 
 ## Notlar

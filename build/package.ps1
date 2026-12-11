@@ -120,3 +120,8 @@ if (-not $SkipInstaller) {
     Set-Content -LiteralPath "$setup.sha256" -Value "$setupHash  $(Split-Path -Leaf $setup)" -Encoding ascii -NoNewline
     Write-Host "Installer: $setup ($([math]::Round((Get-Item $setup).Length / 1MB, 1)) MB)"
 }
+
+# 8. One checksum list for the release page (zip + installer).
+$assets = Get-ChildItem -LiteralPath $release -File | Where-Object { $_.Name -like "Ferrydpi-$version-*" -and $_.Extension -in '.zip', '.exe' }
+$lines = $assets | ForEach-Object { "$((Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName).Hash.ToLowerInvariant())  $($_.Name)" }
+[IO.File]::WriteAllLines((Join-Path $release 'SHA256SUMS.txt'), [string[]]$lines)

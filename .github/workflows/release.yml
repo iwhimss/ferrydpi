@@ -37,5 +37,5 @@ jobs:
         run: |
           $zip = Get-ChildItem artifacts/release/*.zip | Select-Object -First 1
           $setup = Get-ChildItem artifacts/release/*-setup.exe | Select-Object -First 1
-          gh release create "${{ github.ref_name }}" $zip.FullName "$($zip.FullName).sha256" $setup.FullName "$($setup.FullName).sha256" `
+          gh release create "${{ github.ref_name }}" $zip.FullName "$($zip.FullName).sha256" $setup.FullName "$($setup.FullName).sha256" artifacts/release/SHA256SUMS.txt `
             --draft --prerelease --title "Ferrydpi ${{ github.ref_name }}" --notes-file .github/RELEASE_TEMPLATE.md
