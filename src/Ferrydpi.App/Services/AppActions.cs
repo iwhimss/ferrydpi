@@ -23,7 +23,7 @@ namespace Ferrydpi.App.Services;
 /// <summary>Actions reachable from several screens (error buttons, settings, tray).</summary>
 public sealed class AppActions(
     DialogService dialogs,
-    ConnectionController controller,
+    IConnection controller,
     WinDivertService driver,
     DiagnosticReportBuilder reports,
     EngineIntegrity integrity,
@@ -265,7 +265,7 @@ public sealed class AppActions(
             new("Engine mode", s.EngineMode.ToString()),
             new("Strategy", s.SelectedStrategies.TryGetValue("discord", out var sel) ? string.Join(", ", sel.StrategyIds) : "none"),
             new("Connection", controller.Status.State + " " + controller.Status.Problem),
-            new("Engine", $"{controller.Engine.State} {controller.Engine.LastError.Kind}"),
+            new("Engine", $"{controller.Status.Engine ?? "-"} {controller.Status.EngineError?.Kind} via {controller.Host}"),
             new("Engine files", check.IsOk ? $"ok ({check.Version})" : string.Join("; ", check.Issues.Select(i => $"{i.RelativePath} {i.Problem}"))),
             new("Conflicts", string.Join(", ", conflicts.Detect(new HashSet<int>()).Select(c => $"{c.ProcessName} {c.Kind}")) is { Length: > 0 } c ? c : "none"),
             new("WinDivert", string.Join(", ", driverStates.Select(kv => $"{kv.Key}={kv.Value}"))),

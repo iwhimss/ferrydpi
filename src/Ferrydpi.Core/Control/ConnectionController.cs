@@ -24,6 +24,9 @@ public enum ConnectionProblem
 
     /// <summary>The engine itself cannot run; see <see cref="ConnectionStatus.EngineError"/>.</summary>
     Engine,
+
+    /// <summary>The Windows service is installed but cannot be reached.</summary>
+    ServiceUnavailable,
 }
 
 public sealed record ConnectionStatus(
@@ -50,7 +53,7 @@ public sealed record ConnectionStatus(
 /// One place that turns user intent (start, stop, search, "voice works?") into engine + finder actions.
 /// Used by the UI now and by the background service in v0.3. All public operations are serialized.
 /// </summary>
-public sealed class ConnectionController
+public sealed class ConnectionController : IConnection
 {
     private readonly IReadOnlyList<IEngine> _engines;
     private IEngine _engine;
@@ -117,6 +120,10 @@ public sealed class ConnectionController
     public bool IsSearching => _searchCts is not null;
 
     public Profile Primary => _profiles.Get(_settings.Current.EnabledProfiles.FirstOrDefault() ?? "discord");
+
+    public string Host => "local";
+
+    public string PrimaryProfileId => Primary.Id;
 
     public bool HasSavedStrategy => Saved(Primary) is { IsEmpty: false };
 

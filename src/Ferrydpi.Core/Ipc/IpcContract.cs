@@ -1,0 +1,110 @@
+using System.Net;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Ferrydpi.Core.Common;
+using Ferrydpi.Core.Control;
+using Ferrydpi.Core.Finder;
+using Ferrydpi.Core.Settings;
+
+namespace Ferrydpi.Core.Ipc;
+
+/// <summary>The only things the service accepts. Nothing carries a path, argument list or command line.</summary>
+public enum IpcCommand
+{
+    GetStatus,
+    Start,
+    Stop,
+    Search,
+    CancelSearch,
+    StartVoiceOnly,
+    ConfirmVoice,
+    ForgetSaved,
+    SetMode,
+}
+
+public enum IpcMessageType { Request, Response, Event }
+
+public enum IpcEventKind { Status, Progress, Candidate, FinderCompleted }
+
+/// <summary>Everything the UI caches about the service's connection.</summary>
+public sealed record IpcSnapshot(
+    ConnectionStatus Status,
+    bool IsSearching,
+    bool HasSavedStrategy,
+    EngineMode Mode,
+    string PrimaryProfileId,
+    FinderResult? LastFinderResult);
+
+/// <summary>One JSON line on the pipe. Fields not used by a message type stay null.</summary>
+public sealed class IpcMessage
+{
+    public const int CurrentVersion = 1;
+
+    /// <summary>Lines longer than this are rejected (a finder result is a few KB).</summary>
+    public const int MaxLineLength = 1024 * 1024;
+
+    public int V { get; set; } = CurrentVersion;
+
+    public IpcMessageType Type { get; set; }
+
+    public int Id { get; set; }
+
+    // Request
+    public IpcCommand? Command { get; set; }
+
+    public bool? FullScan { get; set; }
+
+    public bool? Works { get; set; }
+
+    public EngineMode? Mode { get; set; }
+
+    // Response
+    public bool Ok { get; set; }
+
+    public string? Error { get; set; }
+
+    public FinderResult? Result { get; set; }
+
+    // Response to GetStatus, and every event
+    public IpcSnapshot? Snapshot { get; set; }
+
+    // Event
+    public IpcEventKind? Event { get; set; }
+
+    public FinderProgress? Progress { get; set; }
+
+    public CandidateReport? Candidate { get; set; }
+
+    public static readonly JsonSerializerOptions JsonOptions = CreateOptions();
+
+    public string ToLine() => JsonSerializer.Serialize(this, JsonOptions);
+
+    public static IpcMessage? Parse(string? line)
+    {
+        if (string.IsNullOrWhiteSpace(line) || line.Length > MaxLineLength) return null;
+        try
+        {
+            var m = JsonSerializer.Deserialize<IpcMessage>(line, JsonOptions);
+            return m is { V: CurrentVersion } ? m : null;
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
+    private static JsonSerializerOptions CreateOptions()
+    {
+        var o = new JsonSerializerOptions(AtomicFile.JsonOptions) { WriteIndented = false };
+        o.Converters.Add(new IpEndPointConverter());
+        return o;
+    }
+
+    private sealed class IpEndPointConverter : JsonConverter<IPEndPoint>
+    {
+        public override IPEndPoint? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
+            IPEndPoint.TryParse(reader.GetString() ?? string.Empty, out var ep) ? ep : null;
+
+        public override void Write(Utf8JsonWriter writer, IPEndPoint value, JsonSerializerOptions options) => writer.WriteStringValue(value.ToString());
+    }
+}

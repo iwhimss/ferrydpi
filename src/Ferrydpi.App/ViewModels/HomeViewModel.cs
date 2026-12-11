@@ -16,7 +16,7 @@ public enum ErrorAction { None, Retry, Research, RestartElevated, CleanDriver, R
 
 public sealed partial class HomeViewModel : ObservableObject
 {
-    private readonly ConnectionController _controller;
+    private readonly IConnection _controller;
     private readonly AsnResolver _asn;
     private readonly AppActions _actions;
     private readonly SettingsStore _settings;
@@ -43,7 +43,7 @@ public sealed partial class HomeViewModel : ObservableObject
     [ObservableProperty] private string _modeText = string.Empty;
     private bool _safeModeSuggested;
 
-    public HomeViewModel(ConnectionController controller, AsnResolver asn, AppActions actions, ThemeManager theme, SettingsStore settings)
+    public HomeViewModel(IConnection controller, AsnResolver asn, AppActions actions, ThemeManager theme, SettingsStore settings)
     {
         _controller = controller;
         _asn = asn;

@@ -18,13 +18,13 @@ namespace Ferrydpi.App.Tray;
 /// </summary>
 public sealed class TrayIconService : IDisposable
 {
-    private readonly ConnectionController _controller;
+    private readonly IConnection _controller;
     private readonly ShellViewModel _shell;
     private readonly TaskbarIcon _icon;
     private readonly MenuItem _toggleItem;
     private System.Drawing.Icon? _current;
 
-    public TrayIconService(ConnectionController controller, ShellViewModel shell)
+    public TrayIconService(IConnection controller, ShellViewModel shell)
     {
         _controller = controller;
         _shell = shell;

@@ -131,7 +131,7 @@ public sealed partial class ShellViewModel : ObservableObject
         FirstRunViewModel firstRun,
         DialogService dialogs,
         SettingsStore store,
-        ConnectionController controller)
+        IConnection controller)
     {
         _pages = [home, finder, logs, settings, about];
         _currentPage = home;

@@ -17,10 +17,10 @@ public sealed partial class SettingsViewModel : ObservableObject
     private readonly AppActions _actions;
     private readonly AppPaths _paths;
 
-    private readonly ConnectionController _controller;
+    private readonly IConnection _controller;
     private readonly ChangeLedger _ledger;
 
-    public SettingsViewModel(SettingsStore settings, ThemeManager theme, AppActions actions, AppPaths paths, ConnectionController controller, ChangeLedger ledger)
+    public SettingsViewModel(SettingsStore settings, ThemeManager theme, AppActions actions, AppPaths paths, IConnection controller, ChangeLedger ledger)
     {
         _settings = settings;
         _theme = theme;

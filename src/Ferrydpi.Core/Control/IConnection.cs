@@ -1,0 +1,52 @@
+using Ferrydpi.Core.Finder;
+using Ferrydpi.Core.Settings;
+
+namespace Ferrydpi.Core.Control;
+
+/// <summary>
+/// What the UI needs from a connection. Implemented in-process by <see cref="ConnectionController"/>
+/// and, when the Windows service is installed, by the IPC client that forwards to the service's controller.
+/// The UI does not know which one it talks to.
+/// </summary>
+public interface IConnection
+{
+    event EventHandler<CandidateReport>? CandidateTested;
+
+    event EventHandler<ConnectionStatus>? StatusChanged;
+
+    event EventHandler<FinderProgress>? FinderProgressChanged;
+
+    event EventHandler<FinderResult>? FinderCompleted;
+
+    /// <summary>"local" (engine runs inside the app) or "service".</summary>
+    string Host { get; }
+
+    ConnectionStatus Status { get; }
+
+    FinderResult? LastFinderResult { get; }
+
+    bool IsSearching { get; }
+
+    bool HasSavedStrategy { get; }
+
+    EngineMode Mode { get; }
+
+    string PrimaryProfileId { get; }
+
+    /// <summary>Start with the saved strategy (quick-verified), or search first when there is none.</summary>
+    Task StartAsync(CancellationToken cancellationToken = default);
+
+    Task StopAsync();
+
+    Task<FinderResult?> SearchAsync(bool fullScan, CancellationToken cancellationToken = default);
+
+    Task StartVoiceOnlyAsync();
+
+    void CancelSearch();
+
+    Task ConfirmVoiceAsync(bool works);
+
+    void ForgetSaved();
+
+    void SetMode(EngineMode mode);
+}

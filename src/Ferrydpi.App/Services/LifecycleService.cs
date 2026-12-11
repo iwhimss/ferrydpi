@@ -23,7 +23,7 @@ namespace Ferrydpi.App.Services;
 public sealed class LifecycleService(
     ShellWindow window,
     ShellViewModel shell,
-    ConnectionController controller,
+    IConnection controller,
     ZapretEngine engine,
     SettingsStore settings,
     SessionStateStore session,
@@ -153,7 +153,7 @@ public sealed class LifecycleService(
         _lastAsn = info.Asn;
         if (!changed) return;
 
-        var savedFor = settings.Current.SelectedStrategies.TryGetValue(controller.Primary.Id, out var saved) ? saved.Asn : null;
+        var savedFor = settings.Current.SelectedStrategies.TryGetValue(controller.PrimaryProfileId, out var saved) ? saved.Asn : null;
         if (savedFor is not null && savedFor != info.Asn)
         {
             logger.LogInformation("Network changed to another operator; the saved strategy was found on a different one");
@@ -164,7 +164,7 @@ public sealed class LifecycleService(
     /// <summary>A newer list may drop or deprecate the saved strategy; then the next Start searches again.</summary>
     private void OnCatalogChanged()
     {
-        if (!settings.Current.SelectedStrategies.TryGetValue(controller.Primary.Id, out var saved)) return;
+        if (!settings.Current.SelectedStrategies.TryGetValue(controller.PrimaryProfileId, out var saved)) return;
         var gone = saved.StrategyIds.Where(id => catalog.Find(id) is not { Deprecated: false }).ToList();
         if (gone.Count == 0) return;
 

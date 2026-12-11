@@ -13,7 +13,7 @@ public sealed record TriedRow(string StrategyId, string Name, StatusItem Result,
 
 public sealed partial class FinderViewModel : ObservableObject
 {
-    private readonly ConnectionController _controller;
+    private readonly IConnection _controller;
     private readonly StrategyCatalog _catalog;
 
     [ObservableProperty] private bool _isSearching;
@@ -27,7 +27,7 @@ public sealed partial class FinderViewModel : ObservableObject
     [ObservableProperty] private string _primaryLabel = string.Empty;
     [ObservableProperty] private bool _hasResult;
 
-    public FinderViewModel(ConnectionController controller, StrategyCatalog catalog)
+    public FinderViewModel(IConnection controller, StrategyCatalog catalog)
     {
         _controller = controller;
         _catalog = catalog;
