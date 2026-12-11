@@ -9,8 +9,10 @@ public static class LoggingSetup
 {
     public const string FilePrefix = "ferrydpi-";
 
+    public const string ServiceFilePrefix = "ferrydpi-service-";
+
     /// <summary>Builds the Serilog logger: rolling masked file + in-memory ring.</summary>
-    public static Serilog.ILogger Create(AppPaths paths, LogRing ring, LogMasker masker, bool debug)
+    public static Serilog.ILogger Create(AppPaths paths, LogRing ring, LogMasker masker, bool debug, string filePrefix = FilePrefix)
     {
         paths.EnsureCreated();
         return new LoggerConfiguration()
@@ -20,7 +22,7 @@ public static class LoggingSetup
             .Enrich.FromLogContext()
             .WriteTo.File(
                 new MaskingTextFormatter(masker),
-                Path.Combine(paths.LogsDirectory, FilePrefix + ".log"),
+                Path.Combine(paths.LogsDirectory, filePrefix + ".log"),
                 rollingInterval: RollingInterval.Day,
                 fileSizeLimitBytes: 10 * 1024 * 1024,
                 rollOnFileSizeLimit: true,

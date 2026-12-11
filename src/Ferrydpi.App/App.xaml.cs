@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Threading;
 using Ferrydpi.App.Localization;
+using Ferrydpi.App.Services;
 using Ferrydpi.Core.Lifecycle;
 using Ferrydpi.Core.Localization;
 using Ferrydpi.Core.Logging;
@@ -25,7 +26,7 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
-        _singleInstance = SingleInstance.Acquire();
+        _singleInstance = SingleInstance.Acquire(e.Args.Contains(SingleInstance.RestartedArgument) ? TimeSpan.FromSeconds(15) : null);
         if (!_singleInstance.IsFirstInstance)
         {
             _singleInstance.SignalFirstInstance();
@@ -43,6 +44,10 @@ public partial class App : Application
 #endif
         Log.Logger = LoggingSetup.Create(paths, ring, masker, debugLogging);
 
+        // Service installed: it owns the engine and the UI talks to it over the control pipe.
+        var bootLogger = new Serilog.Extensions.Logging.SerilogLoggerFactory(Log.Logger).CreateLogger("Ferrydpi.App.EngineHost");
+        var remote = EngineHostSelector.TryServiceAsync(paths, bootLogger).GetAwaiter().GetResult();
+
         _host = Host.CreateDefaultBuilder(e.Args)
             .UseSerilog(dispose: true)
             .ConfigureServices(services =>
@@ -51,7 +56,7 @@ public partial class App : Application
                 services.AddSingleton(masker);
                 services.AddSingleton(ring);
                 services.AddSingleton<SettingsStore>();
-                Composition.Register(services);
+                Composition.Register(services, remote);
             })
             .Build();
 
@@ -62,11 +67,12 @@ public partial class App : Application
         Loc.Instance.SetLanguage(CultureSelector.Resolve(settings.Current.Language));
 
         _logger.LogInformation(
-            "Ferrydpi {Version:l} starting. Windows {OsVersion:l}, portable={Portable}, elevated={Elevated}",
+            "Ferrydpi {Version:l} starting. Windows {OsVersion:l}, portable={Portable}, elevated={Elevated}, engine host={Host:l}",
             typeof(App).Assembly.GetName().Version?.ToString(3) ?? "?",
             Environment.OSVersion.Version.ToString(),
             paths.IsPortable,
-            Core.Platform.Elevation.IsElevated);
+            Core.Platform.Elevation.IsElevated,
+            remote is null ? "local" : "service");
 
         _host.Start();
         Composition.Start(this, Services, _singleInstance, e.Args);

@@ -12,7 +12,7 @@ using Ferrydpi.Core.Settings;
 
 namespace Ferrydpi.App.ViewModels;
 
-public enum ErrorAction { None, Retry, Research, RestartElevated, CleanDriver, Report }
+public enum ErrorAction { None, Retry, Research, RestartElevated, CleanDriver, Report, RestartApp }
 
 public sealed partial class HomeViewModel : ObservableObject
 {
@@ -117,6 +117,7 @@ public sealed partial class HomeViewModel : ObservableObject
             case ErrorAction.RestartElevated: await _actions.RestartElevatedAsync(); break;
             case ErrorAction.CleanDriver: await _actions.CleanDriverAsync(); break;
             case ErrorAction.Report: await _actions.CreateReportAsync(); break;
+            case ErrorAction.RestartApp: AppActions.RestartApp(); break;
         }
     }
 
@@ -252,6 +253,7 @@ public sealed partial class HomeViewModel : ObservableObject
     {
         ConnectionProblem.StrategyStale => (Loc.Get("Error_Stale"), ErrorAction.Research),
         ConnectionProblem.NothingWorked => (Loc.Get("Error_NothingWorked"), ErrorAction.Report),
+        ConnectionProblem.ServiceUnavailable => (Loc.Get("Error_Service"), ErrorAction.RestartApp),
         _ => s.EngineError?.Kind switch
         {
             EngineErrorKind.NotElevated => (Loc.Get("Error_NotElevated"), ErrorAction.RestartElevated),

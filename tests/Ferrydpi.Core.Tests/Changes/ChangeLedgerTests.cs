@@ -136,3 +136,19 @@ public class ChangeLedgerTests
         Assert.Empty(ledger.Entries);
     }
 }
+
+public class ScheduledTaskXmlTests
+{
+    [Fact]
+    public void Task_xml_is_valid_and_escapes_the_path()
+    {
+        var xml = new ScheduledTaskChange(@"C:\Apps\A&B\Ferrydpi.exe", "S-1-5-21-1-2-3-1001").Xml();
+
+        var doc = System.Xml.Linq.XDocument.Parse(xml);
+        var ns = doc.Root!.Name.Namespace;
+        Assert.Equal(@"C:\Apps\A&B\Ferrydpi.exe", doc.Descendants(ns + "Command").Single().Value);
+        Assert.Equal("--tray", doc.Descendants(ns + "Arguments").Single().Value);
+        Assert.Equal("HighestAvailable", doc.Descendants(ns + "RunLevel").Single().Value);
+        Assert.All(doc.Descendants(ns + "UserId"), u => Assert.Equal("S-1-5-21-1-2-3-1001", u.Value));
+    }
+}

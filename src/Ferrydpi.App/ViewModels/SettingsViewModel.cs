@@ -117,6 +117,39 @@ public sealed partial class SettingsViewModel : ObservableObject
         OnPropertyChanged(nameof(HasChanges));
     }
 
+    // Startup. Real state is read from Windows (service list, Task Scheduler), not from settings.
+    private bool _serviceInstalled = ServiceChange.IsInstalled();
+    private bool _taskInstalled = ScheduledTaskChange.IsInstalled();
+
+    public bool CanInstallService => _actions.CanInstallService || _serviceInstalled;
+
+    public bool RunAsService
+    {
+        get => _serviceInstalled;
+        set
+        {
+            if (value == _serviceInstalled) return;
+            _ = ToggleAsync(() => _actions.SetServiceAsync(value), () => _serviceInstalled = ServiceChange.IsInstalled(), nameof(RunAsService));
+        }
+    }
+
+    public bool StartAtSignIn
+    {
+        get => _taskInstalled;
+        set
+        {
+            if (value == _taskInstalled) return;
+            _ = ToggleAsync(() => _actions.SetLogonTaskAsync(value), () => _taskInstalled = ScheduledTaskChange.IsInstalled(), nameof(StartAtSignIn));
+        }
+    }
+
+    private async Task ToggleAsync(Func<Task<bool>> change, Action reread, string property)
+    {
+        await change();
+        await Task.Run(reread);
+        OnPropertyChanged(property);
+    }
+
     [RelayCommand]
     private Task RevertAll() => _actions.RevertAllChangesAsync();
 

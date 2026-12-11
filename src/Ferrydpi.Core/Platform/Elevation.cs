@@ -15,7 +15,7 @@ public static class Elevation
     }
 
     /// <summary>Starts this executable again with "runas". Returns false if the user declined UAC.</summary>
-    public static bool TryRestartElevated(string arguments = "")
+    public static bool TryRestartElevated(string arguments = Lifecycle.SingleInstance.RestartedArgument)
     {
         var exe = Environment.ProcessPath;
         if (exe is null)

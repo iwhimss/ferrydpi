@@ -77,7 +77,9 @@ public static class CoreServices
         services.AddSingleton<ConnectionController>();
         services.AddSingleton<WinDivertService>();
         services.AddSingleton(sp => new ChangeKinds()
-            .Register(DriverChange.KindName, _ => new DriverChange(sp.GetRequiredService<WinDivertService>())));
+            .Register(DriverChange.KindName, _ => new DriverChange(sp.GetRequiredService<WinDivertService>()))
+            .Register(ServiceChange.KindName, d => new ServiceChange(d["exe"]))
+            .Register(ScheduledTaskChange.KindName, d => new ScheduledTaskChange(d["exe"], d["user"])));
         services.AddSingleton(sp => new ChangeLedger(sp.GetRequiredService<AppPaths>().State("ledger.json"),
             sp.GetRequiredService<ChangeKinds>(), sp.GetRequiredService<ILogger<ChangeLedger>>()));
         services.AddSingleton(sp => new SessionStateStore(sp.GetRequiredService<AppPaths>().State("session.json")));

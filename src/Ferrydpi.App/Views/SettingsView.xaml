@@ -76,6 +76,28 @@
         </StackPanel>
       </Border>
 
+      <!-- Startup -->
+      <Border Style="{StaticResource Card}" Margin="0,24,0,0" m:Motion.FloatRise="2">
+        <StackPanel>
+          <TextBlock Text="{loc:Str Settings_Startup}" Style="{StaticResource Text.CardTitle}" />
+          <CheckBox Style="{StaticResource Toggle}" Margin="0,16,0,0" IsChecked="{Binding StartAtSignIn}" AutomationProperties.Name="{loc:Str Settings_SignIn}">
+            <StackPanel>
+              <TextBlock Text="{loc:Str Settings_SignIn}" Style="{StaticResource Text.Body}" />
+              <TextBlock Text="{loc:Str Settings_SignIn_Help}" Style="{StaticResource Text.Help}" Margin="0,4,0,0" />
+            </StackPanel>
+          </CheckBox>
+          <CheckBox Style="{StaticResource Toggle}" Margin="0,24,0,0" IsChecked="{Binding RunAsService}" AutomationProperties.Name="{loc:Str Settings_Service}"
+                    Visibility="{Binding CanInstallService, Converter={StaticResource Vis}}">
+            <StackPanel>
+              <TextBlock Text="{loc:Str Settings_Service}" Style="{StaticResource Text.Body}" />
+              <TextBlock Text="{loc:Str Settings_Service_Help}" Style="{StaticResource Text.Help}" Margin="0,4,0,0" />
+            </StackPanel>
+          </CheckBox>
+          <TextBlock Text="{loc:Str Settings_Service_Unavailable}" Style="{StaticResource Text.Help}" Margin="0,24,0,0"
+                     Visibility="{Binding CanInstallService, Converter={x:Static c:InvertVisibility.Instance}}" />
+        </StackPanel>
+      </Border>
+
       <!-- Privacy -->
       <Border Style="{StaticResource Card}" Margin="0,24,0,0" m:Motion.FloatRise="2">
         <StackPanel>

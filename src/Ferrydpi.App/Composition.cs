@@ -29,12 +29,13 @@ namespace Ferrydpi.App;
 /// <summary>Service registration and startup wiring, kept out of App.xaml.cs so phases can extend it.</summary>
 internal static class Composition
 {
-    public static void Register(IServiceCollection services)
+    public static void Register(IServiceCollection services, Ferrydpi.Core.Ipc.RemoteConnection? service = null)
     {
         services.AddFerrydpiCore($"Ferrydpi/{AppActions.Version}");
 
         // App
-        services.AddSingleton<IConnection>(sp => sp.GetRequiredService<ConnectionController>());
+        if (service is not null) services.AddSingleton<IConnection>(service);
+        else services.AddSingleton<IConnection>(sp => sp.GetRequiredService<ConnectionController>());
         services.AddSingleton<ThemeManager>();
         services.AddSingleton<DialogService>();
         services.AddSingleton<AppActions>();
@@ -59,7 +60,14 @@ internal static class Composition
         services.GetRequiredService<LifecycleService>().Start();
         singleInstance.ActivationRequested += (_, _) => app.Dispatcher.Invoke(shell.BringToFront);
         singleInstance.StartListening();
-        shell.Show();
+        // Started by the sign-in task: stay in the tray and connect with the saved strategy.
+        var tray = args.Contains("--tray");
+        if (!tray) shell.Show();
+        var connection = services.GetRequiredService<IConnection>();
+        if (tray && connection.Host == "local" && connection.HasSavedStrategy && connection.Status.State == ConnectionState.Stopped)
+        {
+            _ = connection.StartAsync();
+        }
 #if DEBUG
         var snap = Array.IndexOf(args, "--snap");
         if (snap >= 0 && snap + 1 < args.Length)
@@ -73,7 +81,9 @@ internal static class Composition
     public static void Stop(IServiceProvider services)
     {
         // The job object kills winws anyway; stopping first keeps the log tidy.
-        services.GetService<ConnectionController>()?.StopAsync().Wait(TimeSpan.FromSeconds(3));
+        // In service mode the service keeps running; only the pipe is closed.
+        if (services.GetService<IConnection>() is Ferrydpi.Core.Ipc.RemoteConnection remote) remote.DisposeAsync().AsTask().Wait(TimeSpan.FromSeconds(2));
+        else services.GetService<ConnectionController>()?.StopAsync().Wait(TimeSpan.FromSeconds(3));
         services.GetService<EngineProcessFactory>()?.Dispose();
         var lifecycle = services.GetService<LifecycleService>();
         lifecycle?.Dispose();

@@ -238,4 +238,29 @@ The details were written to the log. You can create a diagnostic report from Set
   <data name="Changes_Revert_Done_Body" xml:space="preserve"><value>Your computer is back to how it was before Ferrydpi changed it.</value></data>
   <data name="Changes_Revert_Failed_Title" xml:space="preserve"><value>Some changes could not be undone</value></data>
   <data name="Changes_Revert_Failed_Body" xml:space="preserve"><value>These are still in place. Close other network tools (or restart Windows) and try again:</value></data>
+  <data name="Settings_Startup" xml:space="preserve"><value>Startup</value></data>
+  <data name="Settings_SignIn" xml:space="preserve"><value>Start Ferrydpi when I sign in</value></data>
+  <data name="Settings_SignIn_Help" xml:space="preserve"><value>Opens in the tray and connects with the saved strategy. No permission prompt each time.</value></data>
+  <data name="Settings_Service" xml:space="preserve"><value>Connect when Windows starts (service)</value></data>
+  <data name="Settings_Service_Help" xml:space="preserve"><value>A background service keeps the connection even when Ferrydpi's window is closed or nobody is signed in.</value></data>
+  <data name="Settings_Service_Unavailable" xml:space="preserve"><value>The background service is available in the installed version only.</value></data>
+  <data name="Change_windows-service" xml:space="preserve"><value>Ferrydpi background service (starts with Windows)</value></data>
+  <data name="Change_scheduled-task" xml:space="preserve"><value>Task Scheduler entry: start Ferrydpi at sign-in</value></data>
+  <data name="Service_Enable_Title" xml:space="preserve"><value>Install the background service?</value></data>
+  <data name="Service_Enable_Body" xml:space="preserve"><value>Ferrydpi will add a Windows service that starts the saved strategy when Windows starts. It is recorded under "Changes made to this computer" and can be removed at any time. Ferrydpi restarts afterwards.</value></data>
+  <data name="Service_Enable_Confirm" xml:space="preserve"><value>Install service</value></data>
+  <data name="Service_Disable_Title" xml:space="preserve"><value>Remove the background service?</value></data>
+  <data name="Service_Disable_Body" xml:space="preserve"><value>The connection stops and the service is removed from Windows. Ferrydpi restarts and works on its own again.</value></data>
+  <data name="Service_Disable_Confirm" xml:space="preserve"><value>Remove service</value></data>
+  <data name="Service_Failed_Title" xml:space="preserve"><value>The service could not be changed</value></data>
+  <data name="Service_Failed_Body" xml:space="preserve"><value>Nothing was left half-done. Details are in the logs.</value></data>
+  <data name="Service_Restart_Title" xml:space="preserve"><value>Ferrydpi will restart</value></data>
+  <data name="Service_Restart_Body" xml:space="preserve"><value>The change is done. Ferrydpi closes and opens again in the new mode.</value></data>
+  <data name="Logon_Enable_Title" xml:space="preserve"><value>Start at sign-in?</value></data>
+  <data name="Logon_Enable_Body" xml:space="preserve"><value>Ferrydpi will add a Task Scheduler entry for your Windows account only. It is recorded under "Changes made to this computer" and can be removed at any time.</value></data>
+  <data name="Logon_Enable_Confirm" xml:space="preserve"><value>Add</value></data>
+  <data name="Logon_Failed_Title" xml:space="preserve"><value>Sign-in start could not be changed</value></data>
+  <data name="Logon_Failed_Body" xml:space="preserve"><value>Nothing was left half-done. Details are in the logs.</value></data>
+  <data name="Error_Service" xml:space="preserve"><value>The Ferrydpi background service is not responding.</value></data>
+  <data name="Action_RestartApp" xml:space="preserve"><value>Restart Ferrydpi</value></data>
 </root>

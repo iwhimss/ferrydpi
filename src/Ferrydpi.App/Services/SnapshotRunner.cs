@@ -47,6 +47,8 @@ internal static class SnapshotRunner
                     await Save(window, Path.Combine(dir, $"{t}-{(int)page + 1}-{page}.png"));
                     if (page == Page.Settings && FindScroll(window) is { } scroll)
                     {
+                        scroll.ScrollToVerticalOffset(scroll.ScrollableHeight / 2);
+                        await Save(window, Path.Combine(dir, $"{t}-{(int)page + 1}-{page}-mid.png"));
                         scroll.ScrollToEnd();
                         await Save(window, Path.Combine(dir, $"{t}-{(int)page + 1}-{page}-end.png"));
                         scroll.ScrollToHome();

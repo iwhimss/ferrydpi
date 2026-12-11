@@ -238,4 +238,29 @@ Ayrıntılar log'a yazıldı. Ayarlar'dan bir tanı raporu oluşturup GitHub'dak
   <data name="Changes_Revert_Done_Body" xml:space="preserve"><value>Bilgisayarın, Ferrydpi değiştirmeden önceki haline döndü.</value></data>
   <data name="Changes_Revert_Failed_Title" xml:space="preserve"><value>Bazı değişiklikler geri alınamadı</value></data>
   <data name="Changes_Revert_Failed_Body" xml:space="preserve"><value>Bunlar hâlâ duruyor. Diğer ağ araçlarını kapat (ya da Windows'u yeniden başlat) ve tekrar dene:</value></data>
+  <data name="Settings_Startup" xml:space="preserve"><value>Başlangıç</value></data>
+  <data name="Settings_SignIn" xml:space="preserve"><value>Oturum açınca Ferrydpi'yi başlat</value></data>
+  <data name="Settings_SignIn_Help" xml:space="preserve"><value>Tepside açılır ve kayıtlı stratejiyle bağlanır. Her seferinde izin sorulmaz.</value></data>
+  <data name="Settings_Service" xml:space="preserve"><value>Windows açılınca bağlan (servis)</value></data>
+  <data name="Settings_Service_Help" xml:space="preserve"><value>Bir arka plan servisi, Ferrydpi penceresi kapalıyken ya da kimse oturum açmamışken de bağlantıyı sürdürür.</value></data>
+  <data name="Settings_Service_Unavailable" xml:space="preserve"><value>Arka plan servisi yalnızca kurulu sürümde kullanılabilir.</value></data>
+  <data name="Change_windows-service" xml:space="preserve"><value>Ferrydpi arka plan servisi (Windows ile başlar)</value></data>
+  <data name="Change_scheduled-task" xml:space="preserve"><value>Görev Zamanlayıcı kaydı: oturum açınca Ferrydpi'yi başlat</value></data>
+  <data name="Service_Enable_Title" xml:space="preserve"><value>Arka plan servisi kurulsun mu?</value></data>
+  <data name="Service_Enable_Body" xml:space="preserve"><value>Ferrydpi, Windows açılınca kayıtlı stratejiyi başlatan bir Windows servisi ekleyecek. Bu, "Bu bilgisayarda yaptığım değişiklikler" altında kayıtlıdır ve istediğin zaman kaldırılabilir. Ardından Ferrydpi yeniden açılır.</value></data>
+  <data name="Service_Enable_Confirm" xml:space="preserve"><value>Servisi kur</value></data>
+  <data name="Service_Disable_Title" xml:space="preserve"><value>Arka plan servisi kaldırılsın mı?</value></data>
+  <data name="Service_Disable_Body" xml:space="preserve"><value>Bağlantı durur ve servis Windows'tan kaldırılır. Ferrydpi yeniden açılır ve yine kendi başına çalışır.</value></data>
+  <data name="Service_Disable_Confirm" xml:space="preserve"><value>Servisi kaldır</value></data>
+  <data name="Service_Failed_Title" xml:space="preserve"><value>Servis değiştirilemedi</value></data>
+  <data name="Service_Failed_Body" xml:space="preserve"><value>Yarım kalan bir şey yok. Ayrıntılar loglarda.</value></data>
+  <data name="Service_Restart_Title" xml:space="preserve"><value>Ferrydpi yeniden açılacak</value></data>
+  <data name="Service_Restart_Body" xml:space="preserve"><value>Değişiklik tamam. Ferrydpi kapanıp yeni modda yeniden açılacak.</value></data>
+  <data name="Logon_Enable_Title" xml:space="preserve"><value>Oturum açınca başlatılsın mı?</value></data>
+  <data name="Logon_Enable_Body" xml:space="preserve"><value>Ferrydpi yalnızca senin Windows hesabın için bir Görev Zamanlayıcı kaydı ekleyecek. Bu, "Bu bilgisayarda yaptığım değişiklikler" altında kayıtlıdır ve istediğin zaman kaldırılabilir.</value></data>
+  <data name="Logon_Enable_Confirm" xml:space="preserve"><value>Ekle</value></data>
+  <data name="Logon_Failed_Title" xml:space="preserve"><value>Oturum açılışında başlatma değiştirilemedi</value></data>
+  <data name="Logon_Failed_Body" xml:space="preserve"><value>Yarım kalan bir şey yok. Ayrıntılar loglarda.</value></data>
+  <data name="Error_Service" xml:space="preserve"><value>Ferrydpi arka plan servisi yanıt vermiyor.</value></data>
+  <data name="Action_RestartApp" xml:space="preserve"><value>Ferrydpi'yi yeniden aç</value></data>
 </root>

@@ -26,9 +26,24 @@ public sealed class SingleInstance : IDisposable
 
     public event EventHandler? ActivationRequested;
 
-    public static SingleInstance Acquire()
+    /// <summary>Passed when the app restarts itself; the new process waits for the old one to exit.</summary>
+    public const string RestartedArgument = "--restarted";
+
+    public static SingleInstance Acquire(TimeSpan? waitForPrevious = null)
     {
         var mutex = new Mutex(initiallyOwned: true, MutexName, out var createdNew);
+        if (!createdNew && waitForPrevious is { } wait)
+        {
+            try
+            {
+                createdNew = mutex.WaitOne(wait);
+            }
+            catch (AbandonedMutexException)
+            {
+                createdNew = true;
+            }
+        }
+
         var sid = WindowsIdentity.GetCurrent().User?.Value ?? "user";
         return new SingleInstance(mutex, createdNew, $"Ferrydpi.Activate.{sid}");
     }

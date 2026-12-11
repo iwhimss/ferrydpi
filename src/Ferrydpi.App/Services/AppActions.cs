@@ -14,6 +14,8 @@ using Ferrydpi.Core.Settings;
 using Ferrydpi.Core.Strategies;
 using Ferrydpi.Core.Apps;
 using Ferrydpi.Core.Changes;
+using Ferrydpi.Core.Lifecycle;
+using System.Security.Principal;
 using System.Net;
 using Microsoft.Extensions.Logging;
 using Microsoft.Win32;
@@ -82,6 +84,98 @@ public sealed class AppActions(
         var cleaned = await Task.Run(driver.Clean);
         ledger.Prune();
         await Info(cleaned ? "Driver_Clean_Done" : "Driver_Clean_Failed");
+    }
+
+    /// <summary>The service needs the installed version (Program Files) with its binary next to the app.</summary>
+    public bool CanInstallService => EngineHostSelector.ServiceAvailable(paths);
+
+    private string ServiceExe => Path.Combine(paths.AppDirectory, Ferrydpi.Core.Ipc.PipeIdentity.ServiceExe);
+
+    /// <summary>Installs or removes the Windows service (consent, administrator, ledger), then restarts the app in the new mode.</summary>
+    public async Task<bool> SetServiceAsync(bool enable)
+    {
+        var key = enable ? "Service_Enable" : "Service_Disable";
+        var ok = await dialogs.ShowAsync(new DialogRequest
+        {
+            Title = Loc.Get(key + "_Title"),
+            Body = Loc.Get(key + "_Body"),
+            ConfirmText = Loc.Get(key + "_Confirm"),
+            CancelText = Loc.Get("Common_Cancel"),
+        });
+        if (!ok) return false;
+        if (!Elevation.IsElevated)
+        {
+            await RestartElevatedAsync();
+            return false;
+        }
+
+        var change = new ServiceChange(ServiceExe);
+        try
+        {
+            if (enable)
+            {
+                await controller.StopAsync(); // One owner: the service takes over the engine.
+                await Task.Run(() => ledger.ApplyAsync(change));
+            }
+            else if (!await Task.Run(() => ledger.RevertAsync(change)))
+            {
+                throw new InvalidOperationException("service removal failed");
+            }
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Changing the service failed");
+            await Info("Service_Failed");
+            return false;
+        }
+
+        await Info("Service_Restart");
+        RestartApp();
+        return true;
+    }
+
+    /// <summary>Adds or removes the sign-in task that starts Ferrydpi in the tray.</summary>
+    public async Task<bool> SetLogonTaskAsync(bool enable)
+    {
+        if (enable)
+        {
+            var ok = await dialogs.ShowAsync(new DialogRequest
+            {
+                Title = Loc.Get("Logon_Enable_Title"),
+                Body = Loc.Get("Logon_Enable_Body"),
+                ConfirmText = Loc.Get("Logon_Enable_Confirm"),
+                CancelText = Loc.Get("Common_Cancel"),
+            });
+            if (!ok) return false;
+        }
+
+        if (!Elevation.IsElevated || Environment.ProcessPath is not { } exe || WindowsIdentity.GetCurrent().User?.Value is not { } sid)
+        {
+            await RestartElevatedAsync();
+            return false;
+        }
+
+        var change = new ScheduledTaskChange(exe, sid);
+        try
+        {
+            if (enable) await Task.Run(() => ledger.ApplyAsync(change));
+            else if (!await Task.Run(() => ledger.RevertAsync(change))) throw new InvalidOperationException("task removal failed");
+            return true;
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Changing the sign-in task failed");
+            await Info("Logon_Failed");
+            return false;
+        }
+    }
+
+    /// <summary>Starts a fresh copy (it waits for this one to exit) and closes this one.</summary>
+    public static void RestartApp()
+    {
+        if (Environment.ProcessPath is not { } exe) return;
+        Process.Start(new ProcessStartInfo(exe) { UseShellExecute = false, ArgumentList = { SingleInstance.RestartedArgument } });
+        Application.Current.Shutdown(0);
     }
 
     /// <summary>User-facing text of a ledger entry.</summary>

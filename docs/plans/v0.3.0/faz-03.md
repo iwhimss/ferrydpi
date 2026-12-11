@@ -1,7 +1,7 @@
 # Faz 3 — Kurulum, kaldırıcı, onarım, sürüm sonu
 
 **Sürüm:** v0.3.0
-**Durum:** Bekliyor
+**Durum:** Devam ediyor
 
 ## Amaç
 Tek bir `.exe` kurulum dosyası. Kaldırıcı Ferrydpi'nin yaptığı her şeyi geri alır. "Onar / temizle" yarım kalmış ya da bozulmuş kurulumları düzeltir.

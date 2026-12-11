@@ -232,3 +232,28 @@ Changes_Revert_Done_Title	Changes undone	Değişiklikler geri alındı
 Changes_Revert_Done_Body	Your computer is back to how it was before Ferrydpi changed it.	Bilgisayarın, Ferrydpi değiştirmeden önceki haline döndü.
 Changes_Revert_Failed_Title	Some changes could not be undone	Bazı değişiklikler geri alınamadı
 Changes_Revert_Failed_Body	These are still in place. Close other network tools (or restart Windows) and try again:	Bunlar hâlâ duruyor. Diğer ağ araçlarını kapat (ya da Windows'u yeniden başlat) ve tekrar dene:
+Settings_Startup	Startup	Başlangıç
+Settings_SignIn	Start Ferrydpi when I sign in	Oturum açınca Ferrydpi'yi başlat
+Settings_SignIn_Help	Opens in the tray and connects with the saved strategy. No permission prompt each time.	Tepside açılır ve kayıtlı stratejiyle bağlanır. Her seferinde izin sorulmaz.
+Settings_Service	Connect when Windows starts (service)	Windows açılınca bağlan (servis)
+Settings_Service_Help	A background service keeps the connection even when Ferrydpi's window is closed or nobody is signed in.	Bir arka plan servisi, Ferrydpi penceresi kapalıyken ya da kimse oturum açmamışken de bağlantıyı sürdürür.
+Settings_Service_Unavailable	The background service is available in the installed version only.	Arka plan servisi yalnızca kurulu sürümde kullanılabilir.
+Change_windows-service	Ferrydpi background service (starts with Windows)	Ferrydpi arka plan servisi (Windows ile başlar)
+Change_scheduled-task	Task Scheduler entry: start Ferrydpi at sign-in	Görev Zamanlayıcı kaydı: oturum açınca Ferrydpi'yi başlat
+Service_Enable_Title	Install the background service?	Arka plan servisi kurulsun mu?
+Service_Enable_Body	Ferrydpi will add a Windows service that starts the saved strategy when Windows starts. It is recorded under "Changes made to this computer" and can be removed at any time. Ferrydpi restarts afterwards.	Ferrydpi, Windows açılınca kayıtlı stratejiyi başlatan bir Windows servisi ekleyecek. Bu, "Bu bilgisayarda yaptığım değişiklikler" altında kayıtlıdır ve istediğin zaman kaldırılabilir. Ardından Ferrydpi yeniden açılır.
+Service_Enable_Confirm	Install service	Servisi kur
+Service_Disable_Title	Remove the background service?	Arka plan servisi kaldırılsın mı?
+Service_Disable_Body	The connection stops and the service is removed from Windows. Ferrydpi restarts and works on its own again.	Bağlantı durur ve servis Windows'tan kaldırılır. Ferrydpi yeniden açılır ve yine kendi başına çalışır.
+Service_Disable_Confirm	Remove service	Servisi kaldır
+Service_Failed_Title	The service could not be changed	Servis değiştirilemedi
+Service_Failed_Body	Nothing was left half-done. Details are in the logs.	Yarım kalan bir şey yok. Ayrıntılar loglarda.
+Service_Restart_Title	Ferrydpi will restart	Ferrydpi yeniden açılacak
+Service_Restart_Body	The change is done. Ferrydpi closes and opens again in the new mode.	Değişiklik tamam. Ferrydpi kapanıp yeni modda yeniden açılacak.
+Logon_Enable_Title	Start at sign-in?	Oturum açınca başlatılsın mı?
+Logon_Enable_Body	Ferrydpi will add a Task Scheduler entry for your Windows account only. It is recorded under "Changes made to this computer" and can be removed at any time.	Ferrydpi yalnızca senin Windows hesabın için bir Görev Zamanlayıcı kaydı ekleyecek. Bu, "Bu bilgisayarda yaptığım değişiklikler" altında kayıtlıdır ve istediğin zaman kaldırılabilir.
+Logon_Enable_Confirm	Add	Ekle
+Logon_Failed_Title	Sign-in start could not be changed	Oturum açılışında başlatma değiştirilemedi
+Logon_Failed_Body	Nothing was left half-done. Details are in the logs.	Yarım kalan bir şey yok. Ayrıntılar loglarda.
+Error_Service	The Ferrydpi background service is not responding.	Ferrydpi arka plan servisi yanıt vermiyor.
+Action_RestartApp	Restart Ferrydpi	Ferrydpi'yi yeniden aç

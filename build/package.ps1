@@ -6,7 +6,7 @@
   Steps:
     1. build/fetch-deps.ps1 (engines and fonts, every file hash-checked against deps.lock.json)
     2. dotnet test (Release)
-    3. dotnet publish -c Release -r win-x64 --self-contained (WPF does not support trimming)
+    3. dotnet publish -c Release -r win-x64 --self-contained (WPF does not support trimming); the service into the same folder
     4. engines/ is verified again against deps.lock.json inside the publish folder
     5. portable.flag, LICENSE, THIRD_PARTY_NOTICES.md, SHA256SUMS.txt (every file in the package)
     6. artifacts/release/Ferrydpi-<version>-win-x64-portable.zip and its .sha256
@@ -55,6 +55,10 @@ $r2r = if ($ReadyToRun) { 'true' } else { 'false' }
 dotnet publish (Join-Path $root 'src/Ferrydpi.App/Ferrydpi.App.csproj') -c Release -r win-x64 --self-contained true `
     -p:PublishTrimmed=false -p:PublishReadyToRun=$r2r -p:DebugType=none -p:GenerateDocumentationFile=false -o $stage -nologo
 if ($LASTEXITCODE -ne 0) { throw 'Publish failed' }
+# The optional Windows service lives next to Ferrydpi.exe (same runtime, same engines folder).
+dotnet publish (Join-Path $root 'src/Ferrydpi.Service/Ferrydpi.Service.csproj') -c Release -r win-x64 --self-contained true `
+    -p:PublishTrimmed=false -p:PublishReadyToRun=$r2r -p:DebugType=none -p:GenerateDocumentationFile=false -o $stage -nologo
+if ($LASTEXITCODE -ne 0) { throw 'Service publish failed' }
 
 # 4. Engines must match the lock file byte for byte.
 $lock = Get-Content (Join-Path $root 'deps.lock.json') -Raw | ConvertFrom-Json

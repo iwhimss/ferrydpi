@@ -22,8 +22,8 @@ Ferrydpi'nin sistemde yaptığı her değişiklik kayıt altına alınır ve ger
 | # | Faz | Durum | Detay |
 |---|-----|-------|-------|
 | 1 | Değişiklik defteri ve geri alma | Bitti | `faz-01.md` |
-| 2 | Windows servisi ve IPC | Devam ediyor | `faz-02.md` |
-| 3 | Kurulum, kaldırıcı, onarım, sürüm sonu | Bekliyor | `faz-03.md` |
+| 2 | Windows servisi ve IPC | Bitti | `faz-02.md` |
+| 3 | Kurulum, kaldırıcı, onarım, sürüm sonu | Devam ediyor | `faz-03.md` |
 
 ## Açık sorular
 > 2026-12-11: Kullanıcı açık soruları önerilerle çözmeye onay verdi: servis kuruluyken manifest `asInvoker` olacak (gerekince yönetici olarak yeniden başlatma), servis istemeyene zamanlanmış görev seçeneği de sunulacak.

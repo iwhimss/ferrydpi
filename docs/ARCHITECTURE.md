@@ -9,7 +9,11 @@ Tek bir WPF uygulaması (`Ferrydpi.exe`, yönetici olarak çalışır). Tüm man
 ## Klasör haritası
 | Yol | Ne içerir |
 |-----|-----------|
-| `src/Ferrydpi.Core/Control/` | `ConnectionController`: Başlat/Durdur/Ara/ses onayı; arayüzün konuştuğu tek giriş noktası |
+| `src/Ferrydpi.Core/Control/` | `IConnection` (arayüzün konuştuğu tek giriş noktası), `ConnectionController` (yerel uygulaması): Başlat/Durdur/Ara/ses onayı |
+| `src/Ferrydpi.Core/Ipc/` | Kontrol pipe'ı: sözleşme (`IpcMessage`, sürümlü JSON satırları), `IpcServer` (serviste), `RemoteConnection` (UI'da `IConnection`), `PipeIdentity` (ACL, süreç yolu doğrulaması) |
+| `src/Ferrydpi.Core/Changes/` | `ChangeLedger` (iki aşamalı kayıt, `.bak`, ters sırada geri alma) ve değişiklik türleri: sürücü, servis, zamanlanmış görev |
+| `src/Ferrydpi.Core/CoreServices.cs` | Uygulama ve servisin ortak DI kayıtları (`AddFerrydpiCore`) |
+| `src/Ferrydpi.Service/` | İsteğe bağlı Windows servisi (`FerrydpiService`, LocalSystem): açılışta kayıtlı stratejiyi başlatır, pipe sunucusunu çalıştırır |
 | `src/Ferrydpi.Core/Engines/` | `IEngine`, `ProcessEngine` (durum makinesi, yeniden başlatma), Job Object, bütünlük kontrolü (`EngineIntegrity`) |
 | `src/Ferrydpi.Core/Engines/Zapret/` | `ZapretEngine`, `WinwsArgumentBuilder` (argüman dizisi, yasaklı önekler) |
 | `src/Ferrydpi.Core/Engines/ByeDpi/` | `ByeDpiEngine` (port seçimi, `ProxyEndpoint`), `ByeDpiArgumentBuilder` (izinli seçenekler) |
@@ -44,6 +48,7 @@ Tek bir WPF uygulaması (`Ferrydpi.exe`, yönetici olarak çalışır). Tüm man
 - **Ses onayı:** ses giriş olmadan test edilemez; `ConnectionController.ConfirmVoiceAsync(false)` sıradaki ses stratejisine geçer.
 - **Tanı raporu:** `AppActions.CreateReportAsync` → içerik listesi diyaloğu → kayıt yeri → `DiagnosticReportBuilder.Build` (loglar + ayarlar + son bulucu sonucu, `LogMasker` ile maskeli).
 - **Açılış kurtarma:** `LifecycleService.Start` → `SessionStateStore.MarkLaunched` → `StartupRecovery.Run` (bizim klasörden yetim winws'i durdurur, kullanılmayan sürücüyü bildirir; temizlik kullanıcı onayıyla).
+- **Servis modu:** açılışta `EngineHostSelector.TryServiceAsync` → servis kuruluysa başlatılır ve `RemoteConnection` bağlanır (sunucunun kurulum klasöründeki `Ferrydpi.Service.exe` olduğu doğrulanır); bütün `IConnection` çağrıları pipe'tan gider. Servis yoksa motor uygulama içinde çalışır. Servis kuruluyken motoru yalnızca servis başlatır. Ayarlar dosyası iki süreçte `Global\Ferrydpi.Settings` kilidiyle okunup yazılır.
 - **Kapatma:** pencere kapatma → ayara göre tepsiye gizle ya da çık; çıkış → `Composition.Stop` (motor durur, Job Object kapanır) → temiz kapanış işaretlenir.
 
 ## Veri modeli

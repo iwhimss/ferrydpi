@@ -65,7 +65,8 @@ public sealed class LifecycleService(
             StopEngineForExit();
         };
 
-        _ = RecoverAsync(previous);
+        // The service recovers its own engine; recovering here would stop the service's winws.
+        if (controller.Host == "local") _ = RecoverAsync(previous);
         _ = Task.Run(async () =>
         {
             await ledger.RecoverInterruptedAsync();
@@ -91,6 +92,7 @@ public sealed class LifecycleService(
 
     private void StopEngineForExit()
     {
+        if (controller.Host != "local") return; // The service keeps the connection after sign-out.
         try
         {
             controller.StopAsync().Wait(TimeSpan.FromSeconds(3));
