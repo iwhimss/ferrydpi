@@ -45,6 +45,7 @@
 - [ ] DNS koruması kapalı, sağlayıcı DNS'i engelliyor → arama ilk testten sonra duruyor; Ana ekranda "DNS'in yanlış yanıt veriyor" ve "DNS ayarlarını aç" düğmesi Ayarlar'a götürüyor.
 - [ ] Servisi kur (Ayarlar > servis) → uygulama kapanıp yeniden açılıyor, pencere geliyor, log'da `engine host=service`. Bilgisayarı yeniden başlat → uygulama yine açılıyor.
 - [ ] Başlat menüsünden "Onar" ve kaldırma → takılmadan bitiyor.
+- [ ] Uygulama simgesi: kurulum dosyası, Başlat menüsü, masaüstü kısayolu, pencere başlığı, görev çubuğu ve "Uygulamalar" listesinde turuncu feribot; 100 % ve 150 % ölçekte bulanık değil.
 - [ ] Arama sürerken DNS korumasını aç ya da sağlayıcıyı değiştir → arama iptal edilip bir kez baştan başlıyor (log: "DNS changed during the search").
 
 ## Bulunan sorunlar
@@ -55,4 +56,4 @@
 | 3 | Arama ortasında DNS değişince sonuç yanıltıcıydı (strateji DNS sayesinde "geçti") | Önemli | Düzeltildi |
 | 4 | Uzak strateji listesi 404 (repo henüz push edilmedi) | Opsiyonel | Beklenen; yayında düzelir |
 | 5 | Servis kuruluyken uygulama açılmıyordu: açılışta servise bağlanırken arayüz iş parçacığı kilitleniyordu (deadlock; süreç açık, pencere yok, log yok). Kaldırma/onarma komutlarında da aynı risk vardı | Kritik | Düzeltildi |
-| 6 | `exe` ve kurulum dosyasının simgesi yok (yalnızca tepsi simgesi çiziliyor) | Önemli | Açık — renk kararı bekliyor |
+| 6 | `exe` ve kurulum dosyasının simgesi yok (yalnızca tepsi simgesi çiziliyor) | Önemli | Düzeltildi (turuncu zemin, `tools/make-icon.ps1`) |

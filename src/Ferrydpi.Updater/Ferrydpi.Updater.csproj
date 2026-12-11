@@ -5,6 +5,7 @@
     <TargetFramework>net8.0-windows</TargetFramework>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <AssemblyName>Ferrydpi.Updater</AssemblyName>
+    <ApplicationIcon>..\Ferrydpi.App\Assets\ferrydpi.ico</ApplicationIcon>
     <RootNamespace>Ferrydpi.Updater</RootNamespace>
   </PropertyGroup>
 </Project>

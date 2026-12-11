@@ -22,6 +22,7 @@ Bu projedeki önemli değişiklikler burada tutulur. Sürüm numaraları SemVer 
 
 ### Eklendi
 - Windows yüksek karşıtlık teması desteği.
+- Uygulama simgesi (turuncu zeminde feribot): exe, kurulum dosyası, kısayollar.
 - CONTRIBUTING.md, SECURITY.md (özel güvenlik bildirimi), issue şablonu ayarları.
 
 ## [v0.8.0] — 2026-12-11

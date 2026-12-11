@@ -30,6 +30,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.17763
 PrivilegesRequired=admin
 WizardStyle=modern
+SetupIconFile=..\src\Ferrydpi.App\Assets\ferrydpi.ico
 UninstallDisplayIcon={app}\Ferrydpi.exe
 UninstallDisplayName=Ferrydpi
 CloseApplications=yes
