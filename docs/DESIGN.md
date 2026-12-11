@@ -37,6 +37,19 @@ Tema Windows ayarını izler, Ayarlar'dan elle de seçilebilir.
 - Durum hiçbir zaman yalnızca renkle verilmez: her durumda ikon ve metin de bulunur.
 - Kart gölgesi açık temada `0 8 24 rgba(42,33,64,0.08)`, koyu temada `0 8 24 rgba(0,0,0,0.30)`.
 
+### Yüksek karşıtlık
+Windows yüksek karşıtlık açıkken, seçilen temadan bağımsız olarak her rol bir Windows sistem rengine bağlanır (`Theme/Tokens.HighContrast.xaml`):
+
+| Rol | Sistem rengi |
+|-----|--------------|
+| Zemin, Yüzey | `Window` |
+| Metin, İkincil metin, Kenarlık | `WindowText` (kartlar kenarlıkla ayrılır) |
+| Birincil, Vurgu, Log vurgusu | `Highlight` (üstündeki metin `HighlightText`) |
+| Pasif, Su | `GrayText` |
+| Başarı, Uyarı, Hata, Bilgi | `WindowText` (durum zaten ikon ve metinle verilir) |
+
+Gölge yok; hover/basılı katmanları saydam (odak halkası görünür kalır).
+
 ## Tipografi
 - **Başlık ve gövde fontu:** Rubik (400 Regular / 500 Medium / 700 Bold, statik kesimler). SIL OFL, uygulamaya gömülür. WPF değişken font eksenlerini desteklemediği ve Rubik'in statik SemiBold kesimi olmadığı için 600 kullanılmaz.
 - **Teknik metin fontu:** DM Mono (400 / 500). Strateji adı, ham motor komutu ve loglar için. SIL OFL, gömülür.

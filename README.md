@@ -54,7 +54,7 @@ Sonraki sürümler: DoH, oyun uyumluluk modu. Ayrıntılı yol haritası: [docs/
 C# .NET 8 + WPF. Dağıtım GitHub Releases üzerinden: kurulum dosyası (.exe) ve taşınabilir zip. .NET çalışma zamanı uygulamayla birlikte gelir.
 
 ## Katkı
-Proje belgeleri `docs/` altında: mimari, kararlar, tasarım dili ve sürüm planları. Kod yorumları ve commit mesajları İngilizce.
+Katkı rehberi: [CONTRIBUTING.md](CONTRIBUTING.md). Güvenlik açıkları için: [SECURITY.md](SECURITY.md) (lütfen herkese açık issue açma). Proje belgeleri `docs/` altında: mimari, kararlar, tasarım dili ve sürüm planları.
 
 ## Lisans
 GPLv3. Üçüncü taraf bileşenler: zapret (MIT), ByeDPI (MIT), WinDivert (LGPLv3 / GPLv2), Rubik ve DM Mono fontları (SIL OFL), Lucide ikonları (ISC).

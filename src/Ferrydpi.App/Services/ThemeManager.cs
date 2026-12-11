@@ -16,7 +16,8 @@ public sealed class ThemeManager
         _settings = settings;
         SystemEvents.UserPreferenceChanged += (_, e) =>
         {
-            if (e.Category is UserPreferenceCategory.General or UserPreferenceCategory.Color && _settings.Current.Theme == ThemePreference.System)
+            if (e.Category is UserPreferenceCategory.Accessibility or UserPreferenceCategory.Color
+                || (e.Category is UserPreferenceCategory.General && _settings.Current.Theme == ThemePreference.System))
             {
                 Application.Current.Dispatcher.BeginInvoke(Apply);
             }
@@ -26,6 +27,12 @@ public sealed class ThemeManager
     public event EventHandler? ThemeChanged;
 
     public bool IsDark { get; private set; }
+
+    /// <summary>Windows high contrast is on: system colors win over the chosen theme.</summary>
+    public bool IsHighContrast { get; private set; }
+
+    /// <summary>Snapshot mode only: render high contrast without changing the Windows setting.</summary>
+    internal bool? HighContrastOverride { get; set; }
 
     public void Apply()
     {
@@ -37,7 +44,9 @@ public sealed class ThemeManager
         };
 
         var dictionaries = Application.Current.Resources.MergedDictionaries;
-        var next = new ResourceDictionary { Source = new Uri($"pack://application:,,,/Theme/Tokens.{(IsDark ? "Dark" : "Light")}.xaml") };
+        IsHighContrast = HighContrastOverride ?? SystemParameters.HighContrast;
+        var name = IsHighContrast ? "HighContrast" : IsDark ? "Dark" : "Light";
+        var next = new ResourceDictionary { Source = new Uri($"pack://application:,,,/Theme/Tokens.{name}.xaml") };
         _tokens ??= dictionaries.FirstOrDefault(d => d.Source?.OriginalString.Contains("Tokens.", StringComparison.Ordinal) == true);
         if (_tokens is not null) dictionaries.Remove(_tokens);
         dictionaries.Insert(0, next);

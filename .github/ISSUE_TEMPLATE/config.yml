@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Güvenlik açığı / Security vulnerability
+    url: https://github.com/iwhimss/ferrydpi/security/advisories/new
+    about: Lütfen özel olarak bildirin / Please report privately (SECURITY.md)
+  - name: Sık sorulan sorular / FAQ
+    url: https://github.com/iwhimss/ferrydpi/blob/main/docs/SSS.md
+    about: Antivirüs, ses, güvenli mod, anti-cheat, DNS / Antivirus, voice, safe mode, anti-cheat, DNS

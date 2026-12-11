@@ -1,0 +1,37 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- High contrast: every role maps to a Windows system color (docs/DESIGN.md "Yüksek karşıtlık"). Loaded instead of Light/Dark while Windows high contrast is on. -->
+  <x:Static x:Key="Color.Background" Member="SystemColors.WindowColor" />
+  <x:Static x:Key="Color.Surface" Member="SystemColors.WindowColor" />
+  <x:Static x:Key="Color.Border" Member="SystemColors.WindowTextColor" />
+  <x:Static x:Key="Color.Primary" Member="SystemColors.HighlightColor" />
+  <x:Static x:Key="Color.OnPrimary" Member="SystemColors.HighlightTextColor" />
+  <x:Static x:Key="Color.Accent" Member="SystemColors.HighlightColor" />
+  <x:Static x:Key="Color.Text" Member="SystemColors.WindowTextColor" />
+  <x:Static x:Key="Color.TextSecondary" Member="SystemColors.WindowTextColor" />
+  <x:Static x:Key="Color.Passive" Member="SystemColors.GrayTextColor" />
+  <x:Static x:Key="Color.Water" Member="SystemColors.GrayTextColor" />
+  <x:Static x:Key="Color.Success" Member="SystemColors.WindowTextColor" />
+  <x:Static x:Key="Color.Warning" Member="SystemColors.WindowTextColor" />
+  <x:Static x:Key="Color.Error" Member="SystemColors.WindowTextColor" />
+  <x:Static x:Key="Color.Info" Member="SystemColors.WindowTextColor" />
+  <SolidColorBrush x:Key="Brush.Background" Color="{StaticResource Color.Background}" />
+  <SolidColorBrush x:Key="Brush.Surface" Color="{StaticResource Color.Surface}" />
+  <SolidColorBrush x:Key="Brush.Border" Color="{StaticResource Color.Border}" />
+  <SolidColorBrush x:Key="Brush.Primary" Color="{StaticResource Color.Primary}" />
+  <SolidColorBrush x:Key="Brush.OnPrimary" Color="{StaticResource Color.OnPrimary}" />
+  <SolidColorBrush x:Key="Brush.Accent" Color="{StaticResource Color.Accent}" />
+  <SolidColorBrush x:Key="Brush.Text" Color="{StaticResource Color.Text}" />
+  <SolidColorBrush x:Key="Brush.TextSecondary" Color="{StaticResource Color.TextSecondary}" />
+  <SolidColorBrush x:Key="Brush.Passive" Color="{StaticResource Color.Passive}" />
+  <SolidColorBrush x:Key="Brush.Water" Color="{StaticResource Color.Water}" />
+  <SolidColorBrush x:Key="Brush.Success" Color="{StaticResource Color.Success}" />
+  <SolidColorBrush x:Key="Brush.Warning" Color="{StaticResource Color.Warning}" />
+  <SolidColorBrush x:Key="Brush.Error" Color="{StaticResource Color.Error}" />
+  <SolidColorBrush x:Key="Brush.Info" Color="{StaticResource Color.Info}" />
+  <SolidColorBrush x:Key="Brush.AccentHighlight" Color="{x:Static SystemColors.HighlightColor}" />
+  <SolidColorBrush x:Key="Brush.Hover" Color="Transparent" />
+  <SolidColorBrush x:Key="Brush.Pressed" Color="Transparent" />
+  <SolidColorBrush x:Key="Brush.Overlay" Color="#661A1528" />
+  <DropShadowEffect x:Key="Shadow.Card" BlurRadius="0" ShadowDepth="0" Opacity="0" />
+</ResourceDictionary>

@@ -20,7 +20,7 @@ Beta turlarında biriken sorunlar kapatılır. Erişilebilirlik, çeviri ve belg
 | # | Faz | Durum | Detay |
 |---|-----|-------|-------|
 | 1 | Kararlılık ve güvenlik | Bitti | aşağıda |
-| 2 | Erişilebilirlik, çeviri, belgeler | Bekliyor | aşağıda |
+| 2 | Erişilebilirlik, çeviri, belgeler | Bitti | aşağıda |
 | 3 | Yayın | Bekliyor | aşağıda |
 
 ## Faz 1 — Kararlılık ve güvenlik
@@ -29,10 +29,10 @@ Beta turlarında biriken sorunlar kapatılır. Erişilebilirlik, çeviri ve belg
 - [x] Güvenlik gözden geçirmesi: IPC yüzeyi, dosya izinleri (`ProgramData` ACL), imza doğrulama yolları, içe aktarma ayrıştırıcıları, süreç başlatma argümanları.
 - [x] Bağımlılık ve motor sürümlerini güncelle, lisans bildirimlerini yenile. (Yayından hemen önce yapılacak: motorlar yalnızca resmi release'ten, kullanıcıyla.)
 ## Faz 2 — Erişilebilirlik, çeviri, belgeler
-- [ ] Ekran okuyucu (Narrator) ile tüm akış; yüksek karşıtlık teması desteği; klavye ile her şey.
-- [ ] TR/EN metinlerin tam gözden geçirilmesi (ton, tutarlılık, kesik metinler).
-- [ ] Kullanıcı rehberi (README + uygulama içi), `CONTRIBUTING.md`, `SECURITY.md` (güvenlik açığı bildirme), issue şablonlarının son hali.
-- [ ] Authenticode imzası için SignPath Foundation başvurusunu yeniden değerlendir (SmartScreen uyarısını azaltmak için).
+- [x] Ekran okuyucu (Narrator) ile tüm akış; yüksek karşıtlık teması desteği; klavye ile her şey. (Yüksek karşıtlık eklendi, adlar tarandı; Narrator ile gerçek geçiş kullanıcı testinde.)
+- [x] TR/EN metinlerin tam gözden geçirilmesi (ton, tutarlılık, kesik metinler).
+- [x] Kullanıcı rehberi (README + uygulama içi), `CONTRIBUTING.md`, `SECURITY.md` (güvenlik açığı bildirme), issue şablonlarının son hali.
+- [x] Authenticode imzası için SignPath Foundation başvurusunu yeniden değerlendir (SmartScreen uyarısını azaltmak için).
 ## Faz 3 — Yayın
 - [ ] Tüm sürümlerin TEST.md Kritik maddelerini temiz Windows 10 ve 11'de baştan koş.
 - [ ] v0.x'ten v1.0'a yükseltme testi (kurulu ve taşınabilir).
@@ -48,3 +48,7 @@ Beta turlarında biriken sorunlar kapatılır. Erişilebilirlik, çeviri ve belg
   - Bulgu (düzeltildi): `OpenUrl` artık yalnızca https adresleri açıyor (tüm çağıranlar zaten sabit adres ya da doğrulanmış SemVer kullanıyordu).
   - Sorunsuz: IPC hattı yalnızca SYSTEM ve Yöneticiler, istemci exe kimliği denetleniyor, her komut parametresi sunucuda doğrulanıyor; süreç argümanları her yerde `ArgumentList`; imza doğrulama (strateji listesi, güncelleme) ve motor hash'i değişmedi; içe aktarma ayrıştırıcılarında boyut sınırı var (profil 512 KB, strateji 64 KB).
   - Kalan küçük risk: IPC satır uzunluğu sınırsız, ama yalnızca yöneticiler bağlanabildiği için kabul edildi. 
+- **Erişilebilirlik (faz 2):** Windows yüksek karşıtlık açıkken `Tokens.HighContrast.xaml` yükleniyor (tüm roller sistem renklerine bağlı, DESIGN.md "Yüksek karşıtlık"); ayar değişince anında yeniden uygulanıyor. `--snap` yüksek karşıtlığı sistem ayarına dokunmadan zorlayıp kaydediyor. Simgeli tüm düğmelerin erişilebilir adı var. Narrator ve yalnızca klavyeyle tam akış kullanıcı testinde.
+- **Metinler:** `strings.tsv` tarandı: yer tutucular TR/EN'de aynı, çevrilmemiş satır yok (yalnızca özel adlar). XAML'de sabit metin yalnızca özel adlar ve protokol adları.
+- **Belgeler:** `CONTRIBUTING.md`, `SECURITY.md` (GitHub özel güvenlik bildirimi), `.github/ISSUE_TEMPLATE/config.yml` (boş issue kapalı; güvenlik ve SSS bağlantıları). README'den bağlantılı.
+- **SignPath:** Başvuru, ilk kararlı sürüm yayınlandıktan sonra önerilir (SignPath Foundation açık kaynak lisansı, herkese açık derleme ve yayınlanmış sürümler istiyor; hepsi hazır). Başvuruyu kullanıcı yapar; onaylanırsa imzalama CI'a eklenir (anahtar repoya girmez). GitHub'da "Private vulnerability reporting" ayarının açılması gerekiyor (kullanıcı).

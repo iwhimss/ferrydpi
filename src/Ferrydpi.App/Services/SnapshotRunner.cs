@@ -82,6 +82,18 @@ internal static class SnapshotRunner
                 shell.Navigate(Page.Home);
             }
 
+            theme.HighContrastOverride = true;
+            theme.Apply();
+            foreach (var page in new[] { Page.Home, Page.Finder, Page.Settings })
+            {
+                shell.Navigate(page);
+                await Save(window, Path.Combine(dir, $"HighContrast-{page}.png"));
+            }
+
+            theme.HighContrastOverride = null;
+            theme.Apply();
+            shell.Navigate(Page.Home);
+
             // Real start without elevation: expect the "administrator rights" error flow.
             await shell.Home.PrimaryCommand.ExecuteAsync(null);
             await Save(window, Path.Combine(dir, "Dark-6-HomeAfterStart.png"));
