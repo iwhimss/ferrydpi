@@ -19,6 +19,7 @@ Bu projedeki önemli değişiklikler burada tutulur. Sürüm numaraları SemVer 
 - Oyun modu yüzünden atlanan arama artık bulucuda açıklanır.
 - Arama sürerken DNS koruması değişirse arama baştan başlar (eski sonuçlar yanıltıcıydı).
 - Servis kuruluyken uygulama açılışta kilitleniyor, pencere hiç gelmiyordu.
+- Kurulum sonunda "Ferrydpi'yi başlat" seçiliyken "yükseltme gerekiyor" (740) hatası çıkıyordu.
 
 ### Eklendi
 - Windows yüksek karşıtlık teması desteği.

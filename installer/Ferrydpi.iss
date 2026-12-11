@@ -70,7 +70,9 @@ Name: "{autodesktop}\Ferrydpi"; Filename: "{app}\Ferrydpi.exe"; Tasks: desktopic
 
 [Run]
 Filename: "{app}\Ferrydpi.exe"; Parameters: "--create-restore-point"; StatusMsg: "{cm:CreatingRestorePoint}"; Tasks: restorepoint; Flags: runhidden waituntilterminated
-Filename: "{app}\Ferrydpi.exe"; Description: "{cm:LaunchProgram,Ferrydpi}"; Flags: nowait postinstall skipifsilent
+; postinstall entries run as the original (non-elevated) user; Ferrydpi.exe requires administrator, so
+; CreateProcess fails with 740. shellexec goes through ShellExecute, which shows the UAC prompt instead.
+Filename: "{app}\Ferrydpi.exe"; Description: "{cm:LaunchProgram,Ferrydpi}"; Flags: nowait postinstall skipifsilent shellexec
 ; In-app update (/SILENT /AUTOUPDATE=1): start the new version again; it resumes the previous connection state.
 Filename: "{app}\Ferrydpi.exe"; Parameters: "--updated"; Flags: nowait; Check: IsAutoUpdate
 

@@ -43,6 +43,7 @@
 - [ ] Oyun modu "güvenli mod"dayken Strateji bulucu > Ara → yalnızca ByeDPI stratejileri deneniyor, sürücü yüklenmiyor; oyun kapanınca eski zapret stratejisi geri geliyor.
 - [ ] Oyun modu "Ferrydpi'yi durdur"dayken Ara → bulucuda "Oyun modu açık…" yazıyor (sessizce atlamıyor).
 - [ ] DNS koruması kapalı, sağlayıcı DNS'i engelliyor → arama ilk testten sonra duruyor; Ana ekranda "DNS'in yanlış yanıt veriyor" ve "DNS ayarlarını aç" düğmesi Ayarlar'a götürüyor.
+- [ ] Kurulum sonunda "Ferrydpi'yi başlat" seçili → hata yok, UAC sorulup uygulama açılıyor.
 - [ ] Servisi kur (Ayarlar > servis) → uygulama kapanıp yeniden açılıyor, pencere geliyor, log'da `engine host=service`. Bilgisayarı yeniden başlat → uygulama yine açılıyor.
 - [ ] Başlat menüsünden "Onar" ve kaldırma → takılmadan bitiyor.
 - [ ] Uygulama simgesi: kurulum dosyası, Başlat menüsü, masaüstü kısayolu, pencere başlığı, görev çubuğu ve "Uygulamalar" listesinde turuncu feribot; 100 % ve 150 % ölçekte bulanık değil.
@@ -57,3 +58,4 @@
 | 4 | Uzak strateji listesi 404 (repo henüz push edilmedi) | Opsiyonel | Beklenen; yayında düzelir |
 | 5 | Servis kuruluyken uygulama açılmıyordu: açılışta servise bağlanırken arayüz iş parçacığı kilitleniyordu (deadlock; süreç açık, pencere yok, log yok). Kaldırma/onarma komutlarında da aynı risk vardı | Kritik | Düzeltildi |
 | 6 | `exe` ve kurulum dosyasının simgesi yok (yalnızca tepsi simgesi çiziliyor) | Önemli | Düzeltildi (turuncu zemin, `tools/make-icon.ps1`) |
+| 7 | Kurulum sonunda "Ferrydpi'yi başlat" seçiliyken "CreateProcess kod 740, yükseltme gerekiyor" hatası | Önemli | Düzeltildi (`shellexec`, UAC sorar) |
