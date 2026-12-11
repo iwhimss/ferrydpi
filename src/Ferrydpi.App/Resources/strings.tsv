@@ -315,3 +315,44 @@ Update_Skip	Skip this version	Bu sürümü atla
 Update_Check	Check now	Şimdi denetle
 Notify_Update_Title	Ferrydpi {0} is available	Ferrydpi {0} çıktı
 Notify_Update_Body	Open Ferrydpi to see what is new and update.	Yeniliklere bakmak ve güncellemek için Ferrydpi'yi aç.
+Nav_Profiles	Profiles	Profiller
+Profiles_Help	Each profile is a service Ferrydpi unblocks with its own strategy. Only the traffic of profiles that are on is touched.	Her profil, Ferrydpi'nin kendi stratejisiyle açtığı bir servistir. Yalnızca açık profillerin trafiğine dokunulur.
+Profiles_New	New profile	Yeni profil
+Profiles_Import	Import	İçe aktar
+Profiles_Search	Find strategy	Strateji bul
+Profiles_SearchAll	Find strategies for all	Hepsi için strateji bul
+Profiles_Edit	Edit	Düzenle
+Profiles_Export	Export	Dışa aktar
+Profiles_Delete	Delete	Sil
+Profiles_Summary	{0} domains	{0} alan adı
+Profiles_Summary_Ip	{0} domains, {1} IP ranges	{0} alan adı, {1} IP aralığı
+Profiles_Strategy	Strategy: {0}	Strateji: {0}
+Profiles_NoStrategy	No strategy yet	Henüz strateji yok
+Profiles_On	On	Açık
+Profiles_Off	Off	Kapalı
+Profiles_Working	Working	Çalışıyor
+Profiles_Waiting	On; starts with the connection	Açık; bağlantıyla başlar
+Profiles_NeedsSearch	Needs a strategy	Strateji gerekiyor
+Profiles_NeedsDriver	Does not work in safe mode	Güvenli modda çalışmaz
+Profiles_Conflict	{0} is already handled by {1}, so this profile does not change it.	{0} zaten {1} tarafından işleniyor; bu profil onu değiştirmez.
+Profiles_Edit_Title	Edit {0}	{0} düzenle
+Profiles_Import_Title	Imported profile: check and save	İçe aktarılan profil: kontrol edip kaydet
+Profiles_Name	Name	Ad
+Profiles_Name_Hint	e.g. My game	ör. Oyunum
+Profiles_Hosts	Domains (one per line)	Alan adları (her satıra bir tane)
+Profiles_Hosts_Hint	example.com — subdomains are included; *.example.com also works	ornek.com — alt alan adları da dahil; *.ornek.com da olur
+Profiles_Ipsets	IP ranges (optional, one per line)	IP aralıkları (isteğe bağlı, her satıra bir tane)
+Profiles_Ipsets_Hint	203.0.113.0/24	203.0.113.0/24
+Profiles_Edit_Empty	Add at least one domain or IP range.	En az bir alan adı ya da IP aralığı ekle.
+Profiles_Error_Host	Domain line {0} "{1}": {2}	Alan adı satır {0} "{1}": {2}
+Profiles_Error_Ip	IP line {0} "{1}": {2}	IP satır {0} "{1}": {2}
+Profiles_Problem_Invalid	not a valid entry	geçerli bir girdi değil
+Profiles_Problem_Duplicate	listed twice	iki kez yazılmış
+Profiles_Problem_TooLong	too many entries (2000 at most)	çok fazla girdi (en fazla 2000)
+Profiles_Save	Save profile	Profili kaydet
+Profiles_SaveFailed	Profile not saved	Profil kaydedilemedi
+Profiles_Delete_Title	Delete {0}?	{0} silinsin mi?
+Profiles_Delete_Body	The profile and its saved strategy are removed from this computer. Export it first if you want to keep it.	Profil ve kayıtlı stratejisi bu bilgisayardan silinir. Saklamak istiyorsan önce dışa aktar.
+Profiles_FileType	Ferrydpi profile	Ferrydpi profili
+Profiles_Import_Failed	Profile not imported	Profil içe aktarılamadı
+Profiles_Import_Failed_Body	The file is not a Ferrydpi profile, or it contains more than a name, domains and IP ranges.	Dosya bir Ferrydpi profili değil ya da ad, alan adları ve IP aralıkları dışında bir şey içeriyor.

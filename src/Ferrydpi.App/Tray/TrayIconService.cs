@@ -5,6 +5,7 @@ using System.Windows.Media.Imaging;
 using Ferrydpi.App.Localization;
 using Ferrydpi.App.ViewModels;
 using Ferrydpi.Core.Control;
+using System.Windows.Automation;
 using H.NotifyIcon;
 using H.NotifyIcon.Core;
 using Microsoft.Win32;
@@ -22,6 +23,10 @@ public sealed class TrayIconService : IDisposable
     private readonly ShellViewModel _shell;
     private readonly TaskbarIcon _icon;
     private readonly MenuItem _toggleItem;
+    private readonly MenuItem _openItem;
+    private readonly MenuItem _searchItem;
+    private readonly MenuItem _exitItem;
+    private readonly List<object> _profileItems = new();
     private System.Drawing.Icon? _current;
 
     public TrayIconService(IConnection controller, ShellViewModel shell)
@@ -31,12 +36,19 @@ public sealed class TrayIconService : IDisposable
 
         _toggleItem = Item(string.Empty, "Play", (_, _) => _ = _shell.Home.PrimaryCommand.ExecuteAsync(null));
         var menu = new ContextMenu { Style = (Style)Application.Current.FindResource("Tray.Menu") };
+        _openItem = Item(Loc.Get("Tray_Open"), "Maximize", (_, _) => OpenRequested?.Invoke(this, EventArgs.Empty));
+        _searchItem = Item(Loc.Get("Tray_Search"), "Radar", (_, _) => SearchRequested?.Invoke(this, EventArgs.Empty));
+        _exitItem = Item(Loc.Get("Tray_Exit"), "Close", (_, _) => ExitRequested?.Invoke(this, EventArgs.Empty));
         menu.Items.Add(_toggleItem);
-        menu.Items.Add(Item(Loc.Get("Tray_Open"), "Maximize", (_, _) => OpenRequested?.Invoke(this, EventArgs.Empty)));
-        menu.Items.Add(Item(Loc.Get("Tray_Search"), "Radar", (_, _) => SearchRequested?.Invoke(this, EventArgs.Empty)));
+        menu.Items.Add(_openItem);
+        menu.Items.Add(_searchItem);
         menu.Items.Add(new Separator { Style = (Style)Application.Current.FindResource("Tray.Separator") });
-        menu.Items.Add(Item(Loc.Get("Tray_Exit"), "Close", (_, _) => ExitRequested?.Invoke(this, EventArgs.Empty)));
-        menu.Opened += (_, _) => UpdateMenu();
+        menu.Items.Add(_exitItem);
+        menu.Opened += (_, _) =>
+        {
+            UpdateMenu();
+            UpdateProfileItems(menu);
+        };
 
         _icon = new TaskbarIcon
         {
@@ -80,10 +92,9 @@ public sealed class TrayIconService : IDisposable
 
     private void Relabel()
     {
-        var items = ((ContextMenu)_icon.ContextMenu!).Items.OfType<MenuItem>().ToList();
-        items[1].Header = Loc.Get("Tray_Open");
-        items[2].Header = Loc.Get("Tray_Search");
-        items[3].Header = Loc.Get("Tray_Exit");
+        _openItem.Header = Loc.Get("Tray_Open");
+        _searchItem.Header = Loc.Get("Tray_Search");
+        _exitItem.Header = Loc.Get("Tray_Exit");
         Update();
     }
 
@@ -121,6 +132,26 @@ public sealed class TrayIconService : IDisposable
         };
         _toggleItem.Header = Loc.Get(key);
         Controls.Ui.SetIcon(_toggleItem, (Geometry)Application.Current.FindResource("Icon." + icon));
+    }
+
+    /// <summary>One line per profile (check icon when on) between "Find strategy" and "Exit"; clicking turns it on or off.</summary>
+    private void UpdateProfileItems(ContextMenu menu)
+    {
+        foreach (var old in _profileItems) menu.Items.Remove(old);
+        _profileItems.Clear();
+        var cards = _shell.Profiles.Cards.Where(c => !c.IsRemoving).ToList();
+        if (cards.Count < 2) return;
+        var index = menu.Items.IndexOf(_searchItem) + 1;
+        var separator = new Separator { Style = (Style)Application.Current.FindResource("Tray.Separator") };
+        menu.Items.Insert(index++, separator);
+        _profileItems.Add(separator);
+        foreach (var card in cards)
+        {
+            var item = Item(card.Name, card.IsEnabled ? "Check" : "CircleDashed", (_, _) => card.IsEnabled = !card.IsEnabled);
+            AutomationProperties.SetName(item, $"{card.Name}: {(card.IsEnabled ? Loc.Get("Profiles_On") : Loc.Get("Profiles_Off"))}");
+            menu.Items.Insert(index++, item);
+            _profileItems.Add(item);
+        }
     }
 
     private static MenuItem Item(string header, string icon, RoutedEventHandler onClick)

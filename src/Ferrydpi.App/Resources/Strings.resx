@@ -321,4 +321,45 @@ The details were written to the log. You can create a diagnostic report from Set
   <data name="Update_Check" xml:space="preserve"><value>Check now</value></data>
   <data name="Notify_Update_Title" xml:space="preserve"><value>Ferrydpi {0} is available</value></data>
   <data name="Notify_Update_Body" xml:space="preserve"><value>Open Ferrydpi to see what is new and update.</value></data>
+  <data name="Nav_Profiles" xml:space="preserve"><value>Profiles</value></data>
+  <data name="Profiles_Help" xml:space="preserve"><value>Each profile is a service Ferrydpi unblocks with its own strategy. Only the traffic of profiles that are on is touched.</value></data>
+  <data name="Profiles_New" xml:space="preserve"><value>New profile</value></data>
+  <data name="Profiles_Import" xml:space="preserve"><value>Import</value></data>
+  <data name="Profiles_Search" xml:space="preserve"><value>Find strategy</value></data>
+  <data name="Profiles_SearchAll" xml:space="preserve"><value>Find strategies for all</value></data>
+  <data name="Profiles_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Profiles_Export" xml:space="preserve"><value>Export</value></data>
+  <data name="Profiles_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Profiles_Summary" xml:space="preserve"><value>{0} domains</value></data>
+  <data name="Profiles_Summary_Ip" xml:space="preserve"><value>{0} domains, {1} IP ranges</value></data>
+  <data name="Profiles_Strategy" xml:space="preserve"><value>Strategy: {0}</value></data>
+  <data name="Profiles_NoStrategy" xml:space="preserve"><value>No strategy yet</value></data>
+  <data name="Profiles_On" xml:space="preserve"><value>On</value></data>
+  <data name="Profiles_Off" xml:space="preserve"><value>Off</value></data>
+  <data name="Profiles_Working" xml:space="preserve"><value>Working</value></data>
+  <data name="Profiles_Waiting" xml:space="preserve"><value>On; starts with the connection</value></data>
+  <data name="Profiles_NeedsSearch" xml:space="preserve"><value>Needs a strategy</value></data>
+  <data name="Profiles_NeedsDriver" xml:space="preserve"><value>Does not work in safe mode</value></data>
+  <data name="Profiles_Conflict" xml:space="preserve"><value>{0} is already handled by {1}, so this profile does not change it.</value></data>
+  <data name="Profiles_Edit_Title" xml:space="preserve"><value>Edit {0}</value></data>
+  <data name="Profiles_Import_Title" xml:space="preserve"><value>Imported profile: check and save</value></data>
+  <data name="Profiles_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Profiles_Name_Hint" xml:space="preserve"><value>e.g. My game</value></data>
+  <data name="Profiles_Hosts" xml:space="preserve"><value>Domains (one per line)</value></data>
+  <data name="Profiles_Hosts_Hint" xml:space="preserve"><value>example.com — subdomains are included; *.example.com also works</value></data>
+  <data name="Profiles_Ipsets" xml:space="preserve"><value>IP ranges (optional, one per line)</value></data>
+  <data name="Profiles_Ipsets_Hint" xml:space="preserve"><value>203.0.113.0/24</value></data>
+  <data name="Profiles_Edit_Empty" xml:space="preserve"><value>Add at least one domain or IP range.</value></data>
+  <data name="Profiles_Error_Host" xml:space="preserve"><value>Domain line {0} "{1}": {2}</value></data>
+  <data name="Profiles_Error_Ip" xml:space="preserve"><value>IP line {0} "{1}": {2}</value></data>
+  <data name="Profiles_Problem_Invalid" xml:space="preserve"><value>not a valid entry</value></data>
+  <data name="Profiles_Problem_Duplicate" xml:space="preserve"><value>listed twice</value></data>
+  <data name="Profiles_Problem_TooLong" xml:space="preserve"><value>too many entries (2000 at most)</value></data>
+  <data name="Profiles_Save" xml:space="preserve"><value>Save profile</value></data>
+  <data name="Profiles_SaveFailed" xml:space="preserve"><value>Profile not saved</value></data>
+  <data name="Profiles_Delete_Title" xml:space="preserve"><value>Delete {0}?</value></data>
+  <data name="Profiles_Delete_Body" xml:space="preserve"><value>The profile and its saved strategy are removed from this computer. Export it first if you want to keep it.</value></data>
+  <data name="Profiles_FileType" xml:space="preserve"><value>Ferrydpi profile</value></data>
+  <data name="Profiles_Import_Failed" xml:space="preserve"><value>Profile not imported</value></data>
+  <data name="Profiles_Import_Failed_Body" xml:space="preserve"><value>The file is not a Ferrydpi profile, or it contains more than a name, domains and IP ranges.</value></data>
 </root>

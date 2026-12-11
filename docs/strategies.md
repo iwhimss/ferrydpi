@@ -36,6 +36,7 @@ Profiller **hangi trafiğe** dokunulacağını, stratejiler **nasıl** dokunulac
 | `cost` | Hafiflik puanı. Düşük = daha az müdahale, daha az CPU. Bulucu ucuzdan pahalıya dener. |
 | `tags` | Bilinen çalıştığı operatörler (`ttnet`, `superonline`, `turkcell`, `vodafone`, `turknet`). Bulucu, kullanıcının operatörüyle eşleşenleri öne alır. |
 | `minAppVersion` | Daha eski uygulamalar bu girdiyi atlar. |
+| `profiles` | İsteğe bağlı: stratejinin denendiği profiller (ör. `["roblox"]`); boşsa hepsi. Şema 1'de kalır, eski uygulamalar alanı yok sayar. |
 | `deprecated` | Listede durur ama bulucu denemez (kayıtlı seçimler bozulmasın diye). |
 
 ### Hafiflik (`cost`) ölçeği

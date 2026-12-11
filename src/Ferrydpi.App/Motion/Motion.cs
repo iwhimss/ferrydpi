@@ -117,6 +117,34 @@ public static class Motion
         el.BeginAnimation(UIElement.OpacityProperty, Frames((0, 0), (0.35, 1), (1, 1)));
     }
 
+    // ---------- itemRemove (profile / list item deleted) ----------
+    public static readonly DependencyProperty ItemRemoveProperty = DependencyProperty.RegisterAttached(
+        "ItemRemove", typeof(bool), typeof(Motion), new PropertyMetadata(false, OnItemRemoveChanged));
+
+    /// <summary>Bind to the item's "being removed" flag: scale 0.96 and fade out (160 ms, in), then the space closes.</summary>
+    public static bool GetItemRemove(DependencyObject d) => (bool)d.GetValue(ItemRemoveProperty);
+
+    public static void SetItemRemove(DependencyObject d, bool value) => d.SetValue(ItemRemoveProperty, value);
+
+    private static void OnItemRemoveChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is not FrameworkElement el || e.NewValue is not true) return;
+        if (!Enabled)
+        {
+            el.Visibility = Visibility.Collapsed;
+            return;
+        }
+
+        var scale = new ScaleTransform(1, 1);
+        el.RenderTransformOrigin = new Point(0.5, 0.5);
+        el.RenderTransform = scale;
+        var fade = To(0, 160, In);
+        fade.Completed += (_, _) => el.Visibility = Visibility.Collapsed;
+        scale.BeginAnimation(ScaleTransform.ScaleXProperty, To(0.96, 160, In));
+        scale.BeginAnimation(ScaleTransform.ScaleYProperty, To(0.96, 160, In));
+        el.BeginAnimation(UIElement.OpacityProperty, fade);
+    }
+
     // ---------- slideHighlight (new log row) ----------
     public static readonly DependencyProperty SlideHighlightProperty = DependencyProperty.RegisterAttached(
         "SlideHighlight", typeof(bool), typeof(Motion), new PropertyMetadata(false));

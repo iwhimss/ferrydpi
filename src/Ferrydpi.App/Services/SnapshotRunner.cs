@@ -45,6 +45,16 @@ internal static class SnapshotRunner
                 {
                     shell.Navigate(page);
                     await Save(window, Path.Combine(dir, $"{t}-{(int)page + 1}-{page}.png"));
+                    if (page == Page.Profiles)
+                    {
+                        shell.Profiles.NewProfileCommand.Execute(null);
+                        shell.Profiles.EditName = "Oyunum";
+                        shell.Profiles.EditHosts = "example.com\n*.games.example.org\nnot a domain\nexample.com";
+                        shell.Profiles.EditIpsets = "203.0.113.0/24";
+                        await Save(window, Path.Combine(dir, $"{t}-{(int)page + 1}-{page}-editor.png"));
+                        shell.Profiles.CancelEditCommand.Execute(null);
+                    }
+
                     if (page == Page.Settings && FindScroll(window) is { } scroll)
                     {
                         scroll.ScrollToVerticalOffset(scroll.ScrollableHeight / 2);

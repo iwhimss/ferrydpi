@@ -40,6 +40,7 @@ internal static class Composition
         services.AddSingleton<DialogService>();
         services.AddSingleton<AppActions>();
         services.AddSingleton<HomeViewModel>();
+        services.AddSingleton<ProfilesViewModel>();
         services.AddSingleton<FinderViewModel>();
         services.AddSingleton<LogsViewModel>();
         services.AddSingleton<SettingsViewModel>();

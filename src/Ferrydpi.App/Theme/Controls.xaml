@@ -263,6 +263,36 @@
     </Setter>
   </Style>
 
+  <!-- Multi-line text input (domain lists): same look as Input, text starts at the top. -->
+  <Style x:Key="Input.Area" TargetType="TextBox" BasedOn="{StaticResource Input}">
+    <Setter Property="AcceptsReturn" Value="True" />
+    <Setter Property="TextWrapping" Value="NoWrap" />
+    <Setter Property="FontFamily" Value="{StaticResource Font.Mono}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="TextBox">
+          <Border x:Name="Root" CornerRadius="8" BorderThickness="1" BorderBrush="{DynamicResource Brush.Border}" Background="{DynamicResource Brush.Surface}" Padding="12,8">
+            <Grid>
+              <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Stretch" />
+              <TextBlock x:Name="Hint" Text="{TemplateBinding Tag}" Style="{StaticResource Text.Help}" VerticalAlignment="Top" IsHitTestVisible="False" Visibility="Collapsed" Margin="2,0" TextWrapping="Wrap" />
+            </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="Text" Value="">
+              <Setter TargetName="Hint" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+              <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource Brush.Accent}" />
+              <Setter TargetName="Root" Property="BorderThickness" Value="2" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
   <!-- Thin scrollbars that work in both themes. -->
   <Style TargetType="ScrollBar">
     <Setter Property="Width" Value="8" />

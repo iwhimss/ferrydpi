@@ -47,7 +47,7 @@ public static class CoreServices
         services.AddSingleton<IEngine>(sp => sp.GetRequiredService<ByeDpiEngine>());
         services.AddSingleton(sp => new DiscordLauncher(sp.GetRequiredService<ILogger<DiscordLauncher>>()));
         services.AddSingleton(sp => new StrategyCatalog(sp.GetRequiredService<ILogger<StrategyCatalog>>()));
-        services.AddSingleton<ProfileStore>();
+        services.AddSingleton(sp => new ProfileStore(System.IO.Path.Combine(sp.GetRequiredService<AppPaths>().DataDirectory, "profiles")));
         services.AddSingleton(_ => new SignatureVerifier());
         services.AddSingleton(sp =>
         {

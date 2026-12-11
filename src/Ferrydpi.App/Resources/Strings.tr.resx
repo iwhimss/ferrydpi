@@ -321,4 +321,45 @@ Ayrıntılar log'a yazıldı. Ayarlar'dan bir tanı raporu oluşturup GitHub'dak
   <data name="Update_Check" xml:space="preserve"><value>Şimdi denetle</value></data>
   <data name="Notify_Update_Title" xml:space="preserve"><value>Ferrydpi {0} çıktı</value></data>
   <data name="Notify_Update_Body" xml:space="preserve"><value>Yeniliklere bakmak ve güncellemek için Ferrydpi'yi aç.</value></data>
+  <data name="Nav_Profiles" xml:space="preserve"><value>Profiller</value></data>
+  <data name="Profiles_Help" xml:space="preserve"><value>Her profil, Ferrydpi'nin kendi stratejisiyle açtığı bir servistir. Yalnızca açık profillerin trafiğine dokunulur.</value></data>
+  <data name="Profiles_New" xml:space="preserve"><value>Yeni profil</value></data>
+  <data name="Profiles_Import" xml:space="preserve"><value>İçe aktar</value></data>
+  <data name="Profiles_Search" xml:space="preserve"><value>Strateji bul</value></data>
+  <data name="Profiles_SearchAll" xml:space="preserve"><value>Hepsi için strateji bul</value></data>
+  <data name="Profiles_Edit" xml:space="preserve"><value>Düzenle</value></data>
+  <data name="Profiles_Export" xml:space="preserve"><value>Dışa aktar</value></data>
+  <data name="Profiles_Delete" xml:space="preserve"><value>Sil</value></data>
+  <data name="Profiles_Summary" xml:space="preserve"><value>{0} alan adı</value></data>
+  <data name="Profiles_Summary_Ip" xml:space="preserve"><value>{0} alan adı, {1} IP aralığı</value></data>
+  <data name="Profiles_Strategy" xml:space="preserve"><value>Strateji: {0}</value></data>
+  <data name="Profiles_NoStrategy" xml:space="preserve"><value>Henüz strateji yok</value></data>
+  <data name="Profiles_On" xml:space="preserve"><value>Açık</value></data>
+  <data name="Profiles_Off" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="Profiles_Working" xml:space="preserve"><value>Çalışıyor</value></data>
+  <data name="Profiles_Waiting" xml:space="preserve"><value>Açık; bağlantıyla başlar</value></data>
+  <data name="Profiles_NeedsSearch" xml:space="preserve"><value>Strateji gerekiyor</value></data>
+  <data name="Profiles_NeedsDriver" xml:space="preserve"><value>Güvenli modda çalışmaz</value></data>
+  <data name="Profiles_Conflict" xml:space="preserve"><value>{0} zaten {1} tarafından işleniyor; bu profil onu değiştirmez.</value></data>
+  <data name="Profiles_Edit_Title" xml:space="preserve"><value>{0} düzenle</value></data>
+  <data name="Profiles_Import_Title" xml:space="preserve"><value>İçe aktarılan profil: kontrol edip kaydet</value></data>
+  <data name="Profiles_Name" xml:space="preserve"><value>Ad</value></data>
+  <data name="Profiles_Name_Hint" xml:space="preserve"><value>ör. Oyunum</value></data>
+  <data name="Profiles_Hosts" xml:space="preserve"><value>Alan adları (her satıra bir tane)</value></data>
+  <data name="Profiles_Hosts_Hint" xml:space="preserve"><value>ornek.com — alt alan adları da dahil; *.ornek.com da olur</value></data>
+  <data name="Profiles_Ipsets" xml:space="preserve"><value>IP aralıkları (isteğe bağlı, her satıra bir tane)</value></data>
+  <data name="Profiles_Ipsets_Hint" xml:space="preserve"><value>203.0.113.0/24</value></data>
+  <data name="Profiles_Edit_Empty" xml:space="preserve"><value>En az bir alan adı ya da IP aralığı ekle.</value></data>
+  <data name="Profiles_Error_Host" xml:space="preserve"><value>Alan adı satır {0} "{1}": {2}</value></data>
+  <data name="Profiles_Error_Ip" xml:space="preserve"><value>IP satır {0} "{1}": {2}</value></data>
+  <data name="Profiles_Problem_Invalid" xml:space="preserve"><value>geçerli bir girdi değil</value></data>
+  <data name="Profiles_Problem_Duplicate" xml:space="preserve"><value>iki kez yazılmış</value></data>
+  <data name="Profiles_Problem_TooLong" xml:space="preserve"><value>çok fazla girdi (en fazla 2000)</value></data>
+  <data name="Profiles_Save" xml:space="preserve"><value>Profili kaydet</value></data>
+  <data name="Profiles_SaveFailed" xml:space="preserve"><value>Profil kaydedilemedi</value></data>
+  <data name="Profiles_Delete_Title" xml:space="preserve"><value>{0} silinsin mi?</value></data>
+  <data name="Profiles_Delete_Body" xml:space="preserve"><value>Profil ve kayıtlı stratejisi bu bilgisayardan silinir. Saklamak istiyorsan önce dışa aktar.</value></data>
+  <data name="Profiles_FileType" xml:space="preserve"><value>Ferrydpi profili</value></data>
+  <data name="Profiles_Import_Failed" xml:space="preserve"><value>Profil içe aktarılamadı</value></data>
+  <data name="Profiles_Import_Failed_Body" xml:space="preserve"><value>Dosya bir Ferrydpi profili değil ya da ad, alan adları ve IP aralıkları dışında bir şey içeriyor.</value></data>
 </root>

@@ -122,6 +122,28 @@
           </StackPanel>
         </Grid>
       </Border>
+
+      <!-- Other enabled profiles (Roblox, custom lists) -->
+      <ItemsControl ItemsSource="{Binding OtherProfiles}" Focusable="False">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border Style="{StaticResource Card}" Margin="0,16,0,0" m:Motion.FloatRise="2">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border Width="44" Height="44" CornerRadius="12" Background="{DynamicResource Brush.Background}">
+                  <c:IconView Size="20" Icon="{StaticResource Icon.Globe}" Foreground="{DynamicResource Brush.Text}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <TextBlock Grid.Column="1" Text="{Binding Name}" Style="{StaticResource Text.CardTitle}" Margin="16,0" VerticalAlignment="Center" />
+                <ContentControl Grid.Column="2" Content="{Binding Badge}" ContentTemplate="{StaticResource StatusBadge}" VerticalAlignment="Center" Focusable="False" />
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

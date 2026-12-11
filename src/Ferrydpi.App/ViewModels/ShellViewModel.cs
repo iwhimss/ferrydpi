@@ -206,7 +206,7 @@ public sealed partial class FirstRunViewModel : ObservableObject
     }
 }
 
-public enum Page { Home, Finder, Logs, Settings, About }
+public enum Page { Home, Profiles, Finder, Logs, Settings, About }
 
 public sealed partial class ShellViewModel : ObservableObject
 {
@@ -218,6 +218,7 @@ public sealed partial class ShellViewModel : ObservableObject
 
     public ShellViewModel(
         HomeViewModel home,
+        ProfilesViewModel profiles,
         FinderViewModel finder,
         LogsViewModel logs,
         SettingsViewModel settings,
@@ -227,7 +228,11 @@ public sealed partial class ShellViewModel : ObservableObject
         SettingsStore store,
         IConnection controller)
     {
-        _pages = [home, finder, logs, settings, about];
+        _pages = [home, profiles, finder, logs, settings, about];
+        Profiles = profiles;
+        void SyncHome() => home.SetOtherProfiles(profiles.Cards.Where(c => c.IsEnabled && c.Id != controller.PrimaryProfileId));
+        profiles.Changed += (_, _) => SyncHome();
+        SyncHome();
         _currentPage = home;
         Home = home;
         FirstRun = firstRun;
@@ -244,6 +249,8 @@ public sealed partial class ShellViewModel : ObservableObject
 
     public HomeViewModel Home { get; }
 
+    public ProfilesViewModel Profiles { get; }
+
     public FirstRunViewModel FirstRun { get; }
 
     public DialogService Dialogs { get; }
@@ -251,6 +258,8 @@ public sealed partial class ShellViewModel : ObservableObject
     public Page Current { get; private set; } = Page.Home;
 
     public bool IsHome { get => Current == Page.Home; set { if (value) Navigate(Page.Home); } }
+
+    public bool IsProfiles { get => Current == Page.Profiles; set { if (value) Navigate(Page.Profiles); } }
 
     public bool IsFinder { get => Current == Page.Finder; set { if (value) Navigate(Page.Finder); } }
 
@@ -268,6 +277,7 @@ public sealed partial class ShellViewModel : ObservableObject
         CurrentPage = _pages[(int)page];
         OnPropertyChanged(nameof(Current));
         OnPropertyChanged(nameof(IsHome));
+        OnPropertyChanged(nameof(IsProfiles));
         OnPropertyChanged(nameof(IsFinder));
         OnPropertyChanged(nameof(IsLogs));
         OnPropertyChanged(nameof(IsSettings));

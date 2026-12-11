@@ -4,6 +4,21 @@ Bu projedeki önemli değişiklikler burada tutulur. Sürüm numaraları SemVer 
 
 ## [Yayınlanmadı]
 
+## [v0.5.0] — 2026-12-11
+Birden çok profil: Discord'un yanında Roblox ve kendi alan adı listelerin.
+
+### Eklendi
+- Profiller sekmesi: profil aç/kapa, profil başına ve "hepsi için" strateji bulma, çakışan alan adı uyarısı.
+- Gömülü Roblox profili (yalnızca zapret ile; güvenli modda çalışmaz).
+- Özel profil düzenleyici: alan adları (IDN, `*.alan.com`), isteğe bağlı IP aralıkları, satır satır hata gösterimi.
+- `.ferryprofile` içe/dışa aktarma; dosyadan yalnızca ad ve listeler okunur.
+- Ana ekranda diğer açık profillerin kartları, tepside profil aç/kapa.
+- Uzak strateji listesinde isteğe bağlı `profiles` etiketi.
+
+### Değişti
+- Tek winws süreci açık profillerin hepsini kendi stratejileriyle çalıştırır; bir profil için arama yapılırken diğerleri çalışmaya devam eder.
+- Strateji hafızası operatör ve profil başına tutulur (eski kayıtlar Discord'a aktarılır).
+
 ## [v0.4.0] — 2026-12-11
 Uygulama içinden otomatik güncelleme ve imzalı release hattı.
 

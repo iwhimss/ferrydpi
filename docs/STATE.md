@@ -4,18 +4,18 @@
 > Bu dosya, yeni açılan bir oturumun "nerede kalmıştık" sorusuna cevap verir.
 
 **Son güncelleme:** 2026-12-11 — claude
-**Yayındaki sürüm:** yok (v0.1.0–v0.4.0 kullanıcı testi bekliyor; etiket atılmadı)
-**Aktif sürüm:** v0.5.0 → `docs/plans/v0.5.0/plan.md`
-**Aktif faz:** Faz 2 — Profiller arayüzü ve sürüm sonu
+**Yayındaki sürüm:** yok (v0.1.0–v0.5.0 kullanıcı testi bekliyor; etiket atılmadı)
+**Aktif sürüm:** v0.6.0 → `docs/plans/v0.6.0/plan.md`
+**Aktif faz:** Faz 1 (başlanmadı)
 
 ## Son oturumda yapılanlar
-- v0.3.0 ve v0.4.0 bitti (Test bekliyor). v0.4.0: imzalı release hattı (`docs/RELEASING.md`), `Core/Updates/` (denetim, indirme, uygulama), `Ferrydpi.Updater`, Hakkında → Güncellemeler. Testler: `docs/plans/v0.4.0/TEST.md` (gerçek yükseltme için yayınlanmış iki imzalı sürüm gerekir).
+- v0.3.0, v0.4.0 ve v0.5.0 bitti (Test bekliyor). v0.5.0: çoklu profil motoru, Roblox, Profiller sekmesi, özel profil düzenleyici, `.ferryprofile`. Testler: `docs/plans/v0.5.0/TEST.md`.
 
 ## Yarım kalanlar
 - v0.1.0 ve v0.2.0 TEST.md maddeleri kullanıcı testinde; motorla ilgili (★) maddeler gerçek engelli bağlantıda ilk kez orada çalışacak.
 
 ## Sıradaki adım
-- v0.5.0 Faz 2: Profiller ekranı (aç/kapa → `IConnection.ApplyProfilesAsync`, profil başına ara → `SearchProfileAsync`, "Hepsini ara"), çakışma uyarısı (`ConnectionController.ProfileConflicts`), özel liste düzenleyici + içe/dışa aktarma, ana ekranda profil kartları (`ConnectionStatus.ActiveProfiles`); sürüm sonu. Faz 1 bitti (Core çoklu profil, Roblox, ASN|profil hafızası).
+- v0.6.0 planını oku ve Faz 1'e başla.
 
 ## Bilinen sorunlar / dikkat edilecekler
 - Bu makinede Defender zapret arşivini (`Trojan:Win32/Suschil!rfn`, sezgisel tespit) karantinaya alıyor; kullanıcıya anlatıldı, karar onda; zapret yerelde yok. ByeDPI var (`artifacts/engines/byedpi`). Motorlu paket CI'da (`v*` etiketi) üretilir. Defender ayarlarına dokunulmaz.

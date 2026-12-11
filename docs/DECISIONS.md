@@ -128,3 +128,8 @@
 - **Neden:** Kendi kullandığı runtime dosyalarını çalışan bir süreç değiştiremez; ProgramData'da standart kullanıcılar dosya oluşturabildiği için indirilen kurulumun değiştirilmesi önlenmeli.
 - **Alternatifler:** Native AOT tek dosyalık güncelleyici (C++ araç zinciri gerekir), PowerShell betiği (antivirüs ve güvenilirlik sorunu).
 
+## 2026-12-11 — Çoklu profil kuralları
+- **Karar:** Açık profiller tek winws sürecinde kullanıcı sırasıyla ayrı bölümler olarak çalışır; aynı alan adı iki profilde varsa ilk profil kazanır ve sonraki profilde uyarı gösterilir. Roblox yalnızca zapret ile çalışır (istemcisi SOCKS desteklemez). Kullanıcı profillerinde yalnızca ad, alan adları ve CIDR kullanıcıdan gelir; portlar ve test hedefleri uygulama tarafından kurulur ve diskteki dosya her okumada yeniden doğrulanır. `.ferryprofile` beş alan dışında bir şey içeriyorsa reddedilir. Uzak listedeki `profiles` alanı şema sürümünü artırmadan eklendi.
+- **Neden:** Paylaşılan profil dosyası motor argümanı taşıyamamalı; şema artışı eski istemcilerin listeyi tamamen reddetmesine yol açardı.
+- **Alternatifler:** Profil başına ayrı winws süreci (WinDivert filtreleri çakışır, daha fazla kaynak).
+

@@ -195,7 +195,13 @@ public sealed class ConnectionController : IConnection
         SearchCoreAsync(Primary, fullScan, [], cancellationToken);
 
     public Task<FinderResult?> SearchProfileAsync(string profileId, bool fullScan) =>
-        _profiles.Find(profileId) is { } profile ? SearchCoreAsync(profile, fullScan, [], CancellationToken.None) : Task.FromResult<FinderResult?>(null);
+        (_profiles.Find(profileId) ?? ReloadAndFind(profileId)) is { } profile ? SearchCoreAsync(profile, fullScan, [], CancellationToken.None) : Task.FromResult<FinderResult?>(null);
+
+    private Profile? ReloadAndFind(string id)
+    {
+        _profiles.Reload();
+        return _profiles.Find(id);
+    }
 
     public async Task SearchAllAsync(bool fullScan)
     {
@@ -211,6 +217,7 @@ public sealed class ConnectionController : IConnection
     public async Task ApplyProfilesAsync()
     {
         _settings.ReloadIfChanged();
+        _profiles.Reload();
         await _gate.WaitAsync().ConfigureAwait(false);
         try
         {

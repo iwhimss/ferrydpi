@@ -20,6 +20,7 @@
   <Window.Resources>
     <BooleanToVisibilityConverter x:Key="Vis" />
     <DataTemplate DataType="{x:Type vm:HomeViewModel}"><v:HomeView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:ProfilesViewModel}"><v:ProfilesView /></DataTemplate>
     <DataTemplate DataType="{x:Type vm:FinderViewModel}"><v:FinderView /></DataTemplate>
     <DataTemplate DataType="{x:Type vm:LogsViewModel}"><v:LogsView /></DataTemplate>
     <DataTemplate DataType="{x:Type vm:SettingsViewModel}"><v:SettingsView /></DataTemplate>
@@ -61,6 +62,7 @@
       </Canvas>
       <StackPanel x:Name="Nav" KeyboardNavigation.DirectionalNavigation="Cycle" AutomationProperties.Name="{loc:Str Nav_Label}">
         <RadioButton Style="{StaticResource Nav.Tab}" GroupName="Nav" Content="{loc:Str Nav_Home}" c:Ui.Icon="{StaticResource Icon.Home}" IsChecked="{Binding IsHome}" />
+        <RadioButton Style="{StaticResource Nav.Tab}" GroupName="Nav" Content="{loc:Str Nav_Profiles}" c:Ui.Icon="{StaticResource Icon.Layers}" IsChecked="{Binding IsProfiles}" />
         <RadioButton Style="{StaticResource Nav.Tab}" GroupName="Nav" Content="{loc:Str Nav_Finder}" c:Ui.Icon="{StaticResource Icon.Radar}" IsChecked="{Binding IsFinder}" />
         <RadioButton Style="{StaticResource Nav.Tab}" GroupName="Nav" Content="{loc:Str Nav_Logs}" c:Ui.Icon="{StaticResource Icon.Logs}" IsChecked="{Binding IsLogs}" />
         <RadioButton Style="{StaticResource Nav.Tab}" GroupName="Nav" Content="{loc:Str Nav_Settings}" c:Ui.Icon="{StaticResource Icon.Settings}" IsChecked="{Binding IsSettings}" />

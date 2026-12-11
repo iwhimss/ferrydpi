@@ -22,7 +22,7 @@ Tek bir WPF uygulaması (`Ferrydpi.exe`, yönetici olarak çalışır). Tüm man
 | `src/Ferrydpi.Core/Apps/` | `DiscordLauncher`: kurulu Discord kanallarını bulur, proxy ile başlatır |
 | `src/Ferrydpi.Core/Security/` | `SignatureVerifier` (Ed25519, güvenilen açık anahtarlar) |
 | `src/Ferrydpi.Core/Strategies/` | Strateji modeli, `StrategyCatalog` (gömülü `strategies/strategies.json`), `RemoteStrategySource` (imzalı uzak liste + önbellek) |
-| `src/Ferrydpi.Core/Profiles/` | Profil modeli (`Data/profiles/*.json`), hostlist yazıcı |
+| `src/Ferrydpi.Core/Profiles/` | Profil modeli (`Data/profiles/*.json`: discord, roblox), `ProfileStore` (gömülü + `data/profiles/custom-*.json`, çakışma tespiti), `EntryValidator` ve `.ferryprofile` içe/dışa aktarma, hostlist yazıcı |
 | `src/Ferrydpi.Core/Probes/` | DNS, TLS, HTTPS, Gateway, Ses prob'ları; `Socks5Client` (ByeDPI üzerinden ölçüm) |
 | `src/Ferrydpi.Core/Finder/` | `StrategyFinder` (temel ölçüm, aday sırası, erken çıkış), ASN'ye göre strateji hafızası |
 | `src/Ferrydpi.Core/Network/` | RIPEstat ASN çözümleyici, operatör kataloğu (`Data/operators.json`) |
@@ -74,3 +74,4 @@ Tek bir WPF uygulaması (`Ferrydpi.exe`, yönetici olarak çalışır). Tüm man
 - `src/Ferrydpi.Core/Logging/LogMasker.cs` — kişisel bilgilerin log ve rapordan çıkarılması.
 - `src/Ferrydpi.App/app.manifest` — Release'te yönetici izni (Debug'da `app.debug.manifest`, asInvoker).
 - **Güncelleme:** `UpdateChecker` (yalnızca UI süreci) → Hakkında'da onay → `UpdateCoordinator` indirir ve doğrular → motoru durdurur, `state/update-resume.json` yazar → kurulu: `setup.exe /SILENT /AUTOUPDATE=1` (kurulum servisi durdurup başlatır, sonunda `Ferrydpi.exe --updated`); taşınabilir: zip `cache/updates/staging-*`'a açılır, oradaki yeni `Ferrydpi.Updater.exe` dosyaları değiştirir ve `state/update-ok` bekler. Yeni sürüm açılışta not dosyasını okur ve gerekirse yeniden bağlanır.
+- **Çoklu profil:** `ConnectionController.BuildRequest` açık profilleri kullanıcı sırasıyla tek `EngineRequest`'e koyar (zapret; ByeDPI yalnızca birincil profil). winws her profil için ayrı `--new` bölümü alır, ilk eşleşen bölüm kazanır. Profil aramasında diğer açık profiller `FinderOptions.OtherRuns` ile çalışmaya devam eder. Aç/kapa → `ApplyProfilesAsync` (ayarları ve kullanıcı profillerini yeniden okur, motoru yeni istekle başlatır).

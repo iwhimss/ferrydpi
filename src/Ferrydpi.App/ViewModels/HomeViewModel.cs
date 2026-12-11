@@ -67,6 +67,16 @@ public sealed partial class HomeViewModel : ObservableObject
 
     public string ProfileName => "Discord";
 
+    /// <summary>Enabled profiles after the primary one, with their state (filled by <see cref="ProfilesViewModel"/>).</summary>
+    public System.Collections.ObjectModel.ObservableCollection<ProfileCardViewModel> OtherProfiles { get; } = new();
+
+    internal void SetOtherProfiles(IEnumerable<ProfileCardViewModel> cards)
+    {
+        var list = cards.ToList();
+        foreach (var gone in OtherProfiles.Except(list).ToList()) OtherProfiles.Remove(gone);
+        foreach (var c in list.Where(c => !OtherProfiles.Contains(c))) OtherProfiles.Add(c);
+    }
+
     /// <summary>Raised on the UI thread after each operator lookup (null when unknown or disabled).</summary>
     public event EventHandler<AsnInfo?>? OperatorResolved;
 
