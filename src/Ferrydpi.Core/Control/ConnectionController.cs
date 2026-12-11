@@ -24,6 +24,9 @@ public enum ConnectionProblem
 
     NothingWorked,
 
+    /// <summary>The system DNS gives block-page answers; DNS protection fixes it, not a strategy.</summary>
+    DnsPoisoned,
+
     /// <summary>The engine itself cannot run; see <see cref="ConnectionStatus.EngineError"/>.</summary>
     Engine,
 
@@ -91,7 +94,7 @@ public sealed class ConnectionController : IConnection, IGameModeTarget
         _removeDriver = removeDriver;
         _userStrategies = userStrategies;
         _dns = dns;
-        if (dns is not null) dns.Changed += (_, _) => StatusChanged?.Invoke(this, Status);
+        if (dns is not null) dns.Changed += (_, _) => OnDnsChanged();
         _engines = engines.ToList();
         _engine = _engines.First();
         _finder = finder;
@@ -407,7 +410,10 @@ public sealed class ConnectionController : IConnection, IGameModeTarget
 
     private async Task<FinderResult?> SearchCoreAsync(Profile profile, bool fullScan, IReadOnlyCollection<string> preferred, CancellationToken cancellationToken)
     {
-        if (InBlockingGameMode)
+        // In safe game mode the search may still run, but only with ByeDPI (no driver) and without replacing the
+        // saved strategy. "Stop" game mode keeps everything off until the game closes.
+        var gameSafe = InBlockingGameMode && _gameAction == GameAction.SafeMode;
+        if (InBlockingGameMode && !gameSafe)
         {
             _logger.LogInformation("Search skipped: game mode ({Name}) is active", _gameMode);
             return null;
@@ -415,6 +421,7 @@ public sealed class ConnectionController : IConnection, IGameModeTarget
 
         var isPrimary = profile.Id == Primary.Id;
         var engines = profile.Options.RequiresZapret || !isPrimary ? EngineOrder.Where(e => e == ZapretEngine.EngineId).ToList() : EngineOrder;
+        if (gameSafe) engines = isPrimary && !profile.Options.RequiresZapret ? [ByeDpiEngine.EngineId] : [];
         if (engines.Count == 0)
         {
             _logger.LogInformation("{Profile} needs zapret, which the engine mode does not allow", profile.Id);
@@ -424,6 +431,7 @@ public sealed class ConnectionController : IConnection, IGameModeTarget
         await _gate.WaitAsync(cancellationToken).ConfigureAwait(false);
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         _searchCts = cts;
+        _searching = (profile, fullScan);
         try
         {
             Publish(new ConnectionStatus(ConnectionState.Searching));
@@ -433,6 +441,7 @@ public sealed class ConnectionController : IConnection, IGameModeTarget
             {
                 Asn = asn?.Asn, OperatorTag = asn?.Operator?.Tag, FullScan = fullScan, Engines = engines,
                 OtherRuns = others, PreferredStrategyIds = preferred,
+                StopOnDnsPoison = _dns is not null && _dns.Status.State != DnsProtectionState.On,
             };
             var result = await _finder.FindAsync(profile, options, new SyncProgress(p => FinderProgressChanged?.Invoke(this, p)), cts.Token).ConfigureAwait(false);
             LastFinderResult = result;
@@ -442,7 +451,7 @@ public sealed class ConnectionController : IConnection, IGameModeTarget
             {
                 case FinderOutcome.Found or FinderOutcome.Partial:
                     await Use(result.Engine!).ConfigureAwait(false);
-                    Save(profile, result.Strategies, asn?.Asn);
+                    if (!gameSafe) Save(profile, result.Strategies, asn?.Asn);
                     Publish(new ConnectionStatus(ConnectionState.Starting));
                     if (await _engine.StartAsync(Request(profile, result.Strategies), CancellationToken.None).ConfigureAwait(false))
                     {
@@ -463,6 +472,9 @@ public sealed class ConnectionController : IConnection, IGameModeTarget
                 case FinderOutcome.NothingWorked:
                     Publish(new ConnectionStatus(ConnectionState.Error, ConnectionProblem.NothingWorked, result.EngineError));
                     break;
+                case FinderOutcome.DnsPoisoned:
+                    Publish(new ConnectionStatus(ConnectionState.Error, ConnectionProblem.DnsPoisoned));
+                    break;
                 default:
                     Publish(ConnectionStatus.Stopped);
                     break;
@@ -473,8 +485,41 @@ public sealed class ConnectionController : IConnection, IGameModeTarget
         finally
         {
             _searchCts = null;
+            _searching = null;
             _gate.Release();
         }
+    }
+
+    private (Profile Profile, bool FullScan)? _searching;
+    private int _dnsRestartPending;
+
+    /// <summary>
+    /// DNS protection switched while a search runs: the probes already done used the old DNS, so their results
+    /// (and a "found" right after the switch) mean nothing. Cancel and search again once.
+    /// </summary>
+    private void OnDnsChanged()
+    {
+        StatusChanged?.Invoke(this, Status);
+        if (_searching is not { } current || Interlocked.Exchange(ref _dnsRestartPending, 1) == 1) return;
+        _logger.LogInformation("DNS changed during the search; starting it again");
+        CancelSearch();
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                // Let the adapter settings settle before the new baseline.
+                await Task.Delay(TimeSpan.FromSeconds(1)).ConfigureAwait(false);
+                await SearchCoreAsync(current.Profile, current.FullScan, [], CancellationToken.None).ConfigureAwait(false);
+            }
+            catch (Exception ex) when (ex is InvalidOperationException or IOException or HttpRequestException or OperationCanceledException)
+            {
+                _logger.LogWarning(ex, "Search restart after a DNS change failed");
+            }
+            finally
+            {
+                Interlocked.Exchange(ref _dnsRestartPending, 0);
+            }
+        });
     }
 
     /// <summary>Start anyway after "no block" (e.g. for voice only).</summary>

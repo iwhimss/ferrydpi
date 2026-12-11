@@ -11,6 +11,13 @@ Bu projedeki önemli değişiklikler burada tutulur. Sürüm numaraları SemVer 
 - Kararlı ve beta güncelleme kanalları ayrıldı: yeni kurulumlarda beta kapalı (v0.x betasından gelenlerde açık kalır). Kararlı kanal, GitHub işaretine ek olarak imzalı güncelleme bilgisinde de "stable" ister.
 - Kurulu sürümde `%ProgramData%\Ferrydpi` klasörü yalnızca SYSTEM ve Yöneticiler tarafından yazılabilir; standart kullanıcılar okuyabilir.
 - Uygulama yalnızca https bağlantıları açar.
+- Sağlayıcının DNS'i engelliyorsa (DNS koruması kapalıyken) strateji bulucu ilk testten sonra durur ve DNS korumasını önerir.
+- Oyun modu güvenli moddayken strateji araması yalnızca ByeDPI ile yapılır (sürücü yüklenmez, kayıtlı strateji değişmez).
+
+### Düzeltildi
+- Riot Vanguard'ın sürekli açık tepsi uygulaması oyun modunu hep açık tutuyordu; artık yalnızca Valorant / League of Legends açılınca başlar.
+- Oyun modu yüzünden atlanan arama artık bulucuda açıklanır.
+- Arama sürerken DNS koruması değişirse arama baştan başlar (eski sonuçlar yanıltıcıydı).
 
 ### Eklendi
 - Windows yüksek karşıtlık teması desteği.

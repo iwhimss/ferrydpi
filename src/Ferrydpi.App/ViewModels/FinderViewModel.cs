@@ -243,11 +243,19 @@ public sealed partial class FinderViewModel : ObservableObject
             return;
         }
 
-        await _controller.SearchAsync(fullScan: false);
+        ExplainSkipped(await _controller.SearchAsync(fullScan: false));
     }
 
     [RelayCommand]
-    private Task SearchBetter() => _controller.SearchAsync(fullScan: true);
+    private async Task SearchBetter() => ExplainSkipped(await _controller.SearchAsync(fullScan: true));
+
+    /// <summary>No result at all means the search did not run (game mode keeps the engine off): say so.</summary>
+    private void ExplainSkipped(Ferrydpi.Core.Finder.FinderResult? result)
+    {
+        if (result is not null || _controller.Status.GameMode is not { } game) return;
+        HasResult = false;
+        Summary = Loc.Format("Finder_GameSkipped", game);
+    }
 
     private void UpdateState()
     {

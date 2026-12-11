@@ -1,5 +1,5 @@
 [
-  { "id": "vanguard", "name": "Riot Vanguard", "processes": ["vgc", "vgtray"], "bootDriver": "vgk" },
+  { "id": "vanguard", "name": "Riot Vanguard", "processes": ["valorant-win64-shipping", "valorant", "league of legends"], "bootDriver": "vgk" },
   { "id": "faceit", "name": "FACEIT", "processes": ["faceit", "faceitclient", "faceitservice"], "bootDriver": "FACEIT" },
   { "id": "eac", "name": "Easy Anti-Cheat", "processes": ["easyanticheat", "easyanticheat_eos", "easyanticheat_x64"] },
   { "id": "battleye", "name": "BattlEye", "processes": ["beservice", "beservice_x64"] },

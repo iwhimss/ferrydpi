@@ -14,6 +14,7 @@
 | 2 | Veri klasörü izinleri | `%ProgramData%\Ferrydpi`: SYSTEM/Yöneticiler tam, Users yalnızca okuma | Kritik |
 | 3 | Yüksek karşıtlık | Windows yüksek karşıtlıkta sistem renkleri | Önemli |
 | 4 | Belgeler | CONTRIBUTING.md, SECURITY.md, issue şablonları | Opsiyonel |
+| 5 | İlk kullanıcı testinden düzeltmeler | Vanguard tetikleyicisi, oyun modunda arama, DNS zehirlenmesinde erken durma, DNS değişince aramanın yeniden başlaması | Kritik |
 
 ## Test adımları
 
@@ -37,6 +38,17 @@
 - [ ] `./build/verify-release.ps1 -Version 1.0.0` temiz geçiyor; release "pre-release" işaretsiz.
 - [ ] GitHub'da Settings > Security > "Private vulnerability reporting" açık (SECURITY.md buna dayanıyor).
 
+### 5. İlk kullanıcı testinden düzeltmeler — Kritik
+- [ ] Riot Vanguard kurulu, oyun kapalı (yalnızca tepsi simgesi) → oyun modu açılmıyor, arama normal çalışıyor. Valorant ya da League of Legends açılınca oyun modu başlıyor.
+- [ ] Oyun modu "güvenli mod"dayken Strateji bulucu > Ara → yalnızca ByeDPI stratejileri deneniyor, sürücü yüklenmiyor; oyun kapanınca eski zapret stratejisi geri geliyor.
+- [ ] Oyun modu "Ferrydpi'yi durdur"dayken Ara → bulucuda "Oyun modu açık…" yazıyor (sessizce atlamıyor).
+- [ ] DNS koruması kapalı, sağlayıcı DNS'i engelliyor → arama ilk testten sonra duruyor; Ana ekranda "DNS'in yanlış yanıt veriyor" ve "DNS ayarlarını aç" düğmesi Ayarlar'a götürüyor.
+- [ ] Arama sürerken DNS korumasını aç ya da sağlayıcıyı değiştir → arama iptal edilip bir kez baştan başlıyor (log: "DNS changed during the search").
+
 ## Bulunan sorunlar
 | # | Sorun | Önem | Durum |
 |---|-------|------|-------|
+| 1 | Vanguard'ın sürekli açık tepsi uygulaması (`vgtray`) oyun modunu hep açık tutuyordu; arama sessizce atlanıyordu | Kritik | Düzeltildi |
+| 2 | Sağlayıcı DNS'i zehirliyken bulucu 20+ stratejiyi boşuna deniyordu | Önemli | Düzeltildi |
+| 3 | Arama ortasında DNS değişince sonuç yanıltıcıydı (strateji DNS sayesinde "geçti") | Önemli | Düzeltildi |
+| 4 | Uzak strateji listesi 404 (repo henüz push edilmedi) | Opsiyonel | Beklenen; yayında düzelir |

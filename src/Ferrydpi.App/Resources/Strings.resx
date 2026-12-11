@@ -75,6 +75,8 @@ The details were written to the log. You can create a diagnostic report from Set
   <data name="Action_CleanDriver" xml:space="preserve"><value>Clean driver</value></data>
   <data name="Action_Report" xml:space="preserve"><value>Create diagnostic report</value></data>
   <data name="Error_Stale" xml:space="preserve"><value>The saved strategy no longer works on this connection.</value></data>
+  <data name="Error_DnsPoisoned" xml:space="preserve"><value>Your network's DNS gives wrong answers for Discord, so no strategy can work. Turn on DNS protection in Settings; it is often enough on its own.</value></data>
+  <data name="Action_OpenDnsSettings" xml:space="preserve"><value>Open DNS settings</value></data>
   <data name="Error_NothingWorked" xml:space="preserve"><value>No strategy opened Discord on this connection. A diagnostic report helps us add one that works.</value></data>
   <data name="Error_NotElevated" xml:space="preserve"><value>The packet engine needs administrator rights.</value></data>
   <data name="Error_Integrity" xml:space="preserve"><value>Engine files are missing or changed. Antivirus software may have quarantined them. Ferrydpi never turns antivirus off.</value></data>
@@ -109,6 +111,8 @@ The details were written to the log. You can create a diagnostic report from Set
   <data name="Finder_Outcome_NothingWorked" xml:space="preserve"><value>No strategy worked.</value></data>
   <data name="Finder_Outcome_EngineFailed" xml:space="preserve"><value>The engine could not run. See the home screen.</value></data>
   <data name="Finder_Outcome_Cancelled" xml:space="preserve"><value>Search cancelled.</value></data>
+  <data name="Finder_Outcome_DnsPoisoned" xml:space="preserve"><value>Your network's DNS blocks these sites. Turn on DNS protection first; no strategy can help before that.</value></data>
+  <data name="Finder_GameSkipped" xml:space="preserve"><value>Game mode is on ({0}): Ferrydpi stays off until the game closes, so it does not search now.</value></data>
   <data name="Reason_timeout" xml:space="preserve"><value>timed out</value></data>
   <data name="Reason_reset" xml:space="preserve"><value>connection reset</value></data>
   <data name="Reason_tls" xml:space="preserve"><value>TLS error</value></data>

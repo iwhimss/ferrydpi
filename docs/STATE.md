@@ -11,6 +11,8 @@
 ## Son oturumda yapılanlar
 - v0.3.0–v0.8.0 bitti (Test bekliyor). v1.0.0: kararlı/beta kanalı (imzalı manifestte kanal denetimi), `%ProgramData%` izin sıkılaştırması, https-only bağlantı açma, yüksek karşıtlık, CONTRIBUTING/SECURITY, sürüm belgeleri. 204 test geçiyor. Tüm planlanan ajan işleri bitti.
 
+- Kullanıcının ilk gerçek testinden (2026-12-11) 3 hata düzeltildi (v1.0.0 TEST.md "Bulunan sorunlar"): Vanguard tetikleyicisi, DNS zehirlenmesinde erken durma + Ana ekran yönlendirmesi, DNS değişince aramanın yeniden başlaması; oyun modunda arama ByeDPI ile. 206 test.
+
 ## Yarım kalanlar
 - v0.1.0 ve v0.2.0 TEST.md maddeleri kullanıcı testinde; motorla ilgili (★) maddeler gerçek engelli bağlantıda ilk kez orada çalışacak.
 
@@ -18,8 +20,8 @@
 - Kullanıcı: `docs/plans/v*/TEST.md` dosyalarını temiz Windows 10/11'de koş (önce Kritik), bulunan sorunları ilgili TEST.md'ye yaz. Ardından v1.0.0 faz 3 yayın adımları (`docs/RELEASING.md`), GitHub'da özel güvenlik bildirimi ayarı, SignPath başvurusu. Ajan: bulunan sorunları düzeltmek.
 
 ## Bilinen sorunlar / dikkat edilecekler
-- Bu makinede Defender zapret arşivini (`Trojan:Win32/Suschil!rfn`, sezgisel tespit) karantinaya alıyor; kullanıcıya anlatıldı, karar onda; zapret yerelde yok. ByeDPI var (`artifacts/engines/byedpi`). Motorlu paket CI'da (`v*` etiketi) üretilir. Defender ayarlarına dokunulmaz.
-- Bu makinede GoodbyeDPI çalışıyor (WinDivert'i o kullanıyor); bulucunun "Engel yok" demesinin nedeni büyük olasılıkla bu. Engel aşma etkisi burada ölçülemez.
+- Defender zapret arşivini (`Trojan:Win32/Suschil!rfn`, sezgisel) işaretliyor; kullanıcı kendi makinesinde bu tespite izin verdi, motorlu paket yerelde derlendi. Defender ayarlarına uygulama/ajan dokunmaz.
+- Kullanıcının hattında engel DNS zehirlemesi: DNS koruması (Cloudflare) tek başına yetiyor. Makinede Riot Vanguard kurulu (vgk/vgc/vgtray) ve GoodbyeDPI servisi var (testte durduruluyor).
 - Inno Setup 6 kullanıcı kapsamında kurulu (`%LOCALAPPDATA%\Programs\Inno Setup 6`); `package.ps1` kurulum dosyasını da üretir.
 - Strateji listesini düzenledikten sonra `dotnet run --project tools/Ferrydpi.Sign -- sign strategies/strategies.json` şart; test imzayı doğrular. İmza anahtarı `%APPDATA%\Ferrydpi-signing\ed25519.key` (DPAPI) — kullanıcı yedeklemeli.
 - Makinede yalnızca .NET SDK 10 var; projeler net8.0 hedefliyor (global.json rollForward).

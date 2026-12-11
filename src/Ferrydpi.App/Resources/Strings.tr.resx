@@ -75,6 +75,8 @@ Ayrıntılar log'a yazıldı. Ayarlar'dan bir tanı raporu oluşturup GitHub'dak
   <data name="Action_CleanDriver" xml:space="preserve"><value>Sürücüyü temizle</value></data>
   <data name="Action_Report" xml:space="preserve"><value>Tanı raporu oluştur</value></data>
   <data name="Error_Stale" xml:space="preserve"><value>Kayıtlı strateji bu bağlantıda artık çalışmıyor.</value></data>
+  <data name="Error_DnsPoisoned" xml:space="preserve"><value>Ağının DNS'i Discord için yanlış yanıt veriyor, bu yüzden hiçbir strateji çalışamaz. Ayarlar'dan DNS korumasını aç; çoğu zaman tek başına yeter.</value></data>
+  <data name="Action_OpenDnsSettings" xml:space="preserve"><value>DNS ayarlarını aç</value></data>
   <data name="Error_NothingWorked" xml:space="preserve"><value>Hiçbir strateji bu bağlantıda Discord'u açmadı. Tanı raporu, çalışan bir strateji eklememize yardım eder.</value></data>
   <data name="Error_NotElevated" xml:space="preserve"><value>Paket motoru yönetici izni gerektiriyor.</value></data>
   <data name="Error_Integrity" xml:space="preserve"><value>Motor dosyaları eksik ya da değişmiş. Antivirüs karantinaya almış olabilir. Ferrydpi antivirüsü asla kapatmaz.</value></data>
@@ -109,6 +111,8 @@ Ayrıntılar log'a yazıldı. Ayarlar'dan bir tanı raporu oluşturup GitHub'dak
   <data name="Finder_Outcome_NothingWorked" xml:space="preserve"><value>Hiçbir strateji çalışmadı.</value></data>
   <data name="Finder_Outcome_EngineFailed" xml:space="preserve"><value>Motor çalışamadı. Ana ekrana bak.</value></data>
   <data name="Finder_Outcome_Cancelled" xml:space="preserve"><value>Arama iptal edildi.</value></data>
+  <data name="Finder_Outcome_DnsPoisoned" xml:space="preserve"><value>Ağının DNS'i bu siteleri engelliyor. Önce DNS korumasını aç; o olmadan hiçbir strateji işe yaramaz.</value></data>
+  <data name="Finder_GameSkipped" xml:space="preserve"><value>Oyun modu açık ({0}): oyun kapanana kadar Ferrydpi kapalı kalır, bu yüzden şimdi arama yapmaz.</value></data>
   <data name="Reason_timeout" xml:space="preserve"><value>zaman aşımı</value></data>
   <data name="Reason_reset" xml:space="preserve"><value>bağlantı sıfırlandı</value></data>
   <data name="Reason_tls" xml:space="preserve"><value>TLS hatası</value></data>

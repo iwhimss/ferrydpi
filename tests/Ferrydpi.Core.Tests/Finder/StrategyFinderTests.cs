@@ -106,6 +106,34 @@ public class StrategyFinderTests
         Assert.Equal(EngineState.Stopped, engine.State);
     }
 
+    private sealed class PoisonedDnsProbe : IProbe
+    {
+        public ProbeKind Kind => ProbeKind.Dns;
+
+        public bool AppliesTo(Profile profile) => true;
+
+        public Task<ProbeResult> RunAsync(Profile profile, ProbeContext context, CancellationToken cancellationToken) =>
+            Task.FromResult(new ProbeResult(ProbeKind.Dns, ProbeOutcome.Failed, TimeSpan.Zero, "poisoned"));
+    }
+
+    [Fact]
+    public async Task Poisoned_dns_stops_after_the_baseline_when_asked()
+    {
+        using var dir = new TempDir();
+        var engine = new FakeEngine();
+        var probes = new IProbe[] { new FakeProbe(ProbeKind.Tls, _ => false, engine), new PoisonedDnsProbe() };
+        var finder = new StrategyFinder([engine], Catalog, probes, new StrategyMemory(dir.File("mem.json")));
+
+        var stopped = await finder.FindAsync(Discord, new FinderOptions { Warmup = TimeSpan.Zero, StopOnDnsPoison = true });
+        Assert.Equal(FinderOutcome.DnsPoisoned, stopped.Outcome);
+        Assert.Empty(engine.Started);
+
+        // Without the flag (DNS protection already on, or not available) the search goes on as before.
+        var searched = await finder.FindAsync(Discord, new FinderOptions { Warmup = TimeSpan.Zero });
+        Assert.Equal(FinderOutcome.NothingWorked, searched.Outcome);
+        Assert.True(searched.DnsPoisoned);
+    }
+
     [Fact]
     public async Task No_block_when_baseline_passes()
     {

@@ -232,6 +232,7 @@ public sealed partial class ShellViewModel : ObservableObject
         _pages = [home, profiles, finder, logs, settings, help, about];
         Help = help;
         home.HelpRequested += (_, topic) => OpenHelp(topic);
+        home.OpenDnsSettingsRequested += (_, _) => Navigate(Page.Settings);
         Profiles = profiles;
         home._settingsAction = () => store.Current.GameAction.ToString();
         finder.OpenDnsSettingsRequested += (_, _) => Navigate(Page.Settings);

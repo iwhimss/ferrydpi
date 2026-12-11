@@ -12,7 +12,7 @@ using Ferrydpi.Core.Settings;
 
 namespace Ferrydpi.App.ViewModels;
 
-public enum ErrorAction { None, Retry, Research, RestartElevated, CleanDriver, Report, RestartApp, OpenHelp }
+public enum ErrorAction { None, Retry, Research, RestartElevated, CleanDriver, Report, RestartApp, OpenHelp, OpenDnsSettings }
 
 public sealed partial class HomeViewModel : ObservableObject
 {
@@ -77,6 +77,8 @@ public sealed partial class HomeViewModel : ObservableObject
 
     /// <summary>Error screens link to a help topic; the shell opens the help page there.</summary>
     public event EventHandler<string>? HelpRequested;
+
+    public event EventHandler? OpenDnsSettingsRequested;
 
     private bool _quarantined;
     private bool _quarantineChecked;
@@ -190,6 +192,7 @@ public sealed partial class HomeViewModel : ObservableObject
             case ErrorAction.Report: await _actions.CreateReportAsync(); break;
             case ErrorAction.RestartApp: AppActions.RestartApp(); break;
             case ErrorAction.OpenHelp: HelpRequested?.Invoke(this, "antivirus"); break;
+            case ErrorAction.OpenDnsSettings: OpenDnsSettingsRequested?.Invoke(this, EventArgs.Empty); break;
         }
     }
 
@@ -328,6 +331,7 @@ public sealed partial class HomeViewModel : ObservableObject
     {
         ConnectionProblem.StrategyStale => (Loc.Get("Error_Stale"), ErrorAction.Research),
         ConnectionProblem.NothingWorked => (Loc.Get("Error_NothingWorked"), ErrorAction.Report),
+        ConnectionProblem.DnsPoisoned => (Loc.Get("Error_DnsPoisoned"), ErrorAction.OpenDnsSettings),
         ConnectionProblem.ServiceUnavailable => (Loc.Get("Error_Service"), ErrorAction.RestartApp),
         _ => s.EngineError?.Kind switch
         {

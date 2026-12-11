@@ -69,6 +69,8 @@ Action_RestartElevated	Restart as administrator	Yönetici olarak yeniden başlat
 Action_CleanDriver	Clean driver	Sürücüyü temizle
 Action_Report	Create diagnostic report	Tanı raporu oluştur
 Error_Stale	The saved strategy no longer works on this connection.	Kayıtlı strateji bu bağlantıda artık çalışmıyor.
+Error_DnsPoisoned	Your network's DNS gives wrong answers for Discord, so no strategy can work. Turn on DNS protection in Settings; it is often enough on its own.	Ağının DNS'i Discord için yanlış yanıt veriyor, bu yüzden hiçbir strateji çalışamaz. Ayarlar'dan DNS korumasını aç; çoğu zaman tek başına yeter.
+Action_OpenDnsSettings	Open DNS settings	DNS ayarlarını aç
 Error_NothingWorked	No strategy opened Discord on this connection. A diagnostic report helps us add one that works.	Hiçbir strateji bu bağlantıda Discord'u açmadı. Tanı raporu, çalışan bir strateji eklememize yardım eder.
 Error_NotElevated	The packet engine needs administrator rights.	Paket motoru yönetici izni gerektiriyor.
 Error_Integrity	Engine files are missing or changed. Antivirus software may have quarantined them. Ferrydpi never turns antivirus off.	Motor dosyaları eksik ya da değişmiş. Antivirüs karantinaya almış olabilir. Ferrydpi antivirüsü asla kapatmaz.
@@ -103,6 +105,8 @@ Finder_Outcome_NoBlock	No block on this connection.	Bu bağlantıda engel yok.
 Finder_Outcome_NothingWorked	No strategy worked.	Hiçbir strateji çalışmadı.
 Finder_Outcome_EngineFailed	The engine could not run. See the home screen.	Motor çalışamadı. Ana ekrana bak.
 Finder_Outcome_Cancelled	Search cancelled.	Arama iptal edildi.
+Finder_Outcome_DnsPoisoned	Your network's DNS blocks these sites. Turn on DNS protection first; no strategy can help before that.	Ağının DNS'i bu siteleri engelliyor. Önce DNS korumasını aç; o olmadan hiçbir strateji işe yaramaz.
+Finder_GameSkipped	Game mode is on ({0}): Ferrydpi stays off until the game closes, so it does not search now.	Oyun modu açık ({0}): oyun kapanana kadar Ferrydpi kapalı kalır, bu yüzden şimdi arama yapmaz.
 Reason_timeout	timed out	zaman aşımı
 Reason_reset	connection reset	bağlantı sıfırlandı
 Reason_tls	TLS error	TLS hatası

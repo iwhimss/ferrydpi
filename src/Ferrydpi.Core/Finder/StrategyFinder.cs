@@ -21,6 +21,12 @@ public enum FinderOutcome
 
     NothingWorked,
 
+    /// <summary>
+    /// The system DNS gives block-page answers and DNS protection is off: no strategy can help until DNS is fixed,
+    /// so the search stops after the baseline instead of trying every candidate.
+    /// </summary>
+    DnsPoisoned,
+
     /// <summary>The engine itself could not run (not elevated, integrity, conflict, driver).</summary>
     EngineFailed,
 
@@ -79,6 +85,9 @@ public sealed class FinderOptions
     /// <summary>"Search for a better one": ignore memory, try every candidate, choose the lightest that passes.</summary>
     public bool FullScan { get; init; }
 
+    /// <summary>Stop with <see cref="FinderOutcome.DnsPoisoned"/> when the baseline DNS answer is a block page.</summary>
+    public bool StopOnDnsPoison { get; init; }
+
     /// <summary>
     /// Other enabled profiles with their saved strategies. They keep running next to every candidate (zapret only),
     /// so searching for one service does not cut the others.
@@ -135,6 +144,11 @@ public sealed class StrategyFinder(
             if (baselineTcp.Count > 0 && baselineTcp.All(p => p.Passed))
             {
                 return Done(FinderOutcome.NoBlock, new StrategySet(null, null, voice), baselineTcp);
+            }
+
+            if (options.StopOnDnsPoison && baseline.Any(p => p.Kind == ProbeKind.Dns && p.Reason == "poisoned"))
+            {
+                return Done(FinderOutcome.DnsPoisoned, new StrategySet(null, null, null), baselineTcp);
             }
 
             var plan = options.Engines

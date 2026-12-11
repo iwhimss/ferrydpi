@@ -30,7 +30,9 @@ public class GameCompatTests
     public void Catalog_matches_processes_custom_games_and_boot_drivers()
     {
         Assert.Equal(["FACEIT"], AntiCheatCatalog.Running(["explorer", "FACEITClient"], []).Select(a => a.Name));
-        Assert.Equal(["Riot Vanguard", "BattlEye"], AntiCheatCatalog.Running(["vgc", "BEService"], []).Select(a => a.Name));
+        Assert.Equal(["Riot Vanguard", "BattlEye"], AntiCheatCatalog.Running(["VALORANT-Win64-Shipping", "BEService"], []).Select(a => a.Name));
+        // Vanguard's tray app and service run all the time; only a Riot game means game mode.
+        Assert.Empty(AntiCheatCatalog.Running(["vgtray", "vgc"], []));
         var custom = AntiCheatCatalog.Running(["mygame"], ["C:\\Games\\MyGame.exe"]);
         Assert.Equal(AntiCheatCatalog.CustomId, custom.Single().Id);
         Assert.Equal("mygame", AntiCheatCatalog.NormalizeProcessName("MyGame.EXE"));
@@ -76,7 +78,7 @@ public class GameCompatTests
         var settings = new SettingsStore(dir.File("settings.json"));
         settings.Update(s => s.GameCompatEnabled = false);
         var target = new FakeTarget();
-        using var monitor = new GameCompatMonitor(target, settings, processNames: () => ["vgc"]);
+        using var monitor = new GameCompatMonitor(target, settings, processNames: () => ["valorant-win64-shipping"]);
         await monitor.TickAsync();
         Assert.Empty(target.Calls);
 
@@ -113,7 +115,6 @@ public class GameCompatTests
         Assert.Equal(Ferrydpi.Core.Engines.EngineState.Stopped, rig.Zapret.State);
         Assert.Equal(tcp, c.Saved(c.Primary)!.Tcp!.Id); // the user's strategy is not replaced
 
-        Assert.Null(await c.SearchAsync(fullScan: false)); // no driver while the game runs
         await c.StartAsync();
         Assert.Equal("byedpi", c.Status.Engine);
 
@@ -139,10 +140,31 @@ public class GameCompatTests
 
         await c.EnterGameModeAsync(GameAction.StopEngine, "Riot Vanguard");
         Assert.Equal(ConnectionState.Stopped, c.Status.State);
+        Assert.Null(await c.SearchAsync(fullScan: false)); // nothing runs until the game closes
         await c.StartAsync();
         Assert.Equal(ConnectionState.Stopped, c.Status.State);
         await c.ExitGameModeAsync();
         Assert.Equal(ConnectionState.Connected, c.Status.State);
         Assert.Equal("zapret", c.Status.Engine);
+    }
+
+    [Fact]
+    public async Task Search_in_safe_game_mode_uses_byedpi_only_and_keeps_the_saved_strategy()
+    {
+        using var dir = new TempDir();
+        var tcp = new StrategyCatalog().For("zapret", StrategyProtocol.TcpTls)[0].Id;
+        var json = """{"schemaVersion":1,"selectedStrategies":{"discord":{"engine":"zapret","strategyIds":["TCP"]}}}""".Replace("TCP", tcp);
+        using var rig = ConnectionControllerTests.Make(dir, s => s?.StartsWith("bd-") == true, json, removeDriver: () => true);
+        var c = rig.Controller;
+        await c.EnterGameModeAsync(GameAction.SafeMode, "Riot Vanguard");
+        var zapretStarts = rig.Zapret.Started.Count;
+
+        var result = await c.SearchAsync(fullScan: false);
+
+        Assert.Equal(Ferrydpi.Core.Finder.FinderOutcome.Found, result!.Outcome);
+        Assert.Equal("byedpi", result.Engine);
+        Assert.Equal(zapretStarts, rig.Zapret.Started.Count); // the driver is never loaded
+        Assert.Equal("byedpi", c.Status.Engine);
+        Assert.Equal(tcp, c.Saved(c.Primary)!.Tcp!.Id);
     }
 }
