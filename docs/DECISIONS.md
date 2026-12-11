@@ -113,3 +113,13 @@
 - **Neden:** Tek geliştiricili projede parola girme adımı olmadan güvenli saklama; anahtar repoya ve CI'a girmez.
 - **Alternatifler:** Parolalı anahtar dosyası; CI gizli değişkeninde anahtar (kural dışı: imza CI'da yapılmaz).
 
+## 2026-12-11 — Uygulama yönetici izniyle çalışmaya devam ediyor
+- **Karar:** v0.3 planındaki "servis varken manifest asInvoker" önerisi uygulanmadı; Release manifest `requireAdministrator` kaldı. Her açılıştaki UAC onayını kaldırmak için "Oturum açınca başlat" görevi (en yüksek ayrıcalık) eklendi. Kontrol pipe'ı da yalnızca SYSTEM + Administrators'a açık.
+- **Neden:** UI'ın yöneticisiz çalışması için `%ProgramData%\Ferrydpi` klasörünün standart kullanıcılara yazılabilir olması gerekirdi. SYSTEM olarak çalışan servis aynı klasöre yazdığı için bu, bağlantı noktası (junction) saldırısıyla yetki yükseltmeye kapı açar.
+- **Alternatifler:** Kullanıcı başına ayrı veri klasörü ve yalnızca pipe üzerinden ayar değişikliği (daha büyük bir tasarım; gerekirse sonraki bir sürümde).
+
+## 2026-12-11 — Servis ve kurulum ayrıntıları
+- **Karar:** Servis isteğe bağlıdır, kurulum sırasında değil uygulamadan onayla kurulur; kuruluyken motoru yalnızca servis başlatır ve açılışta yalnızca kayıtlı stratejiyi başlatır (gözetimsiz arama yapmaz). Uygulama ve servis aynı ayar dosyasını `Global\Ferrydpi.Settings` kilidiyle paylaşır. Kurulum Inno Setup 6 ile yapılır; geri yükleme noktası varsayılan kapalıdır ve dosyalar kopyalandıktan sonra, Ferrydpi sisteme dokunmadan önce oluşturulur.
+- **Neden:** Tek sahiplik çakışmayı önler; onaysız sistem değişikliği yapılmaz.
+- **Alternatifler:** MSI/WiX (daha ağır), kurulumda servisi otomatik kurmak (kural dışı).
+

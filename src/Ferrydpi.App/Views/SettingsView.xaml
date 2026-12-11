@@ -140,6 +140,12 @@
           </ItemsControl>
           <Button Style="{StaticResource Button.Danger}" HorizontalAlignment="Left" Content="{loc:Str Settings_Changes_RevertAll}" Command="{Binding RevertAllCommand}"
                   c:Ui.Icon="{StaticResource Icon.Refresh}" Visibility="{Binding HasChanges, Converter={StaticResource Vis}}" />
+          <TextBlock Text="{loc:Str Settings_Repair_Help}" Style="{StaticResource Text.Help}" Margin="0,24,0,8" />
+          <Button Style="{StaticResource Button.Secondary}" HorizontalAlignment="Left" Content="{loc:Str Settings_Repair}" Command="{Binding RepairCommand}" c:Ui.Icon="{StaticResource Icon.Refresh}" />
+          <StackPanel Visibility="{Binding IsPortable, Converter={StaticResource Vis}}">
+            <TextBlock Text="{loc:Str Settings_Cleanup_Help}" Style="{StaticResource Text.Help}" Margin="0,24,0,8" />
+            <Button Style="{StaticResource Button.Danger}" HorizontalAlignment="Left" Content="{loc:Str Settings_Cleanup}" Command="{Binding CleanupSystemCommand}" c:Ui.Icon="{StaticResource Icon.Trash}" />
+          </StackPanel>
           <TextBlock Text="{loc:Str Settings_Driver_Help}" Style="{StaticResource Text.Help}" Margin="0,24,0,8" />
           <Button Style="{StaticResource Button.Danger}" HorizontalAlignment="Left" Content="{loc:Str Settings_Driver}" Command="{Binding CleanDriverCommand}" c:Ui.Icon="{StaticResource Icon.Trash}" />
           <TextBlock Text="{loc:Str Settings_Data_Help}" Style="{StaticResource Text.Help}" Margin="0,24,0,0" />

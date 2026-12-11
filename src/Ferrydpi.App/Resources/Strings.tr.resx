@@ -263,4 +263,32 @@ Ayrıntılar log'a yazıldı. Ayarlar'dan bir tanı raporu oluşturup GitHub'dak
   <data name="Logon_Failed_Body" xml:space="preserve"><value>Yarım kalan bir şey yok. Ayrıntılar loglarda.</value></data>
   <data name="Error_Service" xml:space="preserve"><value>Ferrydpi arka plan servisi yanıt vermiyor.</value></data>
   <data name="Action_RestartApp" xml:space="preserve"><value>Ferrydpi'yi yeniden aç</value></data>
+  <data name="Maint_Repair_Title" xml:space="preserve"><value>Ferrydpi onarım</value></data>
+  <data name="Maint_Repair_Done" xml:space="preserve"><value>Ferrydpi bu bilgisayarı denetledi. Şu an her şey yolunda.</value></data>
+  <data name="Maint_Repair_Problems" xml:space="preserve"><value>Ferrydpi bu bilgisayarı denetledi. Bazı şeyler ilgini gerektiriyor:</value></data>
+  <data name="Maint_AllGood" xml:space="preserve"><value>Düzeltilecek bir şey yoktu.</value></data>
+  <data name="Maint_EngineStopped" xml:space="preserve"><value>Artakalan bir motor süreci durduruldu ({0}).</value></data>
+  <data name="Maint_EngineStopFailed" xml:space="preserve"><value>Bir motor süreci durdurulamadı ({0}). Windows'u yeniden başlat.</value></data>
+  <data name="Maint_Interrupted" xml:space="preserve"><value>Yarıda kalmış bir değişiklik geri alındı ({0}).</value></data>
+  <data name="Maint_Pruned" xml:space="preserve"><value>Artık var olmayan {0} değişiklik kaydı silindi.</value></data>
+  <data name="Maint_ServiceRemoved" xml:space="preserve"><value>Arka plan servisi kaldırıldı.</value></data>
+  <data name="Maint_TaskRemoved" xml:space="preserve"><value>Oturum açılışı görevi kaldırıldı.</value></data>
+  <data name="Maint_Reverted" xml:space="preserve"><value>Bir değişiklik geri alındı ({0}).</value></data>
+  <data name="Maint_RevertFailed" xml:space="preserve"><value>Bir değişiklik geri alınamadı ({0}). Windows'u yeniden başlatıp onarımı tekrar çalıştır.</value></data>
+  <data name="Maint_EngineDamaged" xml:space="preserve"><value>{0} motor dosyaları bozuk. Geri getirmek için Ferrydpi kurulumunu yeniden çalıştır.</value></data>
+  <data name="Maint_EngineQuarantined" xml:space="preserve"><value>{0} motor dosyaları eksik; büyük olasılıkla bir antivirüs kaldırdı. Ferrydpi antivirüs ayarlarını değiştirmez; yardım sayfasına bak.</value></data>
+  <data name="Maint_DriverInUse" xml:space="preserve"><value>WinDivert sürücüsünü başka bir program kullanıyor ({0}); dokunulmadı.</value></data>
+  <data name="Maint_DriverRemoved" xml:space="preserve"><value>Kullanılmayan WinDivert sürücüsü kaldırıldı.</value></data>
+  <data name="Maint_DriverRemoveFailed" xml:space="preserve"><value>WinDivert sürücüsü kaldırılamadı. Windows'u yeniden başlatıp tekrar dene.</value></data>
+  <data name="Maint_RestorePointCreated" xml:space="preserve"><value>Bir geri yükleme noktası oluşturuldu.</value></data>
+  <data name="Maint_RestorePointSkipped" xml:space="preserve"><value>Geri yükleme noktası oluşturulmadı (Sistem Koruması kapalı olabilir).</value></data>
+  <data name="Settings_Repair" xml:space="preserve"><value>Onar ve temizle</value></data>
+  <data name="Settings_Repair_Help" xml:space="preserve"><value>Artakalan motor süreçlerini durdurur, yarım kalmış değişiklikleri geri alır, motor dosyalarını denetler ve kullanılmayan sürücüyü kaldırır.</value></data>
+  <data name="Settings_Cleanup" xml:space="preserve"><value>Ferrydpi'yi sistemden temizle</value></data>
+  <data name="Settings_Cleanup_Help" xml:space="preserve"><value>Taşınabilir sürüm: Ferrydpi'nin değiştirdiği her şeyi (servis, oturum açılışı görevi, sürücü) geri alır. Ardından klasörü silebilirsin.</value></data>
+  <data name="Maint_Repair_Body" xml:space="preserve"><value>Ferrydpi bu bilgisayarı denetleyip düzeltebildiklerini düzeltecek. Ferrydpi dışındaki programlara dokunulmaz.</value></data>
+  <data name="Maint_Repair_Confirm" xml:space="preserve"><value>Onar</value></data>
+  <data name="Maint_Cleanup_Title" xml:space="preserve"><value>Ferrydpi sistemden temizlensin mi?</value></data>
+  <data name="Maint_Cleanup_Body" xml:space="preserve"><value>Bağlantı durur ve Ferrydpi'nin Windows'ta yaptığı her değişiklik geri alınır. Veri klasöründeki ayarların kalır.</value></data>
+  <data name="Maint_Cleanup_Confirm" xml:space="preserve"><value>Temizle</value></data>
 </root>

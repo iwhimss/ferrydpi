@@ -88,6 +88,7 @@ public static class CoreServices
             sp.GetRequiredService<WinDivertService>().Overall,
             sp.GetRequiredService<ILogger<StartupRecovery>>()));
         services.AddSingleton(sp => new DiagnosticReportBuilder(sp.GetRequiredService<AppPaths>().LogsDirectory, sp.GetRequiredService<LogMasker>()));
+        services.AddSingleton<Maintenance.SystemMaintenance>();
         return services;
     }
 }

@@ -257,3 +257,31 @@ Logon_Failed_Title	Sign-in start could not be changed	Oturum açılışında ba�
 Logon_Failed_Body	Nothing was left half-done. Details are in the logs.	Yarım kalan bir şey yok. Ayrıntılar loglarda.
 Error_Service	The Ferrydpi background service is not responding.	Ferrydpi arka plan servisi yanıt vermiyor.
 Action_RestartApp	Restart Ferrydpi	Ferrydpi'yi yeniden aç
+Maint_Repair_Title	Ferrydpi repair	Ferrydpi onarım
+Maint_Repair_Done	Ferrydpi checked this computer. Everything is in order now.	Ferrydpi bu bilgisayarı denetledi. Şu an her şey yolunda.
+Maint_Repair_Problems	Ferrydpi checked this computer. Some things need your attention:	Ferrydpi bu bilgisayarı denetledi. Bazı şeyler ilgini gerektiriyor:
+Maint_AllGood	Nothing needed fixing.	Düzeltilecek bir şey yoktu.
+Maint_EngineStopped	Stopped a leftover engine process ({0}).	Artakalan bir motor süreci durduruldu ({0}).
+Maint_EngineStopFailed	Could not stop an engine process ({0}). Restart Windows.	Bir motor süreci durdurulamadı ({0}). Windows'u yeniden başlat.
+Maint_Interrupted	Undid a change that was cut off half-way ({0}).	Yarıda kalmış bir değişiklik geri alındı ({0}).
+Maint_Pruned	Removed {0} record(s) of changes that no longer exist.	Artık var olmayan {0} değişiklik kaydı silindi.
+Maint_ServiceRemoved	Removed the background service.	Arka plan servisi kaldırıldı.
+Maint_TaskRemoved	Removed the sign-in task.	Oturum açılışı görevi kaldırıldı.
+Maint_Reverted	Undid a change ({0}).	Bir değişiklik geri alındı ({0}).
+Maint_RevertFailed	Could not undo a change ({0}). Restart Windows and run repair again.	Bir değişiklik geri alınamadı ({0}). Windows'u yeniden başlatıp onarımı tekrar çalıştır.
+Maint_EngineDamaged	The {0} engine files are damaged. Run the Ferrydpi installer again to restore them.	{0} motor dosyaları bozuk. Geri getirmek için Ferrydpi kurulumunu yeniden çalıştır.
+Maint_EngineQuarantined	The {0} engine files are missing, probably removed by an antivirus. Ferrydpi does not change antivirus settings; see the help page.	{0} motor dosyaları eksik; büyük olasılıkla bir antivirüs kaldırdı. Ferrydpi antivirüs ayarlarını değiştirmez; yardım sayfasına bak.
+Maint_DriverInUse	The WinDivert driver is in use by another program ({0}) and was left alone.	WinDivert sürücüsünü başka bir program kullanıyor ({0}); dokunulmadı.
+Maint_DriverRemoved	Removed the unused WinDivert driver.	Kullanılmayan WinDivert sürücüsü kaldırıldı.
+Maint_DriverRemoveFailed	Could not remove the WinDivert driver. Restart Windows and try again.	WinDivert sürücüsü kaldırılamadı. Windows'u yeniden başlatıp tekrar dene.
+Maint_RestorePointCreated	Created a restore point.	Bir geri yükleme noktası oluşturuldu.
+Maint_RestorePointSkipped	No restore point was created (System Protection may be off).	Geri yükleme noktası oluşturulmadı (Sistem Koruması kapalı olabilir).
+Settings_Repair	Repair and clean	Onar ve temizle
+Settings_Repair_Help	Stops leftover engine processes, undoes half-finished changes, checks the engine files and removes an unused driver.	Artakalan motor süreçlerini durdurur, yarım kalmış değişiklikleri geri alır, motor dosyalarını denetler ve kullanılmayan sürücüyü kaldırır.
+Settings_Cleanup	Remove Ferrydpi from Windows	Ferrydpi'yi sistemden temizle
+Settings_Cleanup_Help	Portable version: undoes everything Ferrydpi changed (service, sign-in task, driver). Delete the folder afterwards.	Taşınabilir sürüm: Ferrydpi'nin değiştirdiği her şeyi (servis, oturum açılışı görevi, sürücü) geri alır. Ardından klasörü silebilirsin.
+Maint_Repair_Body	Ferrydpi will check this computer and fix what it can. Programs other than Ferrydpi are not touched.	Ferrydpi bu bilgisayarı denetleyip düzeltebildiklerini düzeltecek. Ferrydpi dışındaki programlara dokunulmaz.
+Maint_Repair_Confirm	Repair	Onar
+Maint_Cleanup_Title	Remove Ferrydpi from Windows?	Ferrydpi sistemden temizlensin mi?
+Maint_Cleanup_Body	The connection stops and every change Ferrydpi made to Windows is undone. Your settings in the data folder stay.	Bağlantı durur ve Ferrydpi'nin Windows'ta yaptığı her değişiklik geri alınır. Veri klasöründeki ayarların kalır.
+Maint_Cleanup_Confirm	Remove	Temizle

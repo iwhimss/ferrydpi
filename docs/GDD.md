@@ -35,9 +35,9 @@ Türkiye'de erişim engeli olan Discord'u (mesaj + ses) ve diğer engelli sitele
 | Tanı raporu | Windows sürümü, operatör, strateji, test sonuçları ve son loglar tek zip'te; kişisel bilgiler maskelenir | Orta | Bitti | v0.1.0 |
 | ByeDPI modu | Sürücüsüz güvenli mod; zapret çalışmazsa geçiş; strateji bulucu iki motoru da test eder | Yüksek | Bitti | v0.2.0 |
 | Uzak strateji listesi | Strateji listesi repodaki JSON'dan, uygulamadan bağımsız ve Ed25519 imzalı güncellenir | Yüksek | Bitti | v0.2.0 |
-| Tam kaldırma + geri dönüş | Değişiklik defteri; kaldırıcı her şeyi geri yükler; "Onar / temizle"; Inno Setup kurulum | Yüksek | Planlandı | v0.3.0 |
-| Servis olarak kurulum | İsteğe bağlı, Windows açılışında otomatik başlayan servis (+ zamanlanmış görev seçeneği) | Orta | Planlandı | v0.3.0 |
-| Sistem geri yükleme noktası | İlk kurulumda isteğe bağlı geri yükleme noktası | Düşük | Planlandı | v0.3.0 |
+| Tam kaldırma + geri dönüş | Değişiklik defteri; kaldırıcı her şeyi geri yükler; "Onar / temizle"; Inno Setup kurulum | Yüksek | Bitti | v0.3.0 |
+| Servis olarak kurulum | İsteğe bağlı, Windows açılışında otomatik başlayan servis (+ zamanlanmış görev seçeneği) | Orta | Bitti | v0.3.0 |
+| Sistem geri yükleme noktası | İlk kurulumda isteğe bağlı geri yükleme noktası | Düşük | Bitti | v0.3.0 |
 | Otomatik güncelleme | GitHub Releases kontrolü, onay, indirme, imza/hash doğrulama, kurulum | Yüksek | Planlandı | v0.4.0 |
 | Çoklu profil arayüzü | Discord, Roblox ve kullanıcı tanımlı alan adı listeleri; profil başına strateji | Orta | Planlandı | v0.5.0 |
 | DNS koruması (DoH) | DNS zehirlemesine karşı DoH; eski ayarlar yedeklenir, kaldırmada geri yüklenir | Orta | Planlandı | v0.6.0 |

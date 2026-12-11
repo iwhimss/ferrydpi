@@ -1,6 +1,7 @@
 name: Release
 
-# Builds the portable zip for a version tag and attaches it to a DRAFT pre-release.
+# Builds the portable zip and the installer (Inno Setup 6 is preinstalled on windows runners)
+# for a version tag and attaches them to a DRAFT pre-release.
 # Publishing the release stays a manual step.
 on:
   push:
@@ -35,5 +36,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $zip = Get-ChildItem artifacts/release/*.zip | Select-Object -First 1
-          gh release create "${{ github.ref_name }}" $zip.FullName "$($zip.FullName).sha256" `
+          $setup = Get-ChildItem artifacts/release/*-setup.exe | Select-Object -First 1
+          gh release create "${{ github.ref_name }}" $zip.FullName "$($zip.FullName).sha256" $setup.FullName "$($setup.FullName).sha256" `
             --draft --prerelease --title "Ferrydpi ${{ github.ref_name }}" --notes-file .github/RELEASE_TEMPLATE.md

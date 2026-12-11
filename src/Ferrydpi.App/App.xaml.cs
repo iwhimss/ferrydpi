@@ -17,6 +17,7 @@ namespace Ferrydpi.App;
 public partial class App : Application
 {
     private SingleInstance? _singleInstance;
+    private string? _maintenance;
     private IHost? _host;
     private Microsoft.Extensions.Logging.ILogger? _logger;
 
@@ -26,12 +27,17 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
-        _singleInstance = SingleInstance.Acquire(e.Args.Contains(SingleInstance.RestartedArgument) ? TimeSpan.FromSeconds(15) : null);
-        if (!_singleInstance.IsFirstInstance)
+        // Maintenance modes (installer, Start menu) run without a window and without the single-instance rule.
+        var maintenance = _maintenance = MaintenanceCli.Parse(e.Args);
+        if (maintenance is null)
         {
-            _singleInstance.SignalFirstInstance();
-            Shutdown(0);
-            return;
+            _singleInstance = SingleInstance.Acquire(e.Args.Contains(SingleInstance.RestartedArgument) ? TimeSpan.FromSeconds(15) : null);
+            if (!_singleInstance.IsFirstInstance)
+            {
+                _singleInstance.SignalFirstInstance();
+                Shutdown(0);
+                return;
+            }
         }
 
         var paths = AppPaths.ForCurrentProcess();
@@ -46,7 +52,7 @@ public partial class App : Application
 
         // Service installed: it owns the engine and the UI talks to it over the control pipe.
         var bootLogger = new Serilog.Extensions.Logging.SerilogLoggerFactory(Log.Logger).CreateLogger("Ferrydpi.App.EngineHost");
-        var remote = EngineHostSelector.TryServiceAsync(paths, bootLogger).GetAwaiter().GetResult();
+        var remote = maintenance is null ? EngineHostSelector.TryServiceAsync(paths, bootLogger).GetAwaiter().GetResult() : null;
 
         _host = Host.CreateDefaultBuilder(e.Args)
             .UseSerilog(dispose: true)
@@ -74,15 +80,21 @@ public partial class App : Application
             Core.Platform.Elevation.IsElevated,
             remote is null ? "local" : "service");
 
+        if (maintenance is not null)
+        {
+            Shutdown(MaintenanceCli.Run(maintenance, Services));
+            return;
+        }
+
         _host.Start();
-        Composition.Start(this, Services, _singleInstance, e.Args);
+        Composition.Start(this, Services, _singleInstance!, e.Args);
     }
 
     protected override void OnExit(ExitEventArgs e)
     {
         try
         {
-            Composition.Stop(Services);
+            if (_maintenance is null && _host is not null) Composition.Stop(Services);
             _logger?.LogInformation("Ferrydpi exiting with code {Code}", e.ApplicationExitCode);
             _host?.StopAsync(TimeSpan.FromSeconds(5)).GetAwaiter().GetResult();
             _host?.Dispose();

@@ -263,4 +263,32 @@ The details were written to the log. You can create a diagnostic report from Set
   <data name="Logon_Failed_Body" xml:space="preserve"><value>Nothing was left half-done. Details are in the logs.</value></data>
   <data name="Error_Service" xml:space="preserve"><value>The Ferrydpi background service is not responding.</value></data>
   <data name="Action_RestartApp" xml:space="preserve"><value>Restart Ferrydpi</value></data>
+  <data name="Maint_Repair_Title" xml:space="preserve"><value>Ferrydpi repair</value></data>
+  <data name="Maint_Repair_Done" xml:space="preserve"><value>Ferrydpi checked this computer. Everything is in order now.</value></data>
+  <data name="Maint_Repair_Problems" xml:space="preserve"><value>Ferrydpi checked this computer. Some things need your attention:</value></data>
+  <data name="Maint_AllGood" xml:space="preserve"><value>Nothing needed fixing.</value></data>
+  <data name="Maint_EngineStopped" xml:space="preserve"><value>Stopped a leftover engine process ({0}).</value></data>
+  <data name="Maint_EngineStopFailed" xml:space="preserve"><value>Could not stop an engine process ({0}). Restart Windows.</value></data>
+  <data name="Maint_Interrupted" xml:space="preserve"><value>Undid a change that was cut off half-way ({0}).</value></data>
+  <data name="Maint_Pruned" xml:space="preserve"><value>Removed {0} record(s) of changes that no longer exist.</value></data>
+  <data name="Maint_ServiceRemoved" xml:space="preserve"><value>Removed the background service.</value></data>
+  <data name="Maint_TaskRemoved" xml:space="preserve"><value>Removed the sign-in task.</value></data>
+  <data name="Maint_Reverted" xml:space="preserve"><value>Undid a change ({0}).</value></data>
+  <data name="Maint_RevertFailed" xml:space="preserve"><value>Could not undo a change ({0}). Restart Windows and run repair again.</value></data>
+  <data name="Maint_EngineDamaged" xml:space="preserve"><value>The {0} engine files are damaged. Run the Ferrydpi installer again to restore them.</value></data>
+  <data name="Maint_EngineQuarantined" xml:space="preserve"><value>The {0} engine files are missing, probably removed by an antivirus. Ferrydpi does not change antivirus settings; see the help page.</value></data>
+  <data name="Maint_DriverInUse" xml:space="preserve"><value>The WinDivert driver is in use by another program ({0}) and was left alone.</value></data>
+  <data name="Maint_DriverRemoved" xml:space="preserve"><value>Removed the unused WinDivert driver.</value></data>
+  <data name="Maint_DriverRemoveFailed" xml:space="preserve"><value>Could not remove the WinDivert driver. Restart Windows and try again.</value></data>
+  <data name="Maint_RestorePointCreated" xml:space="preserve"><value>Created a restore point.</value></data>
+  <data name="Maint_RestorePointSkipped" xml:space="preserve"><value>No restore point was created (System Protection may be off).</value></data>
+  <data name="Settings_Repair" xml:space="preserve"><value>Repair and clean</value></data>
+  <data name="Settings_Repair_Help" xml:space="preserve"><value>Stops leftover engine processes, undoes half-finished changes, checks the engine files and removes an unused driver.</value></data>
+  <data name="Settings_Cleanup" xml:space="preserve"><value>Remove Ferrydpi from Windows</value></data>
+  <data name="Settings_Cleanup_Help" xml:space="preserve"><value>Portable version: undoes everything Ferrydpi changed (service, sign-in task, driver). Delete the folder afterwards.</value></data>
+  <data name="Maint_Repair_Body" xml:space="preserve"><value>Ferrydpi will check this computer and fix what it can. Programs other than Ferrydpi are not touched.</value></data>
+  <data name="Maint_Repair_Confirm" xml:space="preserve"><value>Repair</value></data>
+  <data name="Maint_Cleanup_Title" xml:space="preserve"><value>Remove Ferrydpi from Windows?</value></data>
+  <data name="Maint_Cleanup_Body" xml:space="preserve"><value>The connection stops and every change Ferrydpi made to Windows is undone. Your settings in the data folder stay.</value></data>
+  <data name="Maint_Cleanup_Confirm" xml:space="preserve"><value>Remove</value></data>
 </root>

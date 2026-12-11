@@ -4,6 +4,21 @@ Bu projedeki önemli değişiklikler burada tutulur. Sürüm numaraları SemVer 
 
 ## [Yayınlanmadı]
 
+## [v0.3.0] — 2026-12-11
+Kurulum dosyası, tam kaldırma ve isteğe bağlı arka plan servisi.
+
+### Eklendi
+- Inno Setup kurulum dosyası: Program Files, Başlat menüsü, TR/EN, lisans ve antivirüs bilgi sayfası, isteğe bağlı geri yükleme noktası; yükseltmede servisi durdurup yeniden başlatır.
+- Kaldırıcı: servisi, oturum açılışı görevini ve kullanılmayan WinDivert sürücüsünü kaldırır, değişiklik defterini geri oynatır; ayarları silmek isteğe bağlı.
+- Değişiklik defteri: Ferrydpi'nin Windows'ta yaptığı her değişiklik önce kaydedilir; Ayarlar'da liste ve "Tüm değişiklikleri geri al"; yarıda kalan işlem bir sonraki açılışta geri alınır.
+- İsteğe bağlı Windows servisi (`FerrydpiService`): Windows açılınca kayıtlı stratejiyle bağlanır; UI yalnızca SYSTEM/Yöneticilerin erişebildiği, iki yönlü doğrulanan bir pipe ile konuşur.
+- "Oturum açınca Ferrydpi'yi başlat" (Görev Zamanlayıcı; UAC sormaz).
+- "Onar ve temizle" (Başlat menüsü ve Ayarlar) ve taşınabilir sürüm için "Ferrydpi'yi sistemden temizle".
+
+### Değişti
+- Ayarlar dosyası uygulama ve servis arasında makine genelinde kilitle paylaşılır.
+- Uygulama kendini yeniden başlatırken eski örneğin kapanmasını bekler.
+
 ## [v0.2.0] — 2026-12-11
 Güvenli mod (ByeDPI) ve imzalı, uzaktan güncellenen strateji listesi.
 

@@ -1,6 +1,6 @@
 # v0.3.0 — Kurulum, tam kaldırma ve servis
 
-**Durum:** Uygulanıyor
+**Durum:** Test bekliyor
 **Başlangıç:** 2026-12-11
 **GDD'den seçilen sistem(ler):** Tam kaldırma + geri dönüş, Servis olarak kurulum, Sistem geri yükleme noktası
 
@@ -11,10 +11,10 @@ Ferrydpi'nin sistemde yaptığı her değişiklik kayıt altına alınır ve ger
 ### Yeni özellikler
 - [x] Sürüm bilgisini güncelle (0.3.0).
 - [x] Değişiklik defteri: sistemde yapılan her değişikliğin kaydı ve geri alma (faz 1)
-- [ ] Windows servisi + UI ile güvenli IPC + açılışta otomatik başlatma (faz 2)
-- [ ] Inno Setup kurulum, kaldırıcı, Onar / temizle, isteğe bağlı geri yükleme noktası (faz 3)
+- [x] Windows servisi + UI ile güvenli IPC + açılışta otomatik başlatma (faz 2)
+- [x] Inno Setup kurulum, kaldırıcı, Onar / temizle, isteğe bağlı geri yükleme noktası (faz 3)
 ### Sorunlar
-- [ ] v0.2 beta geri bildirimleri
+- [ ] v0.2 beta geri bildirimleri (henüz yok)
 ### Stil değişiklikleri
 - [ ] —
 
@@ -23,7 +23,7 @@ Ferrydpi'nin sistemde yaptığı her değişiklik kayıt altına alınır ve ger
 |---|-----|-------|-------|
 | 1 | Değişiklik defteri ve geri alma | Bitti | `faz-01.md` |
 | 2 | Windows servisi ve IPC | Bitti | `faz-02.md` |
-| 3 | Kurulum, kaldırıcı, onarım, sürüm sonu | Devam ediyor | `faz-03.md` |
+| 3 | Kurulum, kaldırıcı, onarım, sürüm sonu | Bitti | `faz-03.md` |
 
 ## Açık sorular
 > 2026-12-11: Kullanıcı açık soruları önerilerle çözmeye onay verdi: servis kuruluyken manifest `asInvoker` olacak (gerekince yönetici olarak yeniden başlatma), servis istemeyene zamanlanmış görev seçeneği de sunulacak.

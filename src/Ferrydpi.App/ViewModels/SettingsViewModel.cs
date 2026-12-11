@@ -150,6 +150,14 @@ public sealed partial class SettingsViewModel : ObservableObject
         OnPropertyChanged(property);
     }
 
+    public bool IsPortable => _actions.IsPortable;
+
+    [RelayCommand]
+    private Task Repair() => _actions.RepairAsync();
+
+    [RelayCommand]
+    private Task CleanupSystem() => _actions.CleanupSystemAsync();
+
     [RelayCommand]
     private Task RevertAll() => _actions.RevertAllChangesAsync();
 

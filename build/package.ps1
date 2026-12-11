@@ -10,6 +10,7 @@
     4. engines/ is verified again against deps.lock.json inside the publish folder
     5. portable.flag, LICENSE, THIRD_PARTY_NOTICES.md, SHA256SUMS.txt (every file in the package)
     6. artifacts/release/Ferrydpi-<version>-win-x64-portable.zip and its .sha256
+    7. artifacts/release/Ferrydpi-<version>-win-x64-setup.exe (Inno Setup 6) and its .sha256
 
 .PARAMETER AllowMissingEngines
   Development only: package without engines (the app then shows the "engine files missing" error).
@@ -23,7 +24,8 @@
 param(
     [switch]$AllowMissingEngines,
     [switch]$ReadyToRun,
-    [switch]$SkipTests
+    [switch]$SkipTests,
+    [switch]$SkipInstaller
 )
 
 $ErrorActionPreference = 'Stop'
@@ -95,3 +97,26 @@ Set-Content -LiteralPath "$zip.sha256" -Value "$zipHash  $name.zip" -Encoding as
 $sizeMb = [math]::Round((Get-Item $zip).Length / 1MB, 1)
 Write-Host "Package: $zip ($sizeMb MB)"
 Write-Host "SHA256:  $zipHash"
+
+# 7. Installer (Inno Setup 6). Built from the same folder; portable.flag and the checksum list are excluded.
+if (-not $SkipInstaller) {
+    $iscc = @(
+        (Get-Command iscc.exe -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source),
+        "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+        "$env:ProgramFiles\Inno Setup 6\ISCC.exe",
+        "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe"
+    ) | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -First 1
+    if (-not $iscc) { throw 'Inno Setup 6 (ISCC.exe) not found; install it or pass -SkipInstaller' }
+    $suffix = $(if ($AllowMissingEngines) { '-noengines' } else { '' })
+    & $iscc /Q "/DAppVersion=$version" "/DSourceDir=$stage" (Join-Path $root 'installer/Ferrydpi.iss')
+    if ($LASTEXITCODE -ne 0) { throw 'Installer build failed' }
+    $setup = Join-Path $release "Ferrydpi-$version-win-x64-setup.exe"
+    if ($suffix) {
+        $renamed = Join-Path $release "Ferrydpi-$version-win-x64-setup$suffix.exe"
+        Move-Item -Force $setup $renamed
+        $setup = $renamed
+    }
+    $setupHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $setup).Hash.ToLowerInvariant()
+    Set-Content -LiteralPath "$setup.sha256" -Value "$setupHash  $(Split-Path -Leaf $setup)" -Encoding ascii -NoNewline
+    Write-Host "Installer: $setup ($([math]::Round((Get-Item $setup).Length / 1MB, 1)) MB)"
+}

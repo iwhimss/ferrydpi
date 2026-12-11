@@ -32,6 +32,7 @@ public sealed class AppActions(
     StrategyCatalog catalog,
     DiscordLauncher discord,
     ChangeLedger ledger,
+    Ferrydpi.Core.Maintenance.SystemMaintenance maintenance,
     ConflictDetector conflicts,
     AsnResolver asn,
     SettingsStore settings,
@@ -176,6 +177,44 @@ public sealed class AppActions(
         if (Environment.ProcessPath is not { } exe) return;
         Process.Start(new ProcessStartInfo(exe) { UseShellExecute = false, ArgumentList = { SingleInstance.RestartedArgument } });
         Application.Current.Shutdown(0);
+    }
+
+    public bool IsPortable => paths.IsPortable;
+
+    /// <summary>"Repair / clean" from inside the app (the installed version also has a Start menu entry).</summary>
+    public Task RepairAsync() => RunMaintenanceAsync(repair: true);
+
+    /// <summary>Portable version: undo everything Ferrydpi did to Windows, like the uninstaller does.</summary>
+    public Task CleanupSystemAsync() => RunMaintenanceAsync(repair: false);
+
+    private async Task RunMaintenanceAsync(bool repair)
+    {
+        var key = repair ? "Maint_Repair" : "Maint_Cleanup";
+        var ok = await dialogs.ShowAsync(new DialogRequest
+        {
+            Title = Loc.Get(key + "_Title"),
+            Body = Loc.Get(key + "_Body"),
+            ConfirmText = Loc.Get(key + "_Confirm"),
+            CancelText = Loc.Get("Common_Cancel"),
+            IsDanger = !repair,
+        });
+        if (!ok) return;
+        if (!Elevation.IsElevated)
+        {
+            await RestartElevatedAsync();
+            return;
+        }
+
+        if (!repair) await controller.StopAsync();
+        var report = await Task.Run(() => repair ? maintenance.RepairAsync() : maintenance.UninstallCleanupAsync());
+        ledger.Prune();
+        await dialogs.ShowAsync(new DialogRequest
+        {
+            Title = Loc.Get(key + "_Title"),
+            Body = Loc.Get(report.HasProblems ? "Maint_Repair_Problems" : "Maint_Repair_Done"),
+            Items = report.Items.Select(i => i.Detail is null ? Loc.Get("Maint_" + i.Code) : Loc.Format("Maint_" + i.Code, i.Detail)).ToList(),
+            ConfirmText = Loc.Get("Common_Ok"),
+        });
     }
 
     /// <summary>User-facing text of a ledger entry.</summary>

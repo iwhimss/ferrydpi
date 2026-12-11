@@ -1,0 +1,10 @@
+﻿About antivirus warnings
+
+Ferrydpi uses zapret (winws) and the WinDivert network driver to open blocked connections. Because these tools capture and modify network packets, some antivirus programs (including Windows Defender) may flag them heuristically as "suspicious" or "Trojan". This is a common false alarm for open-source DPI bypass tools.
+
+Ferrydpi:
+- never turns off Windows Defender or any other security setting, and never adds exclusions;
+- takes engine files only from official releases and checks them with SHA-256 on every start;
+- records every change it makes to Windows and undoes all of them when uninstalled.
+
+If your antivirus quarantines the engine files, the normal mode will not run and the app will tell you. What to do is your decision. The driver-free "safe mode" (ByeDPI) still works in that case.

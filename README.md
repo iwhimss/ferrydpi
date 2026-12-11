@@ -17,25 +17,29 @@ Ferrydpi bir DPI motoru yazmaz. Olgun ve test edilmiş motorları ([zapret](http
 - **Telemetri yok.** Her dış istek (güncelleme kontrolü, operatör algılama) Ayarlar'dan kapatılabilir.
 
 ## Kullanım
-1. Releases sayfasından `Ferrydpi-X.Y.Z-win-x64-portable.zip` dosyasını indir ve bir klasöre çıkar.
-2. `Ferrydpi.exe` dosyasını çalıştır (yönetici izni ister).
+1. Releases sayfasından `Ferrydpi-X.Y.Z-win-x64-setup.exe` kurulum dosyasını indirip kur. Kurmadan kullanmak istersen `...-portable.zip` dosyasını bir klasöre çıkar.
+2. Ferrydpi'yi Başlat menüsünden ya da `Ferrydpi.exe` ile aç (yönetici izni ister). Her açılışta izin istemesin diye Ayarlar → Başlangıç → "Oturum açınca Ferrydpi'yi başlat" seçeneğini açabilirsin.
 3. **Başlat**'a bas. İlk seferde Ferrydpi senin bağlantında çalışan stratejiyi arar (birkaç dakika sürebilir) ve kaydeder; sonraki açılışlarda birkaç saniyede bağlanır.
 4. Ses için Discord'da bir sesli kanala gir ve Ferrydpi'nin "Ses çalışıyor mu?" sorusunu yanıtla.
 
-Pencereyi kapatınca Ferrydpi tepside çalışmaya devam eder; tamamen çıkmak için tepsi ikonuna sağ tıklayıp **Çıkış**'ı seç. Ayarlar ve loglar zip'in çıktığı klasördeki `data/` altında tutulur; klasörü silmek uygulamayı tamamen kaldırır (önce Ayarlar → Sürücüyü temizle).
+Pencereyi kapatınca Ferrydpi tepside çalışmaya devam eder; tamamen çıkmak için tepsi ikonuna sağ tıklayıp **Çıkış**'ı seç. Kurulu sürümde ayarlar ve loglar `C:\ProgramData\Ferrydpi` altındadır; Windows'un "Uygulamalar" ekranından kaldırmak Ferrydpi'nin yaptığı her değişikliği geri alır. Taşınabilir sürümde veriler `data/` klasöründedir; klasörü silmeden önce Ayarlar → "Ferrydpi'yi sistemden temizle".
+
+Windows açılınca (oturum açmadan da) bağlanmak için kurulu sürümde Ayarlar → Başlangıç → "Windows açılınca bağlan (servis)".
 
 ## Derleme
 ```powershell
 ./build/fetch-deps.ps1      # motorlar ve fontlar, hash doğrulamalı
 dotnet build Ferrydpi.sln
 dotnet test Ferrydpi.sln
-./build/package.ps1         # taşınabilir zip: artifacts/release/
+./build/package.ps1         # taşınabilir zip + kurulum dosyası (Inno Setup 6 gerekir): artifacts/release/
 ```
 
-## Şu anki kapsam (v0.2)
+## Şu anki kapsam (v0.3)
+Kurulum dosyası ve tam kaldırıcı, isteğe bağlı arka plan servisi, oturum açılışında başlatma, değişiklik defteri, "Onar ve temizle".
+
 zapret motoru ve sürücüsüz güvenli mod (ByeDPI), Discord profili, iki motoru da deneyen strateji bulucu, Başlat/Durdur, güvenli modda "Discord'u aç", imzalı ve uzaktan güncellenen strateji listesi, log ekranı, Türkçe + İngilizce arayüz, sistem tepsisi, "Sürücüyü temizle", tanı raporu ve operatör algılama.
 
-Sonraki sürümler: servis kurulumu, tam kaldırıcı, otomatik güncelleme, çoklu profil, DoH, oyun uyumluluk modu. Ayrıntılı yol haritası: [docs/GDD.md](docs/GDD.md).
+Sonraki sürümler: otomatik güncelleme, çoklu profil, DoH, oyun uyumluluk modu. Ayrıntılı yol haritası: [docs/GDD.md](docs/GDD.md).
 
 ## Gereksinimler
 - Windows 10 (1809 ve üstü) veya Windows 11, 64-bit (x64)
@@ -58,4 +62,4 @@ GPLv3. Üçüncü taraf bileşenler: zapret (MIT), ByeDPI (MIT), WinDivert (LGPL
 ---
 
 ## English summary
-Ferrydpi is a Windows tool that unblocks Discord (text **and** voice) and other sites blocked in Turkey, without requiring any technical knowledge. It does not implement its own DPI bypass. It wraps zapret (winws) and ByeDPI with an automatic strategy finder, a one-button UI, good logging, and a clean uninstall. There is no telemetry. The UI is available in Turkish and English. Requires Windows 10 1809+ / 11 x64. Licensed under GPLv3. **Status:** v0.2.0 beta (adds a driver-free safe mode via ByeDPI and a signed, remotely updated strategy list), portable zip on the Releases page.
+Ferrydpi is a Windows tool that unblocks Discord (text **and** voice) and other sites blocked in Turkey, without requiring any technical knowledge. It does not implement its own DPI bypass. It wraps zapret (winws) and ByeDPI with an automatic strategy finder, a one-button UI, good logging, and a clean uninstall. There is no telemetry. The UI is available in Turkish and English. Requires Windows 10 1809+ / 11 x64. Licensed under GPLv3. **Status:** v0.3.0 beta: installer with full uninstall, optional Windows service, driver-free safe mode (ByeDPI), signed remote strategy list. Installer and portable zip on the Releases page.

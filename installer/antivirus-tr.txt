@@ -1,0 +1,10 @@
+﻿Antivirüs uyarıları hakkında
+
+Ferrydpi, engellenen bağlantıları açmak için zapret (winws) ve WinDivert ağ sürücüsünü kullanır. Bu araçlar ağ paketlerini yakalayıp değiştirdiği için bazı antivirüs programları (Windows Defender dahil) onları sezgisel olarak "şüpheli" ya da "Trojan" olarak işaretleyebilir. Bu, açık kaynaklı DPI aşma araçlarında sık görülen bir yanlış alarmdır.
+
+Ferrydpi:
+- Windows Defender'ı ya da başka bir güvenlik ayarını hiçbir zaman kapatmaz veya istisna eklemez.
+- Motor dosyalarını yalnızca resmi sürümlerden alır ve her açılışta SHA-256 özetiyle doğrular.
+- Sistemde yaptığı her değişikliği kaydeder; kaldırırken hepsini geri alır.
+
+Antivirüsün motor dosyalarını karantinaya alırsa normal mod çalışmaz; uygulama bunu sana söyler. Ne yapacağın senin kararındır. Sürücü gerektirmeyen "güvenli mod" (ByeDPI) bu durumda da kullanılabilir.
