@@ -18,6 +18,7 @@ Bu projedeki önemli değişiklikler burada tutulur. Sürüm numaraları SemVer 
 - Riot Vanguard'ın sürekli açık tepsi uygulaması oyun modunu hep açık tutuyordu; artık yalnızca Valorant / League of Legends açılınca başlar.
 - Oyun modu yüzünden atlanan arama artık bulucuda açıklanır.
 - Arama sürerken DNS koruması değişirse arama baştan başlar (eski sonuçlar yanıltıcıydı).
+- Servis kuruluyken uygulama açılışta kilitleniyor, pencere hiç gelmiyordu.
 
 ### Eklendi
 - Windows yüksek karşıtlık teması desteği.

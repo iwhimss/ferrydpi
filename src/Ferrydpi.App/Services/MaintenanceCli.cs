@@ -30,11 +30,11 @@ public static class MaintenanceCli
             switch (mode)
             {
                 case Uninstall:
-                    return maintenance.UninstallCleanupAsync().GetAwaiter().GetResult().HasProblems ? 1 : 0;
+                    return Task.Run(() => maintenance.UninstallCleanupAsync()).GetAwaiter().GetResult().HasProblems ? 1 : 0; // off the UI thread (no dispatcher deadlock)
                 case RestorePointArg:
                     return RestorePoint.Create("Ferrydpi").Problem ? 1 : 0;
                 default:
-                    var report = maintenance.RepairAsync().GetAwaiter().GetResult();
+                    var report = Task.Run(() => maintenance.RepairAsync()).GetAwaiter().GetResult();
                     var lines = report.Items.Select(i => "- " + (i.Detail is null ? Loc.Get("Maint_" + i.Code) : Loc.Format("Maint_" + i.Code, i.Detail)));
                     MessageBox.Show(Loc.Get(report.HasProblems ? "Maint_Repair_Problems" : "Maint_Repair_Done") + "\n\n" + string.Join("\n", lines),
                         Loc.Get("Maint_Repair_Title"), MessageBoxButton.OK, report.HasProblems ? MessageBoxImage.Warning : MessageBoxImage.Information);

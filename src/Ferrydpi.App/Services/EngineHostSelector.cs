@@ -34,6 +34,6 @@ public static class EngineHostSelector
 
         return await RemoteConnection.TryConnectAsync(
             image => PipeIdentity.IsOurBinary(image, paths.AppDirectory, PipeIdentity.ServiceExe),
-            TimeSpan.FromSeconds(5), logger: logger);
+            TimeSpan.FromSeconds(5), logger: logger).ConfigureAwait(false);
     }
 }

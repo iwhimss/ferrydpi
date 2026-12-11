@@ -57,7 +57,8 @@ public partial class App : Application
 
         // Service installed: it owns the engine and the UI talks to it over the control pipe.
         var bootLogger = new Serilog.Extensions.Logging.SerilogLoggerFactory(Log.Logger).CreateLogger("Ferrydpi.App.EngineHost");
-        var remote = maintenance is null ? EngineHostSelector.TryServiceAsync(paths, bootLogger).GetAwaiter().GetResult() : null;
+        // Off the UI thread: blocking the dispatcher while an await inside wants to resume on it deadlocks the start.
+        var remote = maintenance is null ? Task.Run(() => EngineHostSelector.TryServiceAsync(paths, bootLogger)).GetAwaiter().GetResult() : null;
 
         _host = Host.CreateDefaultBuilder(e.Args)
             .UseSerilog(dispose: true)

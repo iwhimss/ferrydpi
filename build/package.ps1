@@ -50,6 +50,13 @@ if (-not $SkipTests) {
 $release = Join-Path $root 'artifacts/release'
 $name = "Ferrydpi-$version-win-x64-portable" + ($(if ($AllowMissingEngines) { '-noengines' } else { '' }))
 $stage = Join-Path $release $name
+# A tester may have run Ferrydpi from the previous stage folder: keep its settings and logs (never packaged).
+$keptData = $null
+if (Test-Path (Join-Path $stage 'data')) {
+    $keptData = Join-Path $release ("data-kept-" + [guid]::NewGuid().ToString("N")) # same volume: Move-Item cannot move folders across drives
+    Move-Item -LiteralPath (Join-Path $stage 'data') -Destination $keptData
+    Write-Host "Kept the tester's data folder at $keptData (put back after packaging)"
+}
 if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
 New-Item -ItemType Directory -Force -Path $stage | Out-Null
 
@@ -97,6 +104,7 @@ if (Test-Path $zip) { Remove-Item -Force $zip }
 Compress-Archive -Path $stage -DestinationPath $zip -CompressionLevel Optimal
 $zipHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash.ToLowerInvariant()
 Set-Content -LiteralPath "$zip.sha256" -Value "$zipHash  $name.zip" -Encoding ascii -NoNewline
+if ($keptData) { Move-Item -LiteralPath $keptData -Destination (Join-Path $stage 'data') }
 
 $sizeMb = [math]::Round((Get-Item $zip).Length / 1MB, 1)
 Write-Host "Package: $zip ($sizeMb MB)"
