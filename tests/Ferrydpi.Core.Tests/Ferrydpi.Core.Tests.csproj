@@ -18,6 +18,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Ferrydpi.Core\Ferrydpi.Core.csproj" />
+    <!-- Built first so UpdaterTests can run it; not referenced as an assembly. -->
+    <ProjectReference Include="..\..\src\Ferrydpi.Updater\Ferrydpi.Updater.csproj" ReferenceOutputAssembly="false" />
   </ItemGroup>
 
 </Project>

@@ -1,6 +1,6 @@
 # v0.4.0 — Otomatik güncelleme
 
-**Durum:** Uygulanıyor
+**Durum:** Test bekliyor
 **Başlangıç:** 2026-12-11
 **GDD'den seçilen sistem(ler):** Otomatik güncelleme
 
@@ -11,17 +11,17 @@ Uygulama GitHub Releases'tan yeni sürümü kendisi bulur. Kullanıcıya sorar, 
 ### Yeni özellikler
 - [x] Sürüm bilgisini güncelle (0.4.0).
 - [x] İmzalı release hattı ve güncelleme manifest'i (faz 1)
-- [ ] Güncelleme denetimi, indirme, doğrulama ve uygulama; kurulu ve taşınabilir sürüm için (faz 2)
+- [x] Güncelleme denetimi, indirme, doğrulama ve uygulama; kurulu ve taşınabilir sürüm için (faz 2)
 ### Sorunlar
-- [ ] v0.3 beta geri bildirimleri
+- [ ] v0.3 beta geri bildirimleri (henüz yok)
 ### Stil değişiklikleri
-- [ ] Hakkında/Güncelleme ekranı
+- [x] Hakkında/Güncelleme ekranı
 
 ## Fazlar
 | # | Faz | Durum | Detay |
 |---|-----|-------|-------|
 | 1 | İmzalı release hattı | Bitti | `faz-01.md` |
-| 2 | Güncelleme istemcisi ve sürüm sonu | Devam ediyor | `faz-02.md` |
+| 2 | Güncelleme istemcisi ve sürüm sonu | Bitti | `faz-02.md` |
 
 ## Açık sorular
 > 2026-12-11: Öneriyle devam: Ayarlar'da "Beta sürümleri de al"; v1.0'a kadar tüm sürümler beta kanalında olduğu için anahtar v1.0 öncesi açık ve değiştirilemez.

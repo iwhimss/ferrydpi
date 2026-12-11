@@ -70,11 +70,18 @@ Name: "{autodesktop}\Ferrydpi"; Filename: "{app}\Ferrydpi.exe"; Tasks: desktopic
 [Run]
 Filename: "{app}\Ferrydpi.exe"; Parameters: "--create-restore-point"; StatusMsg: "{cm:CreatingRestorePoint}"; Tasks: restorepoint; Flags: runhidden waituntilterminated
 Filename: "{app}\Ferrydpi.exe"; Description: "{cm:LaunchProgram,Ferrydpi}"; Flags: nowait postinstall skipifsilent
+; In-app update (/SILENT /AUTOUPDATE=1): start the new version again; it resumes the previous connection state.
+Filename: "{app}\Ferrydpi.exe"; Parameters: "--updated"; Flags: nowait; Check: IsAutoUpdate
 
 [UninstallRun]
 Filename: "{app}\Ferrydpi.exe"; Parameters: "--uninstall-cleanup"; StatusMsg: "{cm:Cleaning}"; RunOnceId: "FerrydpiCleanup"; Flags: runhidden waituntilterminated
 
 [Code]
+function IsAutoUpdate: Boolean;
+begin
+  Result := ExpandConstant('{param:AUTOUPDATE|0}') = '1';
+end;
+
 var
   ServiceWasRunning: Boolean;
 

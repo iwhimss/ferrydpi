@@ -162,7 +162,7 @@ FirstRun_1_Title	Welcome to Ferrydpi	Ferrydpi'ye hoş geldin
 FirstRun_1_Does	Ferrydpi changes how your computer's own traffic to Discord looks, so your provider's filter lets it through. It runs only on this computer.	Ferrydpi, bilgisayarının Discord'a giden trafiğinin görünüşünü değiştirir; böylece operatörünün filtresi onu geçirir. Yalnızca bu bilgisayarda çalışır.
 FirstRun_1_DoesNot	It is not a VPN: your traffic does not go through another server, and your IP address does not change.	VPN değildir: trafiğin başka bir sunucudan geçmez ve IP adresin değişmez.
 FirstRun_2_Title	Your privacy	Gizliliğin
-FirstRun_2_Body	Ferrydpi sends no telemetry. It connects to Discord to test strategies, to GitHub for signed strategy list updates, and, if you allow it, to RIPEstat to learn your provider. You can turn both off here or later in Settings.	Ferrydpi telemetri göndermez. Stratejileri test etmek için Discord'a, imzalı strateji listesi güncellemeleri için GitHub'a ve izin verirsen operatörünü öğrenmek için RIPEstat'a bağlanır. İkisini de burada ya da sonra Ayarlar'dan kapatabilirsin.
+FirstRun_2_Body	Ferrydpi sends no telemetry. It connects to Discord to test strategies, to GitHub for the signed strategy list and to look for a new Ferrydpi version once a day, and, if you allow it, to RIPEstat to learn your provider. You can turn these off here or later in Settings.	Ferrydpi telemetri göndermez. Stratejileri test etmek için Discord'a, imzalı strateji listesi ve günde bir kez yeni Ferrydpi sürümü denetimi için GitHub'a, izin verirsen operatörünü öğrenmek için RIPEstat'a bağlanır. Bunları burada ya da sonra Ayarlar'dan kapatabilirsin.
 FirstRun_3_Title	Antivirus and games	Antivirüs ve oyunlar
 FirstRun_3_Antivirus	Some antivirus programs flag the WinDivert driver because it can modify network packets. Ferrydpi ships the official, signed driver and never turns your antivirus off.	Bazı antivirüs programları, ağ paketlerini değiştirebildiği için WinDivert sürücüsünü işaretler. Ferrydpi resmi, imzalı sürücüyü kullanır ve antivirüsünü asla kapatmaz.
 FirstRun_3_AntiCheat	Some anti-cheat systems (for example Vanguard or FACEIT) may refuse to run next to a packet driver. Stop Ferrydpi before playing those games.	Bazı hile önleme sistemleri (ör. Vanguard ya da FACEIT) paket sürücüsü yanında çalışmayı reddedebilir. Bu oyunları oynamadan önce Ferrydpi'yi durdur.
@@ -285,3 +285,33 @@ Maint_Repair_Confirm	Repair	Onar
 Maint_Cleanup_Title	Remove Ferrydpi from Windows?	Ferrydpi sistemden temizlensin mi?
 Maint_Cleanup_Body	The connection stops and every change Ferrydpi made to Windows is undone. Your settings in the data folder stay.	Bağlantı durur ve Ferrydpi'nin Windows'ta yaptığı her değişiklik geri alınır. Veri klasöründeki ayarların kalır.
 Maint_Cleanup_Confirm	Remove	Temizle
+Settings_UpdateCheck	Look for new versions	Yeni sürümleri denetle
+Settings_UpdateCheck_Help	Once a day Ferrydpi asks GitHub for the list of releases. Nothing is downloaded or installed without your OK, and only files signed by the Ferrydpi key are accepted.	Ferrydpi günde bir kez GitHub'dan sürüm listesini ister. Onayın olmadan hiçbir şey indirilmez ya da kurulmaz; yalnızca Ferrydpi anahtarıyla imzalı dosyalar kabul edilir.
+Settings_Beta	Include beta versions	Beta sürümleri de al
+Settings_Beta_Help	Until version 1.0 every release is a beta, so this stays on.	1.0 sürümüne kadar her sürüm beta olduğu için bu açık kalır.
+Update_Title	Updates	Güncellemeler
+Update_Available	New version: {0}	Yeni sürüm: {0}
+Update_Ready_Installer	Ferrydpi closes, installs the new version and opens again. Your settings and saved strategy stay.	Ferrydpi kapanır, yeni sürümü kurar ve yeniden açılır. Ayarların ve kayıtlı stratejin korunur.
+Update_Ready_Portable	Ferrydpi closes, replaces its files and opens again. The data folder is kept; the old version stays in "previous" until the next update.	Ferrydpi kapanır, dosyalarını değiştirir ve yeniden açılır. Veri klasörü korunur; eski sürüm bir sonraki güncellemeye kadar "previous" klasöründe durur.
+Update_ManualOnly	This version cannot update yours directly. Download it from the release page.	Bu sürüm seninkini doğrudan güncelleyemiyor. Sürüm sayfasından indir.
+Update_Checking	Looking for a new version…	Yeni sürüm aranıyor…
+Update_UpToDate	Ferrydpi is up to date.	Ferrydpi güncel.
+Update_NotChecked	Not checked yet.	Henüz denetlenmedi.
+Update_LastChecked	Last checked: {0}.	Son denetim: {0}.
+Update_Disabled	Looking for new versions is off. You can turn it on in Settings → Privacy.	Yeni sürüm denetimi kapalı. Ayarlar → Gizlilik bölümünden açabilirsin.
+Update_Unreachable	GitHub could not be reached; Ferrydpi tries again later.	GitHub'a ulaşılamadı; Ferrydpi daha sonra yeniden dener.
+Update_Rejected	A new version was found but its signature did not check out, so it is ignored.	Yeni bir sürüm bulundu ama imzası doğrulanamadığı için yok sayıldı.
+Update_Downloading	Downloading… {0}%	İndiriliyor… %{0}
+Update_Installing	Installing; Ferrydpi will close and open again.	Kuruluyor; Ferrydpi kapanıp yeniden açılacak.
+Update_Error_Verify	The downloaded file did not match the signed release, so it was deleted. Try again later.	İndirilen dosya imzalı sürümle uyuşmadığı için silindi. Daha sonra yeniden dene.
+Update_Error_Download	The download did not finish. Check your connection and try again; it continues where it stopped.	İndirme tamamlanmadı. Bağlantını kontrol edip yeniden dene; kaldığı yerden devam eder.
+Update_Error_Start	The update could not start (the permission prompt may have been declined).	Güncelleme başlatılamadı (izin istemi reddedilmiş olabilir).
+Update_Failed_Title	Update did not work	Güncelleme olmadı
+Update_RolledBack	The new version did not start, so Ferrydpi put the previous one back. Nothing else changed.	Yeni sürüm açılmadığı için Ferrydpi önceki sürümü geri koydu. Başka bir şey değişmedi.
+Update_Install	Update now	Şimdi güncelle
+Update_OpenPage	Open the release page	Sürüm sayfasını aç
+Update_Later	Later	Sonra
+Update_Skip	Skip this version	Bu sürümü atla
+Update_Check	Check now	Şimdi denetle
+Notify_Update_Title	Ferrydpi {0} is available	Ferrydpi {0} çıktı
+Notify_Update_Body	Open Ferrydpi to see what is new and update.	Yeniliklere bakmak ve güncellemek için Ferrydpi'yi aç.

@@ -11,12 +11,106 @@ namespace Ferrydpi.App.ViewModels;
 public sealed partial class AboutViewModel : ObservableObject
 {
     private readonly StrategyCatalog _catalog;
+    private readonly Services.UpdateCoordinator _updates;
+    private bool _later;
 
-    public AboutViewModel(StrategyCatalog catalog)
+    public AboutViewModel(StrategyCatalog catalog, Services.UpdateCoordinator updates)
     {
         _catalog = catalog;
+        _updates = updates;
         catalog.Changed += (_, _) => HomeViewModel.OnUi(() => OnPropertyChanged(nameof(StrategyList)));
+        updates.Changed += (_, _) => HomeViewModel.OnUi(RaiseUpdate);
+        updates.Checker.Changed += (_, _) => HomeViewModel.OnUi(RaiseUpdate);
     }
+
+    private Ferrydpi.Core.Updates.UpdateCheckResult? Result => _updates.Checker.LastResult;
+
+    private Ferrydpi.Core.Updates.UpdateManifest? Offered =>
+        Result is { Outcome: Ferrydpi.Core.Updates.UpdateCheckOutcome.Available, Manifest: { } m } ? m : null;
+
+    public bool HasUpdate => Offered is not null && !_later;
+
+    public bool CanInstall => HasUpdate && Result is { ManualOnly: false } && _updates.Phase is Services.UpdatePhase.Idle or Services.UpdatePhase.Failed;
+
+    public bool IsManualOnly => HasUpdate && Result is { ManualOnly: true };
+
+    public bool IsBusy => _updates.Checker.IsChecking || _updates.Phase is Services.UpdatePhase.Downloading or Services.UpdatePhase.Installing;
+
+    public string UpdateTitle => Offered is { } m ? Localization.Loc.Format("Update_Available", m.Version) : Localization.Loc.Get("Update_Title");
+
+    public string UpdateNotes
+    {
+        get
+        {
+            if (Offered is not { } m) return string.Empty;
+            var lang = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "tr" ? "tr" : "en";
+            return m.Notes.TryGetValue(lang, out var n) && !string.IsNullOrWhiteSpace(n) ? n : m.Notes.Values.FirstOrDefault() ?? string.Empty;
+        }
+    }
+
+    public string UpdateStatus
+    {
+        get
+        {
+            switch (_updates.Phase)
+            {
+                case Services.UpdatePhase.Downloading:
+                    return Localization.Loc.Format("Update_Downloading", (int)Math.Round(_updates.Progress * 100));
+                case Services.UpdatePhase.Installing:
+                    return Localization.Loc.Get("Update_Installing");
+                case Services.UpdatePhase.Failed when _updates.ErrorKey is { } key:
+                    return Localization.Loc.Get(key);
+            }
+
+            if (_updates.Checker.IsChecking) return Localization.Loc.Get("Update_Checking");
+            if (IsManualOnly) return Localization.Loc.Get("Update_ManualOnly");
+            if (HasUpdate) return Localization.Loc.Get(_updates.AssetKind == Ferrydpi.Core.Updates.UpdateAssetKind.Portable ? "Update_Ready_Portable" : "Update_Ready_Installer");
+            var last = _updates.Checker.LastChecked;
+            var lastText = last is null ? string.Empty : " " + Localization.Loc.Format("Update_LastChecked", last.Value.LocalDateTime.ToString("g", System.Globalization.CultureInfo.CurrentCulture));
+            return Result?.Outcome switch
+            {
+                Ferrydpi.Core.Updates.UpdateCheckOutcome.Disabled => Localization.Loc.Get("Update_Disabled"),
+                Ferrydpi.Core.Updates.UpdateCheckOutcome.Unreachable => Localization.Loc.Get("Update_Unreachable") + lastText,
+                Ferrydpi.Core.Updates.UpdateCheckOutcome.Rejected => Localization.Loc.Get("Update_Rejected"),
+                Ferrydpi.Core.Updates.UpdateCheckOutcome.UpToDate or Ferrydpi.Core.Updates.UpdateCheckOutcome.Available => Localization.Loc.Get("Update_UpToDate") + lastText,
+                _ => Localization.Loc.Get("Update_NotChecked") + lastText,
+            };
+        }
+    }
+
+    private void RaiseUpdate()
+    {
+        foreach (var name in new[] { nameof(HasUpdate), nameof(CanInstall), nameof(IsManualOnly), nameof(IsBusy), nameof(UpdateTitle), nameof(UpdateNotes), nameof(UpdateStatus) })
+        {
+            OnPropertyChanged(name);
+        }
+    }
+
+    [RelayCommand]
+    private async Task CheckUpdates()
+    {
+        _later = false;
+        await _updates.Checker.CheckAsync(manual: true);
+    }
+
+    [RelayCommand]
+    private Task InstallUpdate() => Offered is { } m ? _updates.InstallAsync(m) : Task.CompletedTask;
+
+    [RelayCommand]
+    private void SkipUpdate()
+    {
+        if (Offered is { } m) _updates.Skip(m);
+    }
+
+    [RelayCommand]
+    private void LaterUpdate()
+    {
+        _later = true;
+        RaiseUpdate();
+    }
+
+    [RelayCommand]
+    private void OpenReleasePage() => AppActions.OpenUrl(Offered is { } m ? $"{AppActions.RepositoryUrl}/releases/tag/v{m.Version}" : $"{AppActions.RepositoryUrl}/releases");
 
     public string Version => AppActions.Version;
 

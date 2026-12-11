@@ -168,7 +168,7 @@ Ayrıntılar log'a yazıldı. Ayarlar'dan bir tanı raporu oluşturup GitHub'dak
   <data name="FirstRun_1_Does" xml:space="preserve"><value>Ferrydpi, bilgisayarının Discord'a giden trafiğinin görünüşünü değiştirir; böylece operatörünün filtresi onu geçirir. Yalnızca bu bilgisayarda çalışır.</value></data>
   <data name="FirstRun_1_DoesNot" xml:space="preserve"><value>VPN değildir: trafiğin başka bir sunucudan geçmez ve IP adresin değişmez.</value></data>
   <data name="FirstRun_2_Title" xml:space="preserve"><value>Gizliliğin</value></data>
-  <data name="FirstRun_2_Body" xml:space="preserve"><value>Ferrydpi telemetri göndermez. Stratejileri test etmek için Discord'a, imzalı strateji listesi güncellemeleri için GitHub'a ve izin verirsen operatörünü öğrenmek için RIPEstat'a bağlanır. İkisini de burada ya da sonra Ayarlar'dan kapatabilirsin.</value></data>
+  <data name="FirstRun_2_Body" xml:space="preserve"><value>Ferrydpi telemetri göndermez. Stratejileri test etmek için Discord'a, imzalı strateji listesi ve günde bir kez yeni Ferrydpi sürümü denetimi için GitHub'a, izin verirsen operatörünü öğrenmek için RIPEstat'a bağlanır. Bunları burada ya da sonra Ayarlar'dan kapatabilirsin.</value></data>
   <data name="FirstRun_3_Title" xml:space="preserve"><value>Antivirüs ve oyunlar</value></data>
   <data name="FirstRun_3_Antivirus" xml:space="preserve"><value>Bazı antivirüs programları, ağ paketlerini değiştirebildiği için WinDivert sürücüsünü işaretler. Ferrydpi resmi, imzalı sürücüyü kullanır ve antivirüsünü asla kapatmaz.</value></data>
   <data name="FirstRun_3_AntiCheat" xml:space="preserve"><value>Bazı hile önleme sistemleri (ör. Vanguard ya da FACEIT) paket sürücüsü yanında çalışmayı reddedebilir. Bu oyunları oynamadan önce Ferrydpi'yi durdur.</value></data>
@@ -291,4 +291,34 @@ Ayrıntılar log'a yazıldı. Ayarlar'dan bir tanı raporu oluşturup GitHub'dak
   <data name="Maint_Cleanup_Title" xml:space="preserve"><value>Ferrydpi sistemden temizlensin mi?</value></data>
   <data name="Maint_Cleanup_Body" xml:space="preserve"><value>Bağlantı durur ve Ferrydpi'nin Windows'ta yaptığı her değişiklik geri alınır. Veri klasöründeki ayarların kalır.</value></data>
   <data name="Maint_Cleanup_Confirm" xml:space="preserve"><value>Temizle</value></data>
+  <data name="Settings_UpdateCheck" xml:space="preserve"><value>Yeni sürümleri denetle</value></data>
+  <data name="Settings_UpdateCheck_Help" xml:space="preserve"><value>Ferrydpi günde bir kez GitHub'dan sürüm listesini ister. Onayın olmadan hiçbir şey indirilmez ya da kurulmaz; yalnızca Ferrydpi anahtarıyla imzalı dosyalar kabul edilir.</value></data>
+  <data name="Settings_Beta" xml:space="preserve"><value>Beta sürümleri de al</value></data>
+  <data name="Settings_Beta_Help" xml:space="preserve"><value>1.0 sürümüne kadar her sürüm beta olduğu için bu açık kalır.</value></data>
+  <data name="Update_Title" xml:space="preserve"><value>Güncellemeler</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Yeni sürüm: {0}</value></data>
+  <data name="Update_Ready_Installer" xml:space="preserve"><value>Ferrydpi kapanır, yeni sürümü kurar ve yeniden açılır. Ayarların ve kayıtlı stratejin korunur.</value></data>
+  <data name="Update_Ready_Portable" xml:space="preserve"><value>Ferrydpi kapanır, dosyalarını değiştirir ve yeniden açılır. Veri klasörü korunur; eski sürüm bir sonraki güncellemeye kadar "previous" klasöründe durur.</value></data>
+  <data name="Update_ManualOnly" xml:space="preserve"><value>Bu sürüm seninkini doğrudan güncelleyemiyor. Sürüm sayfasından indir.</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Yeni sürüm aranıyor…</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Ferrydpi güncel.</value></data>
+  <data name="Update_NotChecked" xml:space="preserve"><value>Henüz denetlenmedi.</value></data>
+  <data name="Update_LastChecked" xml:space="preserve"><value>Son denetim: {0}.</value></data>
+  <data name="Update_Disabled" xml:space="preserve"><value>Yeni sürüm denetimi kapalı. Ayarlar → Gizlilik bölümünden açabilirsin.</value></data>
+  <data name="Update_Unreachable" xml:space="preserve"><value>GitHub'a ulaşılamadı; Ferrydpi daha sonra yeniden dener.</value></data>
+  <data name="Update_Rejected" xml:space="preserve"><value>Yeni bir sürüm bulundu ama imzası doğrulanamadığı için yok sayıldı.</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>İndiriliyor… %{0}</value></data>
+  <data name="Update_Installing" xml:space="preserve"><value>Kuruluyor; Ferrydpi kapanıp yeniden açılacak.</value></data>
+  <data name="Update_Error_Verify" xml:space="preserve"><value>İndirilen dosya imzalı sürümle uyuşmadığı için silindi. Daha sonra yeniden dene.</value></data>
+  <data name="Update_Error_Download" xml:space="preserve"><value>İndirme tamamlanmadı. Bağlantını kontrol edip yeniden dene; kaldığı yerden devam eder.</value></data>
+  <data name="Update_Error_Start" xml:space="preserve"><value>Güncelleme başlatılamadı (izin istemi reddedilmiş olabilir).</value></data>
+  <data name="Update_Failed_Title" xml:space="preserve"><value>Güncelleme olmadı</value></data>
+  <data name="Update_RolledBack" xml:space="preserve"><value>Yeni sürüm açılmadığı için Ferrydpi önceki sürümü geri koydu. Başka bir şey değişmedi.</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Şimdi güncelle</value></data>
+  <data name="Update_OpenPage" xml:space="preserve"><value>Sürüm sayfasını aç</value></data>
+  <data name="Update_Later" xml:space="preserve"><value>Sonra</value></data>
+  <data name="Update_Skip" xml:space="preserve"><value>Bu sürümü atla</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Şimdi denetle</value></data>
+  <data name="Notify_Update_Title" xml:space="preserve"><value>Ferrydpi {0} çıktı</value></data>
+  <data name="Notify_Update_Body" xml:space="preserve"><value>Yeniliklere bakmak ve güncellemek için Ferrydpi'yi aç.</value></data>
 </root>

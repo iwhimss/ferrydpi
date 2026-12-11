@@ -34,12 +34,12 @@ dotnet test Ferrydpi.sln
 ./build/package.ps1         # taşınabilir zip + kurulum dosyası (Inno Setup 6 gerekir): artifacts/release/
 ```
 
-## Şu anki kapsam (v0.3)
-Kurulum dosyası ve tam kaldırıcı, isteğe bağlı arka plan servisi, oturum açılışında başlatma, değişiklik defteri, "Onar ve temizle".
+## Şu anki kapsam (v0.4)
+Uygulama içinden imzalı otomatik güncelleme (kurulu ve taşınabilir sürüm). Kurulum dosyası ve tam kaldırıcı, isteğe bağlı arka plan servisi, oturum açılışında başlatma, değişiklik defteri, "Onar ve temizle".
 
 zapret motoru ve sürücüsüz güvenli mod (ByeDPI), Discord profili, iki motoru da deneyen strateji bulucu, Başlat/Durdur, güvenli modda "Discord'u aç", imzalı ve uzaktan güncellenen strateji listesi, log ekranı, Türkçe + İngilizce arayüz, sistem tepsisi, "Sürücüyü temizle", tanı raporu ve operatör algılama.
 
-Sonraki sürümler: otomatik güncelleme, çoklu profil, DoH, oyun uyumluluk modu. Ayrıntılı yol haritası: [docs/GDD.md](docs/GDD.md).
+Sonraki sürümler: çoklu profil, DoH, oyun uyumluluk modu. Ayrıntılı yol haritası: [docs/GDD.md](docs/GDD.md).
 
 ## Gereksinimler
 - Windows 10 (1809 ve üstü) veya Windows 11, 64-bit (x64)
@@ -62,4 +62,4 @@ GPLv3. Üçüncü taraf bileşenler: zapret (MIT), ByeDPI (MIT), WinDivert (LGPL
 ---
 
 ## English summary
-Ferrydpi is a Windows tool that unblocks Discord (text **and** voice) and other sites blocked in Turkey, without requiring any technical knowledge. It does not implement its own DPI bypass. It wraps zapret (winws) and ByeDPI with an automatic strategy finder, a one-button UI, good logging, and a clean uninstall. There is no telemetry. The UI is available in Turkish and English. Requires Windows 10 1809+ / 11 x64. Licensed under GPLv3. **Status:** v0.3.0 beta: installer with full uninstall, optional Windows service, driver-free safe mode (ByeDPI), signed remote strategy list. Installer and portable zip on the Releases page.
+Ferrydpi is a Windows tool that unblocks Discord (text **and** voice) and other sites blocked in Turkey, without requiring any technical knowledge. It does not implement its own DPI bypass. It wraps zapret (winws) and ByeDPI with an automatic strategy finder, a one-button UI, good logging, and a clean uninstall. There is no telemetry. The UI is available in Turkish and English. Requires Windows 10 1809+ / 11 x64. Licensed under GPLv3. **Status:** v0.4.0 beta: signed in-app updates, installer with full uninstall, optional Windows service, driver-free safe mode (ByeDPI), signed remote strategy list. Installer and portable zip on the Releases page.

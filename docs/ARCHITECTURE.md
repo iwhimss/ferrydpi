@@ -13,6 +13,8 @@ Tek bir WPF uygulaması (`Ferrydpi.exe`, yönetici olarak çalışır). Tüm man
 | `src/Ferrydpi.Core/Ipc/` | Kontrol pipe'ı: sözleşme (`IpcMessage`, sürümlü JSON satırları), `IpcServer` (serviste), `RemoteConnection` (UI'da `IConnection`), `PipeIdentity` (ACL, süreç yolu doğrulaması) |
 | `src/Ferrydpi.Core/Changes/` | `ChangeLedger` (iki aşamalı kayıt, `.bak`, ters sırada geri alma) ve değişiklik türleri: sürücü, servis, zamanlanmış görev |
 | `src/Ferrydpi.Core/CoreServices.cs` | Uygulama ve servisin ortak DI kayıtları (`AddFerrydpiCore`) |
+| `src/Ferrydpi.Core/Updates/` | `SemVersion`, imzalı `UpdateManifest`, `UpdateChecker` (GitHub releases, ETag, kanal), `UpdateDownloader` (devam, SHA256, kilitli dosya), `UpdateApplier` (sessiz kurulum / taşınabilir staging) |
+| `src/Ferrydpi.Updater/` | Taşınabilir güncelleyici: eski dosyaları `previous/`'a taşır, yenileri kopyalar, yeni sürüm açılmazsa geri döner |
 | `src/Ferrydpi.Service/` | İsteğe bağlı Windows servisi (`FerrydpiService`, LocalSystem): açılışta kayıtlı stratejiyi başlatır, pipe sunucusunu çalıştırır |
 | `src/Ferrydpi.Core/Engines/` | `IEngine`, `ProcessEngine` (durum makinesi, yeniden başlatma), Job Object, bütünlük kontrolü (`EngineIntegrity`) |
 | `src/Ferrydpi.Core/Engines/Zapret/` | `ZapretEngine`, `WinwsArgumentBuilder` (argüman dizisi, yasaklı önekler) |
@@ -71,3 +73,4 @@ Tek bir WPF uygulaması (`Ferrydpi.exe`, yönetici olarak çalışır). Tüm man
 - `src/Ferrydpi.Core/Security/SignatureVerifier.cs` — güvenilen açık anahtarlar; anahtar döndürme burada yapılır.
 - `src/Ferrydpi.Core/Logging/LogMasker.cs` — kişisel bilgilerin log ve rapordan çıkarılması.
 - `src/Ferrydpi.App/app.manifest` — Release'te yönetici izni (Debug'da `app.debug.manifest`, asInvoker).
+- **Güncelleme:** `UpdateChecker` (yalnızca UI süreci) → Hakkında'da onay → `UpdateCoordinator` indirir ve doğrular → motoru durdurur, `state/update-resume.json` yazar → kurulu: `setup.exe /SILENT /AUTOUPDATE=1` (kurulum servisi durdurup başlatır, sonunda `Ferrydpi.exe --updated`); taşınabilir: zip `cache/updates/staging-*`'a açılır, oradaki yeni `Ferrydpi.Updater.exe` dosyaları değiştirir ve `state/update-ok` bekler. Yeni sürüm açılışta not dosyasını okur ve gerekirse yeniden bağlanır.

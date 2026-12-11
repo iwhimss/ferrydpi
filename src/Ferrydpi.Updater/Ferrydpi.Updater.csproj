@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Portable updates: replaces the app folder after Ferrydpi exits and rolls back if the new version does not start. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AssemblyName>Ferrydpi.Updater</AssemblyName>
+    <RootNamespace>Ferrydpi.Updater</RootNamespace>
+  </PropertyGroup>
+</Project>

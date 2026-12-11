@@ -168,7 +168,7 @@ The details were written to the log. You can create a diagnostic report from Set
   <data name="FirstRun_1_Does" xml:space="preserve"><value>Ferrydpi changes how your computer's own traffic to Discord looks, so your provider's filter lets it through. It runs only on this computer.</value></data>
   <data name="FirstRun_1_DoesNot" xml:space="preserve"><value>It is not a VPN: your traffic does not go through another server, and your IP address does not change.</value></data>
   <data name="FirstRun_2_Title" xml:space="preserve"><value>Your privacy</value></data>
-  <data name="FirstRun_2_Body" xml:space="preserve"><value>Ferrydpi sends no telemetry. It connects to Discord to test strategies, to GitHub for signed strategy list updates, and, if you allow it, to RIPEstat to learn your provider. You can turn both off here or later in Settings.</value></data>
+  <data name="FirstRun_2_Body" xml:space="preserve"><value>Ferrydpi sends no telemetry. It connects to Discord to test strategies, to GitHub for the signed strategy list and to look for a new Ferrydpi version once a day, and, if you allow it, to RIPEstat to learn your provider. You can turn these off here or later in Settings.</value></data>
   <data name="FirstRun_3_Title" xml:space="preserve"><value>Antivirus and games</value></data>
   <data name="FirstRun_3_Antivirus" xml:space="preserve"><value>Some antivirus programs flag the WinDivert driver because it can modify network packets. Ferrydpi ships the official, signed driver and never turns your antivirus off.</value></data>
   <data name="FirstRun_3_AntiCheat" xml:space="preserve"><value>Some anti-cheat systems (for example Vanguard or FACEIT) may refuse to run next to a packet driver. Stop Ferrydpi before playing those games.</value></data>
@@ -291,4 +291,34 @@ The details were written to the log. You can create a diagnostic report from Set
   <data name="Maint_Cleanup_Title" xml:space="preserve"><value>Remove Ferrydpi from Windows?</value></data>
   <data name="Maint_Cleanup_Body" xml:space="preserve"><value>The connection stops and every change Ferrydpi made to Windows is undone. Your settings in the data folder stay.</value></data>
   <data name="Maint_Cleanup_Confirm" xml:space="preserve"><value>Remove</value></data>
+  <data name="Settings_UpdateCheck" xml:space="preserve"><value>Look for new versions</value></data>
+  <data name="Settings_UpdateCheck_Help" xml:space="preserve"><value>Once a day Ferrydpi asks GitHub for the list of releases. Nothing is downloaded or installed without your OK, and only files signed by the Ferrydpi key are accepted.</value></data>
+  <data name="Settings_Beta" xml:space="preserve"><value>Include beta versions</value></data>
+  <data name="Settings_Beta_Help" xml:space="preserve"><value>Until version 1.0 every release is a beta, so this stays on.</value></data>
+  <data name="Update_Title" xml:space="preserve"><value>Updates</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>New version: {0}</value></data>
+  <data name="Update_Ready_Installer" xml:space="preserve"><value>Ferrydpi closes, installs the new version and opens again. Your settings and saved strategy stay.</value></data>
+  <data name="Update_Ready_Portable" xml:space="preserve"><value>Ferrydpi closes, replaces its files and opens again. The data folder is kept; the old version stays in "previous" until the next update.</value></data>
+  <data name="Update_ManualOnly" xml:space="preserve"><value>This version cannot update yours directly. Download it from the release page.</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Looking for a new version…</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Ferrydpi is up to date.</value></data>
+  <data name="Update_NotChecked" xml:space="preserve"><value>Not checked yet.</value></data>
+  <data name="Update_LastChecked" xml:space="preserve"><value>Last checked: {0}.</value></data>
+  <data name="Update_Disabled" xml:space="preserve"><value>Looking for new versions is off. You can turn it on in Settings → Privacy.</value></data>
+  <data name="Update_Unreachable" xml:space="preserve"><value>GitHub could not be reached; Ferrydpi tries again later.</value></data>
+  <data name="Update_Rejected" xml:space="preserve"><value>A new version was found but its signature did not check out, so it is ignored.</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Downloading… {0}%</value></data>
+  <data name="Update_Installing" xml:space="preserve"><value>Installing; Ferrydpi will close and open again.</value></data>
+  <data name="Update_Error_Verify" xml:space="preserve"><value>The downloaded file did not match the signed release, so it was deleted. Try again later.</value></data>
+  <data name="Update_Error_Download" xml:space="preserve"><value>The download did not finish. Check your connection and try again; it continues where it stopped.</value></data>
+  <data name="Update_Error_Start" xml:space="preserve"><value>The update could not start (the permission prompt may have been declined).</value></data>
+  <data name="Update_Failed_Title" xml:space="preserve"><value>Update did not work</value></data>
+  <data name="Update_RolledBack" xml:space="preserve"><value>The new version did not start, so Ferrydpi put the previous one back. Nothing else changed.</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Update now</value></data>
+  <data name="Update_OpenPage" xml:space="preserve"><value>Open the release page</value></data>
+  <data name="Update_Later" xml:space="preserve"><value>Later</value></data>
+  <data name="Update_Skip" xml:space="preserve"><value>Skip this version</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Check now</value></data>
+  <data name="Notify_Update_Title" xml:space="preserve"><value>Ferrydpi {0} is available</value></data>
+  <data name="Notify_Update_Body" xml:space="preserve"><value>Open Ferrydpi to see what is new and update.</value></data>
 </root>

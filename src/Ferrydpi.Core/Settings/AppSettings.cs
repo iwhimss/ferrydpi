@@ -39,6 +39,12 @@ public sealed class AppSettings
 
     public bool AllowUpdateCheck { get; set; } = true;
 
+    /// <summary>Also offer pre-releases. Every 0.x release is a pre-release, so this is forced on before 1.0.</summary>
+    public bool IncludeBetaUpdates { get; set; } = true;
+
+    /// <summary>"Skip this version": not offered automatically again (a manual check still shows it).</summary>
+    public string? SkippedUpdateVersion { get; set; }
+
     public bool AllowStrategyUpdates { get; set; } = true;
 
     public bool ShowNotifications { get; set; } = true;

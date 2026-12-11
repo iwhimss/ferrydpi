@@ -38,7 +38,7 @@ Türkiye'de erişim engeli olan Discord'u (mesaj + ses) ve diğer engelli sitele
 | Tam kaldırma + geri dönüş | Değişiklik defteri; kaldırıcı her şeyi geri yükler; "Onar / temizle"; Inno Setup kurulum | Yüksek | Bitti | v0.3.0 |
 | Servis olarak kurulum | İsteğe bağlı, Windows açılışında otomatik başlayan servis (+ zamanlanmış görev seçeneği) | Orta | Bitti | v0.3.0 |
 | Sistem geri yükleme noktası | İlk kurulumda isteğe bağlı geri yükleme noktası | Düşük | Bitti | v0.3.0 |
-| Otomatik güncelleme | GitHub Releases kontrolü, onay, indirme, imza/hash doğrulama, kurulum | Yüksek | Planlandı | v0.4.0 |
+| Otomatik güncelleme | GitHub Releases kontrolü, onay, indirme, imza/hash doğrulama, kurulum | Yüksek | Bitti | v0.4.0 |
 | Çoklu profil arayüzü | Discord, Roblox ve kullanıcı tanımlı alan adı listeleri; profil başına strateji | Orta | Planlandı | v0.5.0 |
 | DNS koruması (DoH) | DNS zehirlemesine karşı DoH; eski ayarlar yedeklenir, kaldırmada geri yüklenir | Orta | Planlandı | v0.6.0 |
 | Sağlık kontrolü | Çalışırken periyodik erişim testi; bozulursa bildirim + tek tıkla yeniden arama | Orta | Planlandı | v0.7.0 |

@@ -93,6 +93,31 @@ public sealed partial class SettingsViewModel : ObservableObject
         }
     }
 
+    public bool AllowUpdateCheck
+    {
+        get => S.AllowUpdateCheck;
+        set
+        {
+            _settings.Update(s => s.AllowUpdateCheck = value);
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>Every 0.x release is a pre-release, so the switch is on and locked until 1.0.</summary>
+    public bool BetaLocked => AppActions.Version.StartsWith("0.", StringComparison.Ordinal);
+
+    public bool CanChangeBeta => !BetaLocked;
+
+    public bool IncludeBetaUpdates
+    {
+        get => BetaLocked || S.IncludeBetaUpdates;
+        set
+        {
+            _settings.Update(s => s.IncludeBetaUpdates = value);
+            OnPropertyChanged();
+        }
+    }
+
     public bool AllowAsnLookup
     {
         get => S.AllowAsnLookup;

@@ -6,6 +6,7 @@
              xmlns:loc="clr-namespace:Ferrydpi.App.Localization">
   <UserControl.Resources>
     <BooleanToVisibilityConverter x:Key="Vis" />
+    <c:InvertVisibility x:Key="InverseVis" />
   </UserControl.Resources>
   <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
     <StackPanel MaxWidth="720" Margin="32,24,32,32">
@@ -30,6 +31,32 @@
             <Button Style="{StaticResource Button.Secondary}" Content="{loc:Str About_GitHub}" Command="{Binding OpenGitHubCommand}" c:Ui.Icon="{StaticResource Icon.External}" Margin="0,0,8,0" />
             <Button Style="{StaticResource Button.Text}" Content="{loc:Str About_Licenses}" Command="{Binding ToggleLicenseCommand}" c:Ui.Icon="{StaticResource Icon.Info}" />
           </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Updates -->
+      <Border Style="{StaticResource Card}" Margin="0,24,0,0" m:Motion.FloatRise="1">
+        <StackPanel>
+          <StackPanel Orientation="Horizontal">
+            <c:IconView Size="20" Icon="{StaticResource Icon.Download}" Foreground="{DynamicResource Brush.Accent}" Margin="0,0,12,0" VerticalAlignment="Center" />
+            <TextBlock Text="{Binding UpdateTitle}" Style="{StaticResource Text.CardTitle}" VerticalAlignment="Center" />
+          </StackPanel>
+          <TextBlock Text="{Binding UpdateStatus}" Style="{StaticResource Text.Help}" Margin="0,8,0,0" TextWrapping="Wrap" />
+          <Border Style="{StaticResource Panel.Inner}" Margin="0,16,0,0" Visibility="{Binding HasUpdate, Converter={StaticResource Vis}}">
+            <ScrollViewer MaxHeight="220" VerticalScrollBarVisibility="Auto" Focusable="False">
+              <TextBlock Text="{Binding UpdateNotes}" Style="{StaticResource Text.Body}" TextWrapping="Wrap" />
+            </ScrollViewer>
+          </Border>
+          <StackPanel Orientation="Horizontal" Margin="0,16,0,0" Visibility="{Binding HasUpdate, Converter={StaticResource Vis}}">
+            <Button Style="{StaticResource Button.Primary}" Content="{loc:Str Update_Install}" Command="{Binding InstallUpdateCommand}" IsEnabled="{Binding CanInstall}"
+                    Visibility="{Binding CanInstall, Converter={StaticResource Vis}}" c:Ui.Icon="{StaticResource Icon.Download}" Margin="0,0,8,0" />
+            <Button Style="{StaticResource Button.Primary}" Content="{loc:Str Update_OpenPage}" Command="{Binding OpenReleasePageCommand}"
+                    Visibility="{Binding IsManualOnly, Converter={StaticResource Vis}}" c:Ui.Icon="{StaticResource Icon.External}" Margin="0,0,8,0" />
+            <Button Style="{StaticResource Button.Text}" Content="{loc:Str Update_Later}" Command="{Binding LaterUpdateCommand}" Margin="0,0,8,0" />
+            <Button Style="{StaticResource Button.Text}" Content="{loc:Str Update_Skip}" Command="{Binding SkipUpdateCommand}" />
+          </StackPanel>
+          <Button Style="{StaticResource Button.Secondary}" HorizontalAlignment="Left" Margin="0,16,0,0" Content="{loc:Str Update_Check}" Command="{Binding CheckUpdatesCommand}"
+                  c:Ui.Icon="{StaticResource Icon.Refresh}" Visibility="{Binding HasUpdate, Converter={StaticResource InverseVis}}" />
         </StackPanel>
       </Border>
 

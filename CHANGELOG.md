@@ -4,6 +4,17 @@ Bu projedeki önemli değişiklikler burada tutulur. Sürüm numaraları SemVer 
 
 ## [Yayınlanmadı]
 
+## [v0.4.0] — 2026-12-11
+Uygulama içinden otomatik güncelleme ve imzalı release hattı.
+
+### Eklendi
+- Güncelleme denetimi: günde bir kez GitHub'dan sürüm listesi (ETag ile); yalnızca Ferrydpi anahtarıyla imzalı `update.json` kabul edilir. Ayarlar'dan kapatılabilir.
+- Hakkında → Güncellemeler: sürüm notları, "Şimdi güncelle", "Sonra", "Bu sürümü atla", "Şimdi denetle"; tepside yeni sürüm bildirimi.
+- Kurulu sürüm sessiz kurulumla güncellenir ve yeniden açılır; taşınabilir sürümü `Ferrydpi.Updater` günceller, yeni sürüm açılmazsa eskisine döner. Önceki bağlantı durumu korunur.
+- İndirme kaldığı yerden devam eder; boyut ve SHA256 imzalı manifestle eşleşmezse dosya silinir.
+- Release hattı: `SHA256SUMS.txt`, `build/make-update-manifest.ps1`, `build/verify-release.ps1`, `docs/RELEASING.md`.
+- Ayarlar → "Beta sürümleri de al" (1.0'a kadar açık).
+
 ## [v0.3.0] — 2026-12-11
 Kurulum dosyası, tam kaldırma ve isteğe bağlı arka plan servisi.
 

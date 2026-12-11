@@ -33,6 +33,7 @@ public sealed class LifecycleService(
     StrategyCatalog catalog,
     ChangeLedger ledger,
     WinDivertService driver,
+    Ferrydpi.Core.Updates.UpdateChecker updates,
     ILogger<LifecycleService> logger) : IDisposable
 {
     private TrayIconService? _tray;
@@ -46,7 +47,12 @@ public sealed class LifecycleService(
         engine.StateChanged += OnEngineStateChanged;
 
         _tray = new TrayIconService(controller, shell);
-        _tray.OpenRequested += (_, _) => window.BringToFront();
+        _tray.OpenRequested += (_, _) =>
+        {
+            window.BringToFront();
+            if (_updateNoticePending) shell.Navigate(Page.About);
+            _updateNoticePending = false;
+        };
         _tray.SearchRequested += (_, _) =>
         {
             window.BringToFront();
@@ -59,6 +65,7 @@ public sealed class LifecycleService(
         controller.StatusChanged += (_, s) => HomeViewModel.OnUi(() => OnStatus(s));
         shell.Home.OperatorResolved += (_, info) => OnOperator(info);
         catalog.Changed += (_, _) => HomeViewModel.OnUi(OnCatalogChanged);
+        updates.Changed += (_, r) => HomeViewModel.OnUi(() => OnUpdate(r));
         Application.Current.SessionEnding += (_, e) =>
         {
             logger.LogInformation("Windows session ending ({Reason}); stopping the engine", e.ReasonSessionEnding);
@@ -172,6 +179,17 @@ public sealed class LifecycleService(
 
         logger.LogInformation("Strategy list v{Version} no longer offers saved strategies {Ids}", catalog.ListVersion, gone);
         NotifyIfAway(Loc.Get("Notify_ListChanged_Title"), Loc.Get("Notify_ListChanged_Body"), isError: false);
+    }
+
+    private string? _notifiedVersion;
+    private bool _updateNoticePending;
+
+    private void OnUpdate(Ferrydpi.Core.Updates.UpdateCheckResult? result)
+    {
+        if (result is not { Outcome: Ferrydpi.Core.Updates.UpdateCheckOutcome.Available, Manifest: { } m } || _notifiedVersion == m.Version) return;
+        _notifiedVersion = m.Version;
+        _updateNoticePending = settings.Current.ShowNotifications && !(window.IsVisible && window.IsActive);
+        NotifyIfAway(Loc.Format("Notify_Update_Title", m.Version), Loc.Get("Notify_Update_Body"), isError: false);
     }
 
     private void NotifyIfAway(string title, string body, bool isError)

@@ -115,6 +115,18 @@
               <TextBlock Text="{loc:Str Settings_StrategyUpdates_Help}" Style="{StaticResource Text.Help}" Margin="0,4,0,0" />
             </StackPanel>
           </CheckBox>
+          <CheckBox Style="{StaticResource Toggle}" Margin="0,16,0,0" IsChecked="{Binding AllowUpdateCheck}" AutomationProperties.Name="{loc:Str Settings_UpdateCheck}">
+            <StackPanel>
+              <TextBlock Text="{loc:Str Settings_UpdateCheck}" Style="{StaticResource Text.Body}" />
+              <TextBlock Text="{loc:Str Settings_UpdateCheck_Help}" Style="{StaticResource Text.Help}" Margin="0,4,0,0" />
+            </StackPanel>
+          </CheckBox>
+          <CheckBox Style="{StaticResource Toggle}" Margin="0,16,0,0" IsChecked="{Binding IncludeBetaUpdates}" IsEnabled="{Binding CanChangeBeta}" AutomationProperties.Name="{loc:Str Settings_Beta}">
+            <StackPanel>
+              <TextBlock Text="{loc:Str Settings_Beta}" Style="{StaticResource Text.Body}" />
+              <TextBlock Text="{loc:Str Settings_Beta_Help}" Style="{StaticResource Text.Help}" Margin="0,4,0,0" />
+            </StackPanel>
+          </CheckBox>
         </StackPanel>
       </Border>
 

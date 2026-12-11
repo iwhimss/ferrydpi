@@ -123,3 +123,8 @@
 - **Neden:** Tek sahiplik çakışmayı önler; onaysız sistem değişikliği yapılmaz.
 - **Alternatifler:** MSI/WiX (daha ağır), kurulumda servisi otomatik kurmak (kural dışı).
 
+## 2026-12-11 — Güncelleme güveni ve taşınabilir güncelleyici
+- **Karar:** Güncelleme yalnızca imzalı `update.json` üzerinden güvenilir; manifest kendi etiketinin sürümünü taşımalı ve dosyaları yalnızca o etiketin `releases/download` yolundan gelmeli (eski bir imzalı manifestin yeniden oynatılması ve başka release'e yönlendirme engellenir). Taşınabilir sürümü eski uygulama değil, YENİ sürümün `Ferrydpi.Updater.exe`'si staging klasöründen çalışarak günceller; yeni sürüm 90 sn içinde `state/update-ok` yazmazsa eski dosyalar geri konur. Kurulu modda `cache/updates` yalnızca SYSTEM/Yöneticilere yazılabilir ve doğrulanan dosya çalıştırılana kadar yazmaya kilitli tutulur. "Beta sürümleri de al" 1.0'a kadar kilitli açık; İngilizce sürüm notu şimdilik release sayfasına bağlantı.
+- **Neden:** Kendi kullandığı runtime dosyalarını çalışan bir süreç değiştiremez; ProgramData'da standart kullanıcılar dosya oluşturabildiği için indirilen kurulumun değiştirilmesi önlenmeli.
+- **Alternatifler:** Native AOT tek dosyalık güncelleyici (C++ araç zinciri gerekir), PowerShell betiği (antivirüs ve güvenilirlik sorunu).
+

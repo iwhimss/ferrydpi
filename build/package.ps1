@@ -61,6 +61,10 @@ if ($LASTEXITCODE -ne 0) { throw 'Publish failed' }
 dotnet publish (Join-Path $root 'src/Ferrydpi.Service/Ferrydpi.Service.csproj') -c Release -r win-x64 --self-contained true `
     -p:PublishTrimmed=false -p:PublishReadyToRun=$r2r -p:DebugType=none -p:GenerateDocumentationFile=false -o $stage -nologo
 if ($LASTEXITCODE -ne 0) { throw 'Service publish failed' }
+# Portable updates are applied by the updater shipped with the NEW version (runs from its staging folder).
+dotnet publish (Join-Path $root 'src/Ferrydpi.Updater/Ferrydpi.Updater.csproj') -c Release -r win-x64 --self-contained true `
+    -p:PublishTrimmed=false -p:PublishReadyToRun=$r2r -p:DebugType=none -p:GenerateDocumentationFile=false -o $stage -nologo
+if ($LASTEXITCODE -ne 0) { throw 'Updater publish failed' }
 
 # 4. Engines must match the lock file byte for byte.
 $lock = Get-Content (Join-Path $root 'deps.lock.json') -Raw | ConvertFrom-Json

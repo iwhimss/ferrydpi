@@ -43,6 +43,24 @@ internal static class Composition
         services.AddSingleton<FinderViewModel>();
         services.AddSingleton<LogsViewModel>();
         services.AddSingleton<SettingsViewModel>();
+        services.AddSingleton(sp =>
+        {
+            var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+            http.DefaultRequestHeaders.UserAgent.ParseAdd($"Ferrydpi/{AppActions.Version}");
+            return new Ferrydpi.Core.Updates.UpdateChecker(http, sp.GetRequiredService<SignatureVerifier>(), sp.GetRequiredService<SettingsStore>(),
+                sp.GetRequiredService<AppPaths>().State("update-check.json"), Ferrydpi.Core.Updates.SemVersion.Parse(AppActions.Version),
+                sp.GetRequiredService<ILogger<Ferrydpi.Core.Updates.UpdateChecker>>());
+        });
+        services.AddSingleton(sp =>
+        {
+            // Downloads can take minutes; the stream is read in chunks so no overall timeout.
+            var http = new HttpClient { Timeout = System.Threading.Timeout.InfiniteTimeSpan };
+            http.DefaultRequestHeaders.UserAgent.ParseAdd($"Ferrydpi/{AppActions.Version}");
+            var paths = sp.GetRequiredService<AppPaths>();
+            return new Ferrydpi.Core.Updates.UpdateDownloader(http, System.IO.Path.Combine(paths.CacheDirectory, "updates"),
+                restrictAccess: !paths.IsPortable && Elevation.IsElevated, sp.GetRequiredService<ILogger<Ferrydpi.Core.Updates.UpdateDownloader>>());
+        });
+        services.AddSingleton<UpdateCoordinator>();
         services.AddSingleton<AboutViewModel>();
         services.AddSingleton<FirstRunViewModel>();
         services.AddSingleton<ShellViewModel>();
@@ -58,6 +76,8 @@ internal static class Composition
         app.MainWindow = shell;
         services.GetRequiredService<RemoteStrategySource>().Start();
         services.GetRequiredService<LifecycleService>().Start();
+        services.GetRequiredService<UpdateCoordinator>().OnStarted(args);
+        if (!args.Contains("--snap")) services.GetRequiredService<Ferrydpi.Core.Updates.UpdateChecker>().Start();
         singleInstance.ActivationRequested += (_, _) => app.Dispatcher.Invoke(shell.BringToFront);
         singleInstance.StartListening();
         // Started by the sign-in task: stay in the tray and connect with the saved strategy.
