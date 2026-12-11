@@ -50,6 +50,9 @@ public sealed class AppSettings
     /// <summary>When the system DNS gives no answer during a search, ask DoH once to tell blocking from a missing name.</summary>
     public bool DnsCheckWithDoh { get; set; } = true;
 
+    /// <summary>Minutes between health checks while connected: 5, 10 or 30; 0 = off.</summary>
+    public int HealthCheckMinutes { get; set; } = 10;
+
     /// <summary>"Skip this version": not offered automatically again (a manual check still shows it).</summary>
     public string? SkippedUpdateVersion { get; set; }
 

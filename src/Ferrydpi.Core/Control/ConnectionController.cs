@@ -43,7 +43,8 @@ public sealed record ConnectionStatus(
     string? Engine = null,
     System.Net.IPEndPoint? Proxy = null,
     EngineError? FellBackFrom = null,
-    IReadOnlyList<string>? ActiveProfiles = null)
+    IReadOnlyList<string>? ActiveProfiles = null,
+    Health.HealthReport? Health = null)
 {
     public static readonly ConnectionStatus Stopped = new(ConnectionState.Stopped);
 
@@ -78,7 +79,9 @@ public sealed class ConnectionController : IConnection
         StrategyMemory memory,
         AsnResolver asn,
         ILogger<ConnectionController> logger,
-        DnsProtection? dns = null)
+        DnsProtection? dns = null,
+        Health.HealthHistory? healthHistory = null,
+        HttpClient? internetHttp = null)
     {
         _dns = dns;
         if (dns is not null) dns.Changed += (_, _) => StatusChanged?.Invoke(this, Status);
@@ -93,6 +96,15 @@ public sealed class ConnectionController : IConnection
         _logger = logger;
         foreach (var e in _engines) e.StateChanged += OnEngineStateChanged;
         _finder.CandidateTested += (_, r) => CandidateTested?.Invoke(this, r);
+        var http = internetHttp ?? new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
+        _healthHistory = healthHistory;
+        _health = new Health.HealthMonitor(
+            ct => _finder.QuickVerifyAsync(Primary, new ProbeContext { Socks5 = _engine.ProxyEndpoint }, ct),
+            ct => Health.InternetCheck.RunAsync(http, ct),
+            () => TimeSpan.FromMinutes(Math.Max(0, _settings.Current.HealthCheckMinutes)),
+            healthHistory, logger);
+        _health.Changed += (_, r) => OnHealth(r);
+        settings.Changed += (_, s) => OnHealthSettings(s);
     }
 
     public event EventHandler<CandidateReport>? CandidateTested;
@@ -489,8 +501,57 @@ public sealed class ConnectionController : IConnection
 
     private void Publish(ConnectionStatus status)
     {
+        if (status.State == ConnectionState.Connected)
+        {
+            if (!_health.IsRunning) _health.Start();
+            if (status.Health is null && _health.IsRunning) status = status with { Health = _health.Report };
+        }
+        else if (_health.IsRunning)
+        {
+            _health.Stop();
+        }
+
         Status = status;
         StatusChanged?.Invoke(this, status);
+    }
+
+    // ---------- health ----------
+    private readonly Health.HealthMonitor _health;
+
+    public Health.HealthHistory HealthHistory => _healthHistory ??= new Health.HealthHistory();
+
+    private Health.HealthHistory? _healthHistory;
+
+    /// <summary>Network change, wake-up, unlock: check again in a few seconds.</summary>
+    public void TriggerHealthCheck() => _health.TriggerSoon();
+
+    private void OnHealth(Health.HealthReport report)
+    {
+        if (Status.State != ConnectionState.Connected) return;
+        var wasBroken = Status.Health?.State == Health.HealthState.Broken;
+        if (report.State == Health.HealthState.Broken && !wasBroken && _engine.CurrentRequest is { } request)
+        {
+            // The next search tries the second best strategy first.
+            var primary = request.Profiles.FirstOrDefault(r => r.Profile.Id == Primary.Id);
+            if (primary?.Strategies.Tcp is { } tcp) _memory.Record(_asn.Current?.Asn, tcp.Id, passed: false, Primary.Id);
+            _logger.LogWarning("Health: the running strategy stopped working");
+        }
+
+        Publish(Status with { Health = report });
+    }
+
+    private void OnHealthSettings(AppSettings s)
+    {
+        if (Status.State != ConnectionState.Connected) return;
+        if (s.HealthCheckMinutes <= 0 && _health.IsRunning)
+        {
+            _health.Stop();
+            Publish(Status with { Health = null });
+        }
+        else if (s.HealthCheckMinutes > 0 && !_health.IsRunning)
+        {
+            _health.Start();
+        }
     }
 
     private sealed class SyncProgress(Action<FinderProgress> report) : IProgress<FinderProgress>

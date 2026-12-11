@@ -1,7 +1,7 @@
 # v0.7.0 — Sağlık kontrolü, oyun uyumluluğu ve Defender rehberi
 
-**Durum:** Planlanıyor
-**Başlangıç:** —
+**Durum:** Uygulanıyor
+**Başlangıç:** 2026-12-11
 **GDD'den seçilen sistem(ler):** Sağlık kontrolü, Oyun uyumluluk modu, Defender bilgi ekranı + SSS
 
 ## Amaç
@@ -9,8 +9,8 @@ Ferrydpi çalışırken stratejinin bozulduğunu fark edip kullanıcıya tek tı
 
 ## Kapsam
 ### Yeni özellikler
-- [ ] Sürüm bilgisini güncelle (0.7.0).
-- [ ] Arka plan sağlık kontrolü ve yeniden arama akışı (faz 1)
+- [x] Sürüm bilgisini güncelle (0.7.0).
+- [x] Arka plan sağlık kontrolü ve yeniden arama akışı (faz 1)
 - [ ] Oyun uyumluluk modu: anti-cheat süreç izleme ve otomatik eylem (faz 2)
 - [ ] Defender/antivirüs bilgi ekranı ve SSS sayfası (faz 3)
 ### Sorunlar
@@ -21,7 +21,7 @@ Ferrydpi çalışırken stratejinin bozulduğunu fark edip kullanıcıya tek tı
 ## Fazlar
 | # | Faz | Durum | Detay |
 |---|-----|-------|-------|
-| 1 | Sağlık kontrolü | Bekliyor | `faz-01.md` |
+| 1 | Sağlık kontrolü | Bitti | `faz-01.md` |
 | 2 | Oyun uyumluluk modu | Bekliyor | `faz-02.md` |
 | 3 | Defender rehberi, SSS ve sürüm sonu | Bekliyor | `faz-03.md` |
 

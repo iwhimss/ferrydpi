@@ -60,6 +60,23 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     private AppSettings S => _settings.Current;
 
+    public bool Health5 { get => S.HealthCheckMinutes == 5; set { if (value) SetHealth(5); } }
+
+    public bool Health10 { get => S.HealthCheckMinutes == 10; set { if (value) SetHealth(10); } }
+
+    public bool Health30 { get => S.HealthCheckMinutes == 30; set { if (value) SetHealth(30); } }
+
+    public bool HealthOff { get => S.HealthCheckMinutes <= 0; set { if (value) SetHealth(0); } }
+
+    private void SetHealth(int minutes)
+    {
+        _settings.Update(s => s.HealthCheckMinutes = minutes);
+        OnPropertyChanged(nameof(Health5));
+        OnPropertyChanged(nameof(Health10));
+        OnPropertyChanged(nameof(Health30));
+        OnPropertyChanged(nameof(HealthOff));
+    }
+
     // ---------- DNS protection ----------
     private readonly DialogService _dialogs;
     private bool _dnsBusy;

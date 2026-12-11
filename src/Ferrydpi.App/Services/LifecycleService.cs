@@ -45,6 +45,8 @@ public sealed class LifecycleService(
     {
         var previous = session.MarkLaunched();
         engine.StateChanged += OnEngineStateChanged;
+        Microsoft.Win32.SystemEvents.PowerModeChanged += OnPowerModeChanged;
+        Microsoft.Win32.SystemEvents.SessionSwitch += OnSessionSwitch;
 
         _tray = new TrayIconService(controller, shell);
         _tray.OpenRequested += (_, _) =>
@@ -52,6 +54,13 @@ public sealed class LifecycleService(
             window.BringToFront();
             if (_updateNoticePending) shell.Navigate(Page.About);
             _updateNoticePending = false;
+            if (_healthNoticePending && controller.Status.Health?.State == Ferrydpi.Core.Health.HealthState.Broken && !controller.IsSearching)
+            {
+                shell.Navigate(Page.Finder);
+                _ = controller.SearchAsync(fullScan: false);
+            }
+
+            _healthNoticePending = false;
         };
         _tray.SearchRequested += (_, _) =>
         {
@@ -157,6 +166,13 @@ public sealed class LifecycleService(
     {
         var previous = _lastStatus;
         _lastStatus = status;
+        if (status.Health?.State == Ferrydpi.Core.Health.HealthState.Broken && previous.Health?.State != Ferrydpi.Core.Health.HealthState.Broken)
+        {
+            _healthNoticePending = settings.Current.ShowNotifications;
+            NotifyIfAway(Loc.Get("Notify_Broken_Title"), Loc.Get("Notify_Broken_Body"), isError: true);
+            return;
+        }
+
         if (status.State != ConnectionState.Error || previous.State == ConnectionState.Error) return;
 
         // Only failures the user would otherwise miss; the home screen already explains them.
@@ -194,6 +210,18 @@ public sealed class LifecycleService(
 
     private string? _notifiedVersion;
     private bool _updateNoticePending;
+    private bool _healthNoticePending;
+
+    // Wake-up and unlock: one health check soon (local engine only; the service sees network changes itself).
+    private void OnPowerModeChanged(object? sender, Microsoft.Win32.PowerModeChangedEventArgs e)
+    {
+        if (e.Mode == Microsoft.Win32.PowerModes.Resume && controller is ConnectionController local) local.TriggerHealthCheck();
+    }
+
+    private void OnSessionSwitch(object? sender, Microsoft.Win32.SessionSwitchEventArgs e)
+    {
+        if (e.Reason == Microsoft.Win32.SessionSwitchReason.SessionUnlock && controller is ConnectionController local) local.TriggerHealthCheck();
+    }
 
     private void OnUpdate(Ferrydpi.Core.Updates.UpdateCheckResult? result)
     {

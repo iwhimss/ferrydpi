@@ -378,3 +378,18 @@ Finder_DnsPoisoned	Your network's DNS gives wrong answers for these sites. Turni
 Finder_DnsPoisoned_Action	Open DNS settings	DNS ayarlarını aç
 Maint_DnsRestored	DNS settings restored	DNS ayarları geri yüklendi
 Maint_DnsRestoreFailed	{0} network adapters kept the changed DNS	{0} ağ bağdaştırıcısında değiştirilmiş DNS kaldı
+Settings_Health	Health check	Sağlık kontrolü
+Settings_Health_Help	While connected, Ferrydpi checks now and then that Discord still opens. If it fails three times in a row while the internet works (checked with Windows' own test address, msftconnecttest.com), you are told and can search again.	Bağlıyken Ferrydpi ara sıra Discord'un hâlâ açıldığını denetler. İnternet çalışırken (Windows'un kendi test adresiyle, msftconnecttest.com) art arda üç kez başarısız olursa haber verir, yeniden arayabilirsin.
+Settings_Health_5	Every 5 min	5 dakikada bir
+Settings_Health_10	Every 10 min	10 dakikada bir
+Settings_Health_30	Every 30 min	30 dakikada bir
+Settings_Health_Off	Off	Kapalı
+Home_Health_Ok	Checked at {0}: working	{0} denetimi: çalışıyor
+Home_Health_Pending	Health check waiting	Sağlık kontrolü bekliyor
+Home_Health_Suspect	A check failed; trying again shortly	Bir denetim başarısız; birazdan yeniden deneniyor
+Home_Health_Offline	No internet right now; the strategy is not blamed	Şu an internet yok; strateji suçlanmıyor
+Home_Health_Broken	The strategy stopped working	Strateji çalışmayı bıraktı
+Home_Health_Broken_Body	Discord did not open in the last three checks although the internet works. A new search tries the next best strategy first.	İnternet çalışmasına rağmen son üç denetimde Discord açılmadı. Yeni arama önce bir sonraki en iyi stratejiyi dener.
+Home_Health_Search	Find a new strategy	Yeni strateji bul
+Notify_Broken_Title	Discord connection lost	Discord bağlantısı koptu
+Notify_Broken_Body	The strategy stopped working. Click to search for a new one.	Strateji çalışmayı bıraktı. Yenisini aramak için tıkla.

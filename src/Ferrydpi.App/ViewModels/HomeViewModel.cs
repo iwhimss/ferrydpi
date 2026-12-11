@@ -68,6 +68,29 @@ public sealed partial class HomeViewModel : ObservableObject
 
     public string ProfileName => "Discord";
 
+    // ---------- health ----------
+    [ObservableProperty] private string? _healthText;
+    [ObservableProperty] private bool _healthBroken;
+
+    private void UpdateHealth(ConnectionStatus s)
+    {
+        var h = s.State == ConnectionState.Connected ? s.Health : null;
+        HealthBroken = h?.State == Ferrydpi.Core.Health.HealthState.Broken;
+        var time = h?.LastCheck?.ToLocalTime().ToString("HH:mm", System.Globalization.CultureInfo.CurrentCulture);
+        HealthText = h?.State switch
+        {
+            Ferrydpi.Core.Health.HealthState.Healthy => Loc.Format("Home_Health_Ok", time ?? string.Empty),
+            Ferrydpi.Core.Health.HealthState.Suspect => Loc.Get("Home_Health_Suspect"),
+            Ferrydpi.Core.Health.HealthState.Offline => Loc.Get("Home_Health_Offline"),
+            Ferrydpi.Core.Health.HealthState.Broken => Loc.Get("Home_Health_Broken"),
+            Ferrydpi.Core.Health.HealthState.Unknown => Loc.Get("Home_Health_Pending"),
+            _ => null,
+        };
+    }
+
+    [CommunityToolkit.Mvvm.Input.RelayCommand]
+    private Task SearchAgain() => _controller.SearchAsync(fullScan: false);
+
     /// <summary>"DNS protected: Cloudflare" while DNS protection is on; hidden otherwise.</summary>
     public string? DnsText => _controller.Dns is { State: Ferrydpi.Core.Dns.DnsProtectionState.On } d
         ? Loc.Format("Home_Dns_On", Ferrydpi.Core.Dns.DohProvider.Get(d.ProviderId ?? string.Empty).Name)
@@ -170,6 +193,7 @@ public sealed partial class HomeViewModel : ObservableObject
         ShowModeToggle = s.State is ConnectionState.Stopped or ConnectionState.Error;
         var safeOnly = _controller.Mode == EngineMode.SafeOnly;
         ModeToggleLabel = Loc.Get(safeOnly ? "Home_Mode_Normal" : "Home_Mode_Safe");
+        UpdateHealth(s);
         ModeText = Loc.Format("Home_ModeLine", Loc.Get("Mode_" + _controller.Mode)) + (s.State == ConnectionState.Connected && s.Engine is { } engine ? $" · {EngineName(engine)}" : string.Empty);
 
         switch (s.State)

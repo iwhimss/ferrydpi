@@ -384,4 +384,19 @@ Ayrıntılar log'a yazıldı. Ayarlar'dan bir tanı raporu oluşturup GitHub'dak
   <data name="Finder_DnsPoisoned_Action" xml:space="preserve"><value>DNS ayarlarını aç</value></data>
   <data name="Maint_DnsRestored" xml:space="preserve"><value>DNS ayarları geri yüklendi</value></data>
   <data name="Maint_DnsRestoreFailed" xml:space="preserve"><value>{0} ağ bağdaştırıcısında değiştirilmiş DNS kaldı</value></data>
+  <data name="Settings_Health" xml:space="preserve"><value>Sağlık kontrolü</value></data>
+  <data name="Settings_Health_Help" xml:space="preserve"><value>Bağlıyken Ferrydpi ara sıra Discord'un hâlâ açıldığını denetler. İnternet çalışırken (Windows'un kendi test adresiyle, msftconnecttest.com) art arda üç kez başarısız olursa haber verir, yeniden arayabilirsin.</value></data>
+  <data name="Settings_Health_5" xml:space="preserve"><value>5 dakikada bir</value></data>
+  <data name="Settings_Health_10" xml:space="preserve"><value>10 dakikada bir</value></data>
+  <data name="Settings_Health_30" xml:space="preserve"><value>30 dakikada bir</value></data>
+  <data name="Settings_Health_Off" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="Home_Health_Ok" xml:space="preserve"><value>{0} denetimi: çalışıyor</value></data>
+  <data name="Home_Health_Pending" xml:space="preserve"><value>Sağlık kontrolü bekliyor</value></data>
+  <data name="Home_Health_Suspect" xml:space="preserve"><value>Bir denetim başarısız; birazdan yeniden deneniyor</value></data>
+  <data name="Home_Health_Offline" xml:space="preserve"><value>Şu an internet yok; strateji suçlanmıyor</value></data>
+  <data name="Home_Health_Broken" xml:space="preserve"><value>Strateji çalışmayı bıraktı</value></data>
+  <data name="Home_Health_Broken_Body" xml:space="preserve"><value>İnternet çalışmasına rağmen son üç denetimde Discord açılmadı. Yeni arama önce bir sonraki en iyi stratejiyi dener.</value></data>
+  <data name="Home_Health_Search" xml:space="preserve"><value>Yeni strateji bul</value></data>
+  <data name="Notify_Broken_Title" xml:space="preserve"><value>Discord bağlantısı koptu</value></data>
+  <data name="Notify_Broken_Body" xml:space="preserve"><value>Strateji çalışmayı bıraktı. Yenisini aramak için tıkla.</value></data>
 </root>

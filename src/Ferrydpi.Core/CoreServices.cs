@@ -90,7 +90,9 @@ public static class CoreServices
         services.AddSingleton(sp => new ConnectionController(
             sp.GetServices<IEngine>(), sp.GetRequiredService<StrategyFinder>(), sp.GetRequiredService<StrategyCatalog>(),
             sp.GetRequiredService<ProfileStore>(), sp.GetRequiredService<SettingsStore>(), sp.GetRequiredService<StrategyMemory>(),
-            sp.GetRequiredService<AsnResolver>(), sp.GetRequiredService<ILogger<ConnectionController>>(), sp.GetRequiredService<Dns.DnsProtection>()));
+            sp.GetRequiredService<AsnResolver>(), sp.GetRequiredService<ILogger<ConnectionController>>(), sp.GetRequiredService<Dns.DnsProtection>(),
+            sp.GetRequiredService<Health.HealthHistory>()));
+        services.AddSingleton(sp => new Health.HealthHistory(sp.GetRequiredService<AppPaths>().State("health-history.json")));
         services.AddSingleton<WinDivertService>();
         services.AddSingleton(sp => new ChangeKinds()
             .Register(DriverChange.KindName, _ => new DriverChange(sp.GetRequiredService<WinDivertService>()))

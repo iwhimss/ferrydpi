@@ -119,6 +119,23 @@
               <c:IconView Size="16" Icon="{StaticResource Icon.Lock}" Foreground="{DynamicResource Brush.TextSecondary}" Margin="0,0,8,0" VerticalAlignment="Center" />
               <TextBlock Text="{Binding ModeText}" Style="{StaticResource Text.Help}" VerticalAlignment="Center" />
             </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0" Visibility="{Binding HealthText, Converter={x:Static c:NullToCollapsed.Instance}}">
+              <c:IconView Size="16" Icon="{StaticResource Icon.Refresh}" Foreground="{DynamicResource Brush.TextSecondary}" Margin="0,0,8,0" VerticalAlignment="Center" />
+              <m:SwapText Text="{Binding HealthText}" TextStyle="{StaticResource Text.Help}" VerticalAlignment="Center" />
+            </StackPanel>
+            <Border Style="{StaticResource Panel.Inner}" Margin="0,12,0,0" Visibility="{Binding HealthBroken, Converter={StaticResource Vis}}" m:Motion.FloatRise="0">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <c:IconView Size="16" Icon="{StaticResource Icon.Alert}" Foreground="{DynamicResource Brush.Warning}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="{loc:Str Home_Health_Broken_Body}" Style="{StaticResource Text.Help}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                <Button Grid.Column="2" Style="{StaticResource Button.Secondary}" Content="{loc:Str Home_Health_Search}" Command="{Binding SearchAgainCommand}"
+                        c:Ui.Icon="{StaticResource Icon.Radar}" Margin="12,0,0,0" />
+              </Grid>
+            </Border>
             <StackPanel Orientation="Horizontal" Margin="0,8,0,0" Visibility="{Binding DnsText, Converter={x:Static c:NullToCollapsed.Instance}}">
               <c:IconView Size="16" Icon="{StaticResource Icon.ShieldCheck}" Foreground="{DynamicResource Brush.Success}" Margin="0,0,8,0" VerticalAlignment="Center" />
               <TextBlock Text="{Binding DnsText}" Style="{StaticResource Text.Help}" VerticalAlignment="Center" />

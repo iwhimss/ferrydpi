@@ -6,16 +6,16 @@
 **Son güncelleme:** 2026-12-11 — claude
 **Yayındaki sürüm:** yok (v0.1.0–v0.6.0 kullanıcı testi bekliyor; etiket atılmadı)
 **Aktif sürüm:** v0.7.0 → `docs/plans/v0.7.0/plan.md`
-**Aktif faz:** Faz 1 (başlanmadı)
+**Aktif faz:** Faz 2 — Oyun uyumluluk modu (başlanmadı)
 
 ## Son oturumda yapılanlar
-- v0.3.0–v0.6.0 bitti (Test bekliyor). v0.6.0: DNS koruması (Win11 yerel DoH, Win10 yerel yönlendirici, adaptör yedek/geri yükleme, ağ değişimi, zehirleme algılama, Ayarlar DNS kartı). 181 test geçiyor. Testler: `docs/plans/v0.6.0/TEST.md`.
+- v0.3.0–v0.6.0 bitti (Test bekliyor). v0.7.0 faz 1 (sağlık kontrolü: 3 ardışık başarısızlık kuralı, internet yok ayrımı, uyanma/ağ değişimi tetikleyicisi, bildirim + yeniden arama, 24 saatlik geçmiş tanı raporunda) bitti. 188 test geçiyor. Oturum 5 saatlik kullanım limitinin %75'ine yaklaştığı için burada durdu.
 
 ## Yarım kalanlar
 - v0.1.0 ve v0.2.0 TEST.md maddeleri kullanıcı testinde; motorla ilgili (★) maddeler gerçek engelli bağlantıda ilk kez orada çalışacak.
 
 ## Sıradaki adım
-- v0.7.0 planını oku ve Faz 1'e başla.
+- v0.7.0 faz 2: oyun uyumluluk modu (`docs/plans/v0.7.0/faz-02.md`). Açık sorular (Vanguard, varsayılan eylem) için plandaki öneriler: güvenli moda geç.
 
 ## Bilinen sorunlar / dikkat edilecekler
 - Bu makinede Defender zapret arşivini (`Trojan:Win32/Suschil!rfn`, sezgisel tespit) karantinaya alıyor; kullanıcıya anlatıldı, karar onda; zapret yerelde yok. ByeDPI var (`artifacts/engines/byedpi`). Motorlu paket CI'da (`v*` etiketi) üretilir. Defender ayarlarına dokunulmaz.

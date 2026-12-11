@@ -40,6 +40,14 @@
             <RadioButton Style="{StaticResource Segment}" GroupName="Mode" Content="{loc:Str Mode_SafeFirst}" IsChecked="{Binding ModeSafeFirst}" />
             <RadioButton Style="{StaticResource Segment}" GroupName="Mode" Content="{loc:Str Mode_SafeOnly}" IsChecked="{Binding ModeSafeOnly}" />
           </WrapPanel>
+          <TextBlock Text="{loc:Str Settings_Health}" Style="{StaticResource Text.Body}" Margin="0,24,0,0" />
+          <TextBlock Text="{loc:Str Settings_Health_Help}" Style="{StaticResource Text.Help}" Margin="0,4,0,8" TextWrapping="Wrap" />
+          <WrapPanel>
+            <RadioButton Style="{StaticResource Chip.Toggle}" GroupName="Health" Content="{loc:Str Settings_Health_5}" IsChecked="{Binding Health5}" Margin="0,0,8,8" />
+            <RadioButton Style="{StaticResource Chip.Toggle}" GroupName="Health" Content="{loc:Str Settings_Health_10}" IsChecked="{Binding Health10}" Margin="0,0,8,8" />
+            <RadioButton Style="{StaticResource Chip.Toggle}" GroupName="Health" Content="{loc:Str Settings_Health_30}" IsChecked="{Binding Health30}" Margin="0,0,8,8" />
+            <RadioButton Style="{StaticResource Chip.Toggle}" GroupName="Health" Content="{loc:Str Settings_Health_Off}" IsChecked="{Binding HealthOff}" Margin="0,0,8,8" />
+          </WrapPanel>
           <Border Style="{StaticResource Panel.Inner}" Margin="0,16,0,0" Visibility="{Binding ProxyAddress, Converter={x:Static c:NullToCollapsed.Instance}}">
             <Grid>
               <Grid.ColumnDefinitions>

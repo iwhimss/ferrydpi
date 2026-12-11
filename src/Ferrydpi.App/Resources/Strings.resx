@@ -384,4 +384,19 @@ The details were written to the log. You can create a diagnostic report from Set
   <data name="Finder_DnsPoisoned_Action" xml:space="preserve"><value>Open DNS settings</value></data>
   <data name="Maint_DnsRestored" xml:space="preserve"><value>DNS settings restored</value></data>
   <data name="Maint_DnsRestoreFailed" xml:space="preserve"><value>{0} network adapters kept the changed DNS</value></data>
+  <data name="Settings_Health" xml:space="preserve"><value>Health check</value></data>
+  <data name="Settings_Health_Help" xml:space="preserve"><value>While connected, Ferrydpi checks now and then that Discord still opens. If it fails three times in a row while the internet works (checked with Windows' own test address, msftconnecttest.com), you are told and can search again.</value></data>
+  <data name="Settings_Health_5" xml:space="preserve"><value>Every 5 min</value></data>
+  <data name="Settings_Health_10" xml:space="preserve"><value>Every 10 min</value></data>
+  <data name="Settings_Health_30" xml:space="preserve"><value>Every 30 min</value></data>
+  <data name="Settings_Health_Off" xml:space="preserve"><value>Off</value></data>
+  <data name="Home_Health_Ok" xml:space="preserve"><value>Checked at {0}: working</value></data>
+  <data name="Home_Health_Pending" xml:space="preserve"><value>Health check waiting</value></data>
+  <data name="Home_Health_Suspect" xml:space="preserve"><value>A check failed; trying again shortly</value></data>
+  <data name="Home_Health_Offline" xml:space="preserve"><value>No internet right now; the strategy is not blamed</value></data>
+  <data name="Home_Health_Broken" xml:space="preserve"><value>The strategy stopped working</value></data>
+  <data name="Home_Health_Broken_Body" xml:space="preserve"><value>Discord did not open in the last three checks although the internet works. A new search tries the next best strategy first.</value></data>
+  <data name="Home_Health_Search" xml:space="preserve"><value>Find a new strategy</value></data>
+  <data name="Notify_Broken_Title" xml:space="preserve"><value>Discord connection lost</value></data>
+  <data name="Notify_Broken_Body" xml:space="preserve"><value>The strategy stopped working. Click to search for a new one.</value></data>
 </root>

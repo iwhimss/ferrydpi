@@ -37,7 +37,8 @@ public sealed class AppActions(
     AsnResolver asn,
     SettingsStore settings,
     AppPaths paths,
-    ILogger<AppActions> logger)
+    ILogger<AppActions> logger,
+    Ferrydpi.Core.Health.HealthHistory healthHistory)
 {
     public const string RepositoryUrl = "https://github.com/iwhimss/ferrydpi";
 
@@ -402,7 +403,10 @@ public sealed class AppActions(
             new("Engine files", check.IsOk ? $"ok ({check.Version})" : string.Join("; ", check.Issues.Select(i => $"{i.RelativePath} {i.Problem}"))),
             new("Conflicts", string.Join(", ", conflicts.Detect(new HashSet<int>()).Select(c => $"{c.ProcessName} {c.Kind}")) is { Length: > 0 } c ? c : "none"),
             new("WinDivert", string.Join(", ", driverStates.Select(kv => $"{kv.Key}={kv.Value}"))),
+            new("Health", controller.Status.Health is { } h ? $"{h.State} (failures {h.Failures})" : "off"),
+            new("DNS protection", $"{controller.Dns.State} {controller.Dns.ProviderId} {controller.Dns.Mode} {controller.Dns.Error}"),
         };
+        summary.AddRange(healthHistory.Summary());
 
         var probes = JsonSerializer.Serialize(controller.LastFinderResult, AtomicFile.JsonOptions);
         var settingsJson = JsonSerializer.Serialize(s, AtomicFile.JsonOptions);
