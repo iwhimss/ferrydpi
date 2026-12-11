@@ -229,7 +229,7 @@ public sealed class DnsProbe : IProbe
         var host = profile.Tests.TlsHosts[0];
         return ProbeRunner.Run(ProbeKind.Dns, host, context, cancellationToken, async token =>
         {
-            var addresses = await Dns.GetHostAddressesAsync(host, token).ConfigureAwait(false);
+            var addresses = await System.Net.Dns.GetHostAddressesAsync(host, token).ConfigureAwait(false);
             if (addresses.Length == 0) return (ProbeOutcome.Failed, "no-answer");
             return addresses.Any(IsSuspicious) ? (ProbeOutcome.Failed, "poisoned") : (ProbeOutcome.Passed, "ok");
         });
