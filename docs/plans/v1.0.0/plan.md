@@ -21,7 +21,7 @@ Beta turlarında biriken sorunlar kapatılır. Erişilebilirlik, çeviri ve belg
 |---|-----|-------|-------|
 | 1 | Kararlılık ve güvenlik | Bitti | aşağıda |
 | 2 | Erişilebilirlik, çeviri, belgeler | Bitti | aşağıda |
-| 3 | Yayın | Bekliyor | aşağıda |
+| 3 | Yayın | Kullanıcı bekliyor | aşağıda |
 
 ## Faz 1 — Kararlılık ve güvenlik
 - [x] Beta sorunlarını önem sırasıyla kapat; her biri için gerileme testi. (Henüz bildirilmiş sorun yok; TEST.md'ler kullanıcı testini bekliyor.)
