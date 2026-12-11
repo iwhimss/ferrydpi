@@ -23,6 +23,7 @@ public enum IpcCommand
     SearchProfile,
     SearchAll,
     ApplyProfiles,
+    SetDns,
 }
 
 public enum IpcMessageType { Request, Response, Event }
@@ -36,7 +37,8 @@ public sealed record IpcSnapshot(
     bool HasSavedStrategy,
     EngineMode Mode,
     string PrimaryProfileId,
-    FinderResult? LastFinderResult);
+    FinderResult? LastFinderResult,
+    Dns.DnsStatus? Dns = null);
 
 /// <summary>One JSON line on the pipe. Fields not used by a message type stay null.</summary>
 public sealed class IpcMessage
@@ -63,6 +65,12 @@ public sealed class IpcMessage
 
     /// <summary>SearchProfile only; must be a valid profile id (checked by the service).</summary>
     public string? ProfileId { get; set; }
+
+    /// <summary>SetDns only.</summary>
+    public bool? Enabled { get; set; }
+
+    /// <summary>SetDns only; a known provider id (checked by the service).</summary>
+    public string? ProviderId { get; set; }
 
     // Response
     public bool Ok { get; set; }

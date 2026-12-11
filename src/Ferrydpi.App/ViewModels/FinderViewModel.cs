@@ -26,6 +26,13 @@ public sealed partial class FinderViewModel : ObservableObject
     [ObservableProperty] private StatusItem _voice = new(StatusKind.Unknown, string.Empty);
     [ObservableProperty] private string _primaryLabel = string.Empty;
     [ObservableProperty] private bool _hasResult;
+    [ObservableProperty] private bool _dnsPoisoned;
+
+    /// <summary>"Open DNS settings" in the poisoning hint; the shell navigates.</summary>
+    public event EventHandler? OpenDnsSettingsRequested;
+
+    [RelayCommand]
+    private void OpenDnsSettings() => OpenDnsSettingsRequested?.Invoke(this, EventArgs.Empty);
 
     public FinderViewModel(IConnection controller, StrategyCatalog catalog)
     {
@@ -101,6 +108,7 @@ public sealed partial class FinderViewModel : ObservableObject
     private void OnCompleted(FinderResult r)
     {
         HasResult = true;
+        DnsPoisoned = r.DnsPoisoned && _controller.Dns.State != Ferrydpi.Core.Dns.DnsProtectionState.On;
         Summary = Loc.Get("Finder_Outcome_" + r.Outcome);
         if (r.Probes.Count > 0) ShowTests(r.Probes);
         Voice = r.Strategies.Voice is null

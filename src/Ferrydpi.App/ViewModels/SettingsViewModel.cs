@@ -20,8 +20,12 @@ public sealed partial class SettingsViewModel : ObservableObject
     private readonly IConnection _controller;
     private readonly ChangeLedger _ledger;
 
-    public SettingsViewModel(SettingsStore settings, ThemeManager theme, AppActions actions, AppPaths paths, IConnection controller, ChangeLedger ledger)
+    public SettingsViewModel(SettingsStore settings, ThemeManager theme, AppActions actions, AppPaths paths, IConnection controller, ChangeLedger ledger,
+        DialogService dialogs)
     {
+        _dialogs = dialogs;
+        DnsProviders = Ferrydpi.Core.Dns.DohProvider.All.Select(p => new DnsProviderOption(this, p.Id, p.Name)).ToList();
+        controller.StatusChanged += (_, _) => HomeViewModel.OnUi(RefreshDns);
         _settings = settings;
         _theme = theme;
         _actions = actions;
@@ -55,6 +59,122 @@ public sealed partial class SettingsViewModel : ObservableObject
     }
 
     private AppSettings S => _settings.Current;
+
+    // ---------- DNS protection ----------
+    private readonly DialogService _dialogs;
+    private bool _dnsBusy;
+
+    public IReadOnlyList<DnsProviderOption> DnsProviders { get; }
+
+    public bool DnsEnabled
+    {
+        get => _controller.Dns.State == Ferrydpi.Core.Dns.DnsProtectionState.On;
+        set
+        {
+            if (value != DnsEnabled) _ = SetDnsAsync(value, S.DnsProvider);
+        }
+    }
+
+    public bool DnsBusy
+    {
+        get => _dnsBusy;
+        private set
+        {
+            _dnsBusy = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(DnsStatusText));
+            RestoreDnsCommand.NotifyCanExecuteChanged();
+        }
+    }
+
+    public string DnsStatusText
+    {
+        get
+        {
+            if (DnsBusy) return Loc.Get("Settings_Dns_Working");
+            var d = _controller.Dns;
+            var name = Ferrydpi.Core.Dns.DohProvider.Get(d.ProviderId ?? S.DnsProvider).Name;
+            return d switch
+            {
+                { State: Ferrydpi.Core.Dns.DnsProtectionState.On } => Loc.Format("Settings_Dns_On", name),
+                { Error: Ferrydpi.Core.Dns.DnsProtectionError.PortInUse } => Loc.Get("Settings_Dns_PortInUse"),
+                { Error: Ferrydpi.Core.Dns.DnsProtectionError.RestoreFailed } or { PendingRestore: true } => Loc.Get("Settings_Dns_RestoreFailed"),
+                { Error: Ferrydpi.Core.Dns.DnsProtectionError.ApplyFailed } => Loc.Get("Settings_Dns_ApplyFailed"),
+                _ => Loc.Get("Settings_Dns_Off"),
+            };
+        }
+    }
+
+    public bool DnsHasProblem => _controller.Dns.State == Ferrydpi.Core.Dns.DnsProtectionState.Failed;
+
+    public bool DnsCheckWithDoh
+    {
+        get => S.DnsCheckWithDoh;
+        set
+        {
+            _settings.Update(s => s.DnsCheckWithDoh = value);
+            OnPropertyChanged();
+        }
+    }
+
+    internal async Task SelectProviderAsync(string id)
+    {
+        if (id == S.DnsProvider) return;
+        if (DnsEnabled) await SetDnsAsync(true, id, confirmed: true);
+        else _settings.Update(s => s.DnsProvider = id);
+        foreach (var p in DnsProviders) p.Refresh();
+    }
+
+    internal string SelectedProvider => S.DnsProvider;
+
+    private bool CanRestoreDns() => !DnsBusy && (_controller.Dns.State != Ferrydpi.Core.Dns.DnsProtectionState.Off || _controller.Dns.PendingRestore);
+
+    [RelayCommand(CanExecute = nameof(CanRestoreDns))]
+    private Task RestoreDns() => SetDnsAsync(false, S.DnsProvider);
+
+    /// <summary>Turning on changes the DNS of every network adapter: always asked first (backed up, undone when turned off).</summary>
+    private async Task SetDnsAsync(bool enabled, string providerId, bool confirmed = false)
+    {
+        if (enabled && !confirmed)
+        {
+            var ok = await _dialogs.ShowAsync(new DialogRequest
+            {
+                Title = Loc.Get("Settings_Dns_Confirm_Title"),
+                Body = Loc.Format("Settings_Dns_Confirm_Body", Ferrydpi.Core.Dns.DohProvider.Get(providerId).Name),
+                ConfirmText = Loc.Get("Settings_Dns_Confirm"),
+                CancelText = Loc.Get("Common_Cancel"),
+            });
+            if (!ok)
+            {
+                OnPropertyChanged(nameof(DnsEnabled));
+                return;
+            }
+        }
+
+        DnsBusy = true;
+        try
+        {
+            await _controller.SetDnsProtectionAsync(enabled, providerId);
+        }
+        catch (Exception ex) when (ex is IOException or TimeoutException or InvalidOperationException)
+        {
+            await _dialogs.ShowAsync(new DialogRequest { Title = Loc.Get("Settings_Dns_ApplyFailed"), Body = ex.Message, ConfirmText = Loc.Get("Common_Ok") });
+        }
+        finally
+        {
+            DnsBusy = false;
+            RefreshDns();
+        }
+    }
+
+    private void RefreshDns()
+    {
+        OnPropertyChanged(nameof(DnsEnabled));
+        OnPropertyChanged(nameof(DnsStatusText));
+        OnPropertyChanged(nameof(DnsHasProblem));
+        RestoreDnsCommand.NotifyCanExecuteChanged();
+        foreach (var p in DnsProviders) p.Refresh();
+    }
 
     // Language: null = follow Windows.
     public bool LangSystem { get => S.Language is null; set { if (value) SetLanguage(null); } }
@@ -214,4 +334,23 @@ public sealed partial class SettingsViewModel : ObservableObject
         _settings.Update(s => s.CloseBehavior = behavior);
         OnPropertyChanged(string.Empty);
     }
+}
+
+/// <summary>One DoH provider chip in Settings.</summary>
+public sealed class DnsProviderOption(SettingsViewModel owner, string id, string name) : ObservableObject
+{
+    public string Id { get; } = id;
+
+    public string Name { get; } = name;
+
+    public bool IsSelected
+    {
+        get => owner.SelectedProvider == Id;
+        set
+        {
+            if (value) _ = owner.SelectProviderAsync(Id);
+        }
+    }
+
+    internal void Refresh() => OnPropertyChanged(nameof(IsSelected));
 }

@@ -42,6 +42,14 @@ public sealed class AppSettings
     /// <summary>Also offer pre-releases. Every 0.x release is a pre-release, so this is forced on before 1.0.</summary>
     public bool IncludeBetaUpdates { get; set; } = true;
 
+    /// <summary>DNS protection (DoH). Off by default: it changes the DNS of the whole system.</summary>
+    public bool DnsProtection { get; set; }
+
+    public string DnsProvider { get; set; } = Dns.DohProvider.DefaultId;
+
+    /// <summary>When the system DNS gives no answer during a search, ask DoH once to tell blocking from a missing name.</summary>
+    public bool DnsCheckWithDoh { get; set; } = true;
+
     /// <summary>"Skip this version": not offered automatically again (a manual check still shows it).</summary>
     public string? SkippedUpdateVersion { get; set; }
 

@@ -50,6 +50,7 @@ public sealed partial class HomeViewModel : ObservableObject
         _actions = actions;
         _settings = settings;
         controller.StatusChanged += (_, _) => OnUi(Refresh);
+        controller.StatusChanged += (_, _) => OnUi(() => OnPropertyChanged(nameof(DnsText)));
         controller.FinderProgressChanged += (_, p) => OnUi(() =>
         {
             if (controller.Status.State == ConnectionState.Searching && p.Count > 0)
@@ -66,6 +67,11 @@ public sealed partial class HomeViewModel : ObservableObject
     }
 
     public string ProfileName => "Discord";
+
+    /// <summary>"DNS protected: Cloudflare" while DNS protection is on; hidden otherwise.</summary>
+    public string? DnsText => _controller.Dns is { State: Ferrydpi.Core.Dns.DnsProtectionState.On } d
+        ? Loc.Format("Home_Dns_On", Ferrydpi.Core.Dns.DohProvider.Get(d.ProviderId ?? string.Empty).Name)
+        : null;
 
     /// <summary>Enabled profiles after the primary one, with their state (filled by <see cref="ProfilesViewModel"/>).</summary>
     public System.Collections.ObjectModel.ObservableCollection<ProfileCardViewModel> OtherProfiles { get; } = new();

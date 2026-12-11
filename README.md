@@ -34,8 +34,8 @@ dotnet test Ferrydpi.sln
 ./build/package.ps1         # taşınabilir zip + kurulum dosyası (Inno Setup 6 gerekir): artifacts/release/
 ```
 
-## Şu anki kapsam (v0.5)
-Birden çok profil: Discord, Roblox ve kendi alan adı listelerin (içe/dışa aktarılabilir), her biri kendi stratejisiyle. Uygulama içinden imzalı otomatik güncelleme (kurulu ve taşınabilir sürüm). Kurulum dosyası ve tam kaldırıcı, isteğe bağlı arka plan servisi, oturum açılışında başlatma, değişiklik defteri, "Onar ve temizle".
+## Şu anki kapsam (v0.6)
+İsteğe bağlı DNS koruması (DoH): DNS zehirlemesi olan ağlarda sorgular şifreli gider, eski ayarlar her zaman geri yüklenir. Birden çok profil: Discord, Roblox ve kendi alan adı listelerin (içe/dışa aktarılabilir), her biri kendi stratejisiyle. Uygulama içinden imzalı otomatik güncelleme (kurulu ve taşınabilir sürüm). Kurulum dosyası ve tam kaldırıcı, isteğe bağlı arka plan servisi, oturum açılışında başlatma, değişiklik defteri, "Onar ve temizle".
 
 zapret motoru ve sürücüsüz güvenli mod (ByeDPI), Discord profili, iki motoru da deneyen strateji bulucu, Başlat/Durdur, güvenli modda "Discord'u aç", imzalı ve uzaktan güncellenen strateji listesi, log ekranı, Türkçe + İngilizce arayüz, sistem tepsisi, "Sürücüyü temizle", tanı raporu ve operatör algılama.
 
@@ -62,4 +62,4 @@ GPLv3. Üçüncü taraf bileşenler: zapret (MIT), ByeDPI (MIT), WinDivert (LGPL
 ---
 
 ## English summary
-Ferrydpi is a Windows tool that unblocks Discord (text **and** voice) and other sites blocked in Turkey, without requiring any technical knowledge. It does not implement its own DPI bypass. It wraps zapret (winws) and ByeDPI with an automatic strategy finder, a one-button UI, good logging, and a clean uninstall. There is no telemetry. The UI is available in Turkish and English. Requires Windows 10 1809+ / 11 x64. Licensed under GPLv3. **Status:** v0.5.0 beta: multiple profiles (Discord, Roblox, custom domain lists), signed in-app updates, installer with full uninstall, optional Windows service, driver-free safe mode (ByeDPI), signed remote strategy list. Installer and portable zip on the Releases page.
+Ferrydpi is a Windows tool that unblocks Discord (text **and** voice) and other sites blocked in Turkey, without requiring any technical knowledge. It does not implement its own DPI bypass. It wraps zapret (winws) and ByeDPI with an automatic strategy finder, a one-button UI, good logging, and a clean uninstall. There is no telemetry. The UI is available in Turkish and English. Requires Windows 10 1809+ / 11 x64. Licensed under GPLv3. **Status:** v0.6.0 beta: optional DNS protection (DoH, with full restore), multiple profiles (Discord, Roblox, custom domain lists), signed in-app updates, installer with full uninstall, optional Windows service, driver-free safe mode (ByeDPI), signed remote strategy list. Installer and portable zip on the Releases page.

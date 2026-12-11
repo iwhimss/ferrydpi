@@ -45,6 +45,20 @@
             </StackPanel>
           </Border>
 
+          <!-- DNS poisoning hint -->
+          <Border Style="{StaticResource Panel.Inner}" Margin="0,16,0,0" Visibility="{Binding DnsPoisoned, Converter={StaticResource Vis}}" m:Motion.FloatRise="0">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <c:IconView Size="16" Icon="{StaticResource Icon.ShieldAlert}" Foreground="{DynamicResource Brush.Warning}" Margin="0,2,8,0" VerticalAlignment="Top" />
+              <TextBlock Grid.Column="1" Text="{loc:Str Finder_DnsPoisoned}" Style="{StaticResource Text.Help}" TextWrapping="Wrap" VerticalAlignment="Center" />
+              <Button Grid.Column="2" Style="{StaticResource Button.Text}" Content="{loc:Str Finder_DnsPoisoned_Action}" Command="{Binding OpenDnsSettingsCommand}" Margin="8,0,0,0" />
+            </Grid>
+          </Border>
+
           <Grid Margin="0,16,0,0">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="140" />

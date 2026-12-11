@@ -4,6 +4,16 @@ Bu projedeki önemli değişiklikler burada tutulur. Sürüm numaraları SemVer 
 
 ## [Yayınlanmadı]
 
+## [v0.6.0] — 2026-12-11
+DNS koruması: DNS zehirlemesi olan ağlarda sorgular şifreli (DoH) gider.
+
+### Eklendi
+- Ayarlar > DNS koruması: aç/kapa (önce onay), sağlayıcı seçimi (Cloudflare, Quad9, Google, AdGuard), durum ve "DNS ayarlarını geri yükle".
+- Windows 11'de Windows'un kendi DoH desteği; Windows 10'da Ferrydpi içinde yalnızca bu bilgisayara açık bir DoH yönlendiricisi. DoH çalışmazsa düz DNS'e düşülmez.
+- Her adaptörün DNS ayarı değişiklikten önce kaydedilir; kapatınca, Ferrydpi kapanınca, çökme sonrası açılışta, Onar'da ve kaldırmada birebir geri yüklenir. Sonradan bağlanılan ağlar da korunur, VPN'lere dokunulmaz.
+- Strateji bulucu DNS zehirlemesini algılar ve korumayı önerir (DoH denetimi Ayarlar'dan kapatılabilir).
+- Ana ekranda "DNS korunuyor" satırı.
+
 ## [v0.5.0] — 2026-12-11
 Birden çok profil: Discord'un yanında Roblox ve kendi alan adı listelerin.
 

@@ -44,6 +44,15 @@ public sealed class InvertVisibility : IValueConverter
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => throw new NotSupportedException();
 }
 
+public sealed class InvertBool : IValueConverter
+{
+    public static readonly InvertBool Instance = new();
+
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture) => value is not true;
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => value is not true;
+}
+
 public sealed class NullToCollapsed : IValueConverter
 {
     public static readonly NullToCollapsed Instance = new();

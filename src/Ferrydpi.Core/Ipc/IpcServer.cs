@@ -44,7 +44,7 @@ public sealed class IpcServer : IAsyncDisposable
     public void Start() => _acceptLoop ??= Task.Run(() => AcceptLoopAsync(_cts.Token));
 
     public IpcSnapshot Snapshot() => new(_connection.Status, _connection.IsSearching, _connection.HasSavedStrategy, _connection.Mode,
-        _connection.PrimaryProfileId, _connection.LastFinderResult);
+        _connection.PrimaryProfileId, _connection.LastFinderResult, _connection.Dns);
 
     private async Task AcceptLoopAsync(CancellationToken ct)
     {
@@ -142,6 +142,9 @@ public sealed class IpcServer : IAsyncDisposable
                     break;
                 case IpcCommand.SearchAll: await _connection.SearchAllAsync(request.FullScan == true).ConfigureAwait(false); break;
                 case IpcCommand.ApplyProfiles: await _connection.ApplyProfilesAsync().ConfigureAwait(false); break;
+                case IpcCommand.SetDns when request.Enabled is { } on && (!on || Dns.DohProvider.All.Any(p => p.Id == request.ProviderId)):
+                    await _connection.SetDnsProtectionAsync(on, request.ProviderId ?? Dns.DohProvider.DefaultId).ConfigureAwait(false);
+                    break;
                 default:
                     response.Ok = false;
                     response.Error = "unsupported";

@@ -28,8 +28,19 @@ public sealed class SystemMaintenance(
     WinDivertService driver,
     EngineIntegrity integrity,
     AppPaths paths,
-    ILogger<SystemMaintenance>? logger = null)
+    ILogger<SystemMaintenance>? logger = null,
+    Dns.DnsLedger? dnsLedger = null,
+    Dns.IAdapterDns? adapterDns = null,
+    Dns.Win11NativeDoh? nativeDoh = null)
 {
+    /// <summary>DNS changes from the ledger are undone (the process that owned them is gone or already restored).</summary>
+    private void RestoreDns(List<MaintenanceItem> items)
+    {
+        if (dnsLedger is null || adapterDns is null || !dnsLedger.HasPendingChanges) return;
+        var failed = Dns.DnsRestore.Run(dnsLedger, adapterDns, nativeDoh);
+        items.Add(failed.Count == 0 ? new MaintenanceItem("DnsRestored") : new MaintenanceItem("DnsRestoreFailed", failed.Count.ToString(System.Globalization.CultureInfo.InvariantCulture), Problem: true));
+    }
+
     private readonly ILogger _logger = (ILogger?)logger ?? NullLogger.Instance;
 
     public async Task<MaintenanceReport> UninstallCleanupAsync(CancellationToken cancellationToken = default)
@@ -40,6 +51,7 @@ public sealed class SystemMaintenance(
         // The service owns the engine; stop it first so nothing restarts what we stop next.
         await Revert(new ServiceChange(Path.Combine(paths.AppDirectory, Ipc.PipeIdentity.ServiceExe)), "ServiceRemoved", items, cancellationToken).ConfigureAwait(false);
         StopOurEngines(items, force: true);
+        RestoreDns(items);
 
         var result = await ledger.RevertAllAsync(cancellationToken).ConfigureAwait(false);
         items.AddRange(result.Reverted.Select(e => new MaintenanceItem("Reverted", e.Record.Kind)));
@@ -62,7 +74,11 @@ public sealed class SystemMaintenance(
         _logger.LogInformation("Repair started");
 
         // A running service legitimately runs winws; only orphans are stopped.
-        if (!ServiceRunning()) StopOurEngines(items, force: false);
+        if (!ServiceRunning())
+        {
+            StopOurEngines(items, force: false);
+            RestoreDns(items);
+        }
 
         var interrupted = await ledger.RecoverInterruptedAsync(cancellationToken).ConfigureAwait(false);
         items.AddRange(interrupted.Select(e => new MaintenanceItem("Interrupted", e.Record.Kind)));

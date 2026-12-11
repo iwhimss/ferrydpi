@@ -1,3 +1,4 @@
+using Ferrydpi.Core.Dns;
 using Ferrydpi.Core.Engines;
 using Ferrydpi.Core.Engines.ByeDpi;
 using Ferrydpi.Core.Engines.Zapret;
@@ -76,8 +77,11 @@ public sealed class ConnectionController : IConnection
         SettingsStore settings,
         StrategyMemory memory,
         AsnResolver asn,
-        ILogger<ConnectionController> logger)
+        ILogger<ConnectionController> logger,
+        DnsProtection? dns = null)
     {
+        _dns = dns;
+        if (dns is not null) dns.Changed += (_, _) => StatusChanged?.Invoke(this, Status);
         _engines = engines.ToList();
         _engine = _engines.First();
         _finder = finder;
@@ -117,6 +121,30 @@ public sealed class ConnectionController : IConnection
     };
 
     public void SetMode(EngineMode mode) => _settings.Update(s => s.EngineMode = mode);
+
+    private readonly DnsProtection? _dns;
+
+    public DnsStatus Dns => _dns?.Status ?? DnsStatus.Off;
+
+    public async Task SetDnsProtectionAsync(bool enabled, string providerId)
+    {
+        var id = DohProvider.All.Any(p => p.Id == providerId) ? providerId : DohProvider.DefaultId;
+        _settings.Update(s =>
+        {
+            s.DnsProtection = enabled;
+            s.DnsProvider = id;
+        });
+        if (_dns is null) return;
+        if (enabled) await _dns.EnableAsync(id).ConfigureAwait(false);
+        else await _dns.RestoreAsync().ConfigureAwait(false);
+    }
+
+    /// <summary>At start of the process that owns the engine: undo leftovers, then re-enable if the user wants it.</summary>
+    public Task InitializeDnsAsync() =>
+        _dns?.StartupAsync(_settings.Current.DnsProtection, _settings.Current.DnsProvider) ?? Task.CompletedTask;
+
+    /// <summary>The owning process is exiting: the forwarder dies with it, so DNS goes back now (the choice stays saved).</summary>
+    public Task ShutdownDnsAsync() => _dns?.RestoreAsync() ?? Task.CompletedTask;
 
     public bool IsSearching => _searchCts is not null;
 

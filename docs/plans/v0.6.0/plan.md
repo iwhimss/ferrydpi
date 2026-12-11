@@ -1,6 +1,6 @@
 # v0.6.0 — DNS koruması (DoH)
 
-**Durum:** Uygulanıyor
+**Durum:** Test bekliyor
 **Başlangıç:** 2026-12-11
 **GDD'den seçilen sistem(ler):** DNS koruması (DoH)
 
@@ -11,17 +11,17 @@ DNS zehirlemesi olan bağlantılarda Discord ve diğer profil alan adları doğr
 ### Yeni özellikler
 - [x] Sürüm bilgisini güncelle (0.6.0).
 - [x] DoH çekirdeği: Windows 11'de yerel DoH, Windows 10'da gömülü yerel DoH yönlendiricisi (faz 1)
-- [ ] Adaptör yönetimi, yedek/geri yükleme, zehirleme algılama ve arayüz (faz 2)
+- [x] Adaptör yönetimi, yedek/geri yükleme, zehirleme algılama ve arayüz (faz 2)
 ### Sorunlar
-- [ ] v0.5 beta geri bildirimleri
+- [ ] v0.5 beta geri bildirimleri (henüz yok)
 ### Stil değişiklikleri
-- [ ] Ayarlar'a DNS bölümü, Ana ekrana DNS koruması rozeti
+- [x] Ayarlar'a DNS bölümü, Ana ekrana DNS koruması rozeti
 
 ## Fazlar
 | # | Faz | Durum | Detay |
 |---|-----|-------|-------|
 | 1 | DoH çekirdeği | Bitti | `faz-01.md` |
-| 2 | Adaptör yönetimi, arayüz ve sürüm sonu | Bekliyor | `faz-02.md` |
+| 2 | Adaptör yönetimi, arayüz ve sürüm sonu | Bitti | `faz-02.md` |
 
 ## Açık sorular
 - **Kapsam:** DoH tüm sistem DNS'ini etkiler (adaptör DNS'i değişir). Önerim: koruma varsayılan kapalı olsun; bulucu zehirleme tespit ederse önerilsin. "Yalnızca seçili profillere dokun" ilkesine en yakın yol bu. → Öneriyle devam edildi (varsayılan kapalı, açarken açık onay).

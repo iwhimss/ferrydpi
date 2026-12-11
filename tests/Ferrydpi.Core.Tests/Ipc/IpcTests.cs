@@ -71,6 +71,14 @@ internal sealed class FakeConnection : IConnection
         Calls.Add("ApplyProfiles");
         return Task.CompletedTask;
     }
+
+    public Ferrydpi.Core.Dns.DnsStatus Dns { get; set; } = Ferrydpi.Core.Dns.DnsStatus.Off;
+
+    public Task SetDnsProtectionAsync(bool enabled, string providerId)
+    {
+        Calls.Add($"dns:{enabled}:{providerId}");
+        return Task.CompletedTask;
+    }
     public void CancelSearch() => Calls.Add("cancel");
     public Task ConfirmVoiceAsync(bool works) { Calls.Add("voice:" + works); return Task.CompletedTask; }
     public void ForgetSaved() => Calls.Add("forget");

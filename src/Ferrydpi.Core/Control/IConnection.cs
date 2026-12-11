@@ -1,3 +1,4 @@
+using Ferrydpi.Core.Dns;
 using Ferrydpi.Core.Finder;
 using Ferrydpi.Core.Settings;
 
@@ -58,4 +59,10 @@ public interface IConnection
     void ForgetSaved();
 
     void SetMode(EngineMode mode);
+
+    /// <summary>DNS protection state (owned by whichever process runs the engine).</summary>
+    DnsStatus Dns { get; }
+
+    /// <summary>Saves the choice and turns protection on (provider) or off (everything restored).</summary>
+    Task SetDnsProtectionAsync(bool enabled, string providerId);
 }

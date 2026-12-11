@@ -4,18 +4,18 @@
 > Bu dosya, yeni açılan bir oturumun "nerede kalmıştık" sorusuna cevap verir.
 
 **Son güncelleme:** 2026-12-11 — claude
-**Yayındaki sürüm:** yok (v0.1.0–v0.5.0 kullanıcı testi bekliyor; etiket atılmadı)
-**Aktif sürüm:** v0.6.0 → `docs/plans/v0.6.0/plan.md`
-**Aktif faz:** Faz 2 — Adaptör yönetimi, arayüz ve sürüm sonu
+**Yayındaki sürüm:** yok (v0.1.0–v0.6.0 kullanıcı testi bekliyor; etiket atılmadı)
+**Aktif sürüm:** v0.7.0 → `docs/plans/v0.7.0/plan.md`
+**Aktif faz:** Faz 1 (başlanmadı)
 
 ## Son oturumda yapılanlar
-- v0.3.0, v0.4.0 ve v0.5.0 bitti (Test bekliyor). v0.6.0 faz 1 (DoH çekirdeği: sağlayıcılar, DoH istemcisi + önbellek, Windows 10 yerel yönlendirici, Windows 11 netsh kaydı, DNS defteri ve geri yükleme) bitti; 174 test geçiyor.
+- v0.3.0–v0.6.0 bitti (Test bekliyor). v0.6.0: DNS koruması (Win11 yerel DoH, Win10 yerel yönlendirici, adaptör yedek/geri yükleme, ağ değişimi, zehirleme algılama, Ayarlar DNS kartı). 181 test geçiyor. Testler: `docs/plans/v0.6.0/TEST.md`.
 
 ## Yarım kalanlar
 - v0.1.0 ve v0.2.0 TEST.md maddeleri kullanıcı testinde; motorla ilgili (★) maddeler gerçek engelli bağlantıda ilk kez orada çalışacak.
 
 ## Sıradaki adım
-- v0.6.0 faz 2: `IAdapterDns` gerçeklemesi (adaptör DNS yedek/ayar), yönlendiriciyi serviste barındırma, açılış/onarım/kaldırmada `DnsRestore`, zehirleme algılama, Ayarlar'da DNS bölümü ve Ana ekran rozeti, sürüm sonu belgeleri.
+- v0.7.0 planını oku ve Faz 1'e başla.
 
 ## Bilinen sorunlar / dikkat edilecekler
 - Bu makinede Defender zapret arşivini (`Trojan:Win32/Suschil!rfn`, sezgisel tespit) karantinaya alıyor; kullanıcıya anlatıldı, karar onda; zapret yerelde yok. ByeDPI var (`artifacts/engines/byedpi`). Motorlu paket CI'da (`v*` etiketi) üretilir. Defender ayarlarına dokunulmaz.

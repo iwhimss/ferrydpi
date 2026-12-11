@@ -123,6 +123,11 @@ public sealed class RemoteConnection : IConnection, IAsyncDisposable
 
     public Task ApplyProfilesAsync() => Command(IpcCommand.ApplyProfiles);
 
+    public Dns.DnsStatus Dns => _snapshot.Dns ?? Ferrydpi.Core.Dns.DnsStatus.Off;
+
+    public Task SetDnsProtectionAsync(bool enabled, string providerId) =>
+        SendAsync(new IpcMessage { Command = IpcCommand.SetDns, Enabled = enabled, ProviderId = providerId }, TimeSpan.FromSeconds(60));
+
     public void CancelSearch() => _ = Command(IpcCommand.CancelSearch);
 
     public Task ConfirmVoiceAsync(bool works) => SendAsync(new IpcMessage { Command = IpcCommand.ConfirmVoice, Works = works }, CommandTimeout);

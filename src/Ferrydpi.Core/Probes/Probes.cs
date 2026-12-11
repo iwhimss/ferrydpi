@@ -214,8 +214,11 @@ public sealed class VoiceProbe : IProbe
         Task.FromResult(new ProbeResult(ProbeKind.Voice, ProbeOutcome.Inconclusive, TimeSpan.Zero, "needs-user-confirmation"));
 }
 
-/// <summary>Information only: compares system DNS answers with known block / poisoning answers.</summary>
-public sealed class DnsProbe : IProbe
+/// <summary>
+/// Information only: compares system DNS answers with known block / poisoning answers. When the system gives no
+/// answer, a DoH lookup (if allowed in Settings) tells "blocked by DNS" apart from "name does not exist".
+/// </summary>
+public sealed class DnsProbe(Dns.IDnsResolver? doh = null, Func<bool>? dohAllowed = null) : IProbe
 {
     // Known Turkish block-page / sinkhole answers. Extend via remote list later.
     private static readonly HashSet<string> KnownBlockAnswers = ["195.175.254.2", "193.192.98.41", "0.0.0.0", "127.0.0.1"];
@@ -229,10 +232,34 @@ public sealed class DnsProbe : IProbe
         var host = profile.Tests.TlsHosts[0];
         return ProbeRunner.Run(ProbeKind.Dns, host, context, cancellationToken, async token =>
         {
-            var addresses = await System.Net.Dns.GetHostAddressesAsync(host, token).ConfigureAwait(false);
-            if (addresses.Length == 0) return (ProbeOutcome.Failed, "no-answer");
-            return addresses.Any(IsSuspicious) ? (ProbeOutcome.Failed, "poisoned") : (ProbeOutcome.Passed, "ok");
+            IPAddress[] addresses;
+            try
+            {
+                addresses = await System.Net.Dns.GetHostAddressesAsync(host, token).ConfigureAwait(false);
+            }
+            catch (SocketException)
+            {
+                addresses = [];
+            }
+
+            if (addresses.Any(IsSuspicious)) return (ProbeOutcome.Failed, "poisoned");
+            if (addresses.Length > 0) return (ProbeOutcome.Passed, "ok");
+            return await DohHasAnswerAsync(host, token).ConfigureAwait(false) ? (ProbeOutcome.Failed, "poisoned") : (ProbeOutcome.Failed, "no-answer");
         });
+    }
+
+    private async Task<bool> DohHasAnswerAsync(string host, CancellationToken token)
+    {
+        if (doh is null || dohAllowed?.Invoke() == false) return false;
+        try
+        {
+            var reply = await doh.ResolveAsync(Dns.DnsMessage.Query((ushort)Random.Shared.Next(1, 65535), host), token).ConfigureAwait(false);
+            return Dns.DnsMessage.ResponseCode(reply) == 0 && Dns.DnsMessage.Addresses(reply).Any(a => !IsSuspicious(a));
+        }
+        catch (Exception ex) when (ex is Dns.DnsResolveException or HttpRequestException or OperationCanceledException)
+        {
+            return false;
+        }
     }
 
     internal static bool IsSuspicious(IPAddress address)

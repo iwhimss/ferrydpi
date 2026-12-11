@@ -40,7 +40,7 @@ Türkiye'de erişim engeli olan Discord'u (mesaj + ses) ve diğer engelli sitele
 | Sistem geri yükleme noktası | İlk kurulumda isteğe bağlı geri yükleme noktası | Düşük | Bitti | v0.3.0 |
 | Otomatik güncelleme | GitHub Releases kontrolü, onay, indirme, imza/hash doğrulama, kurulum | Yüksek | Bitti | v0.4.0 |
 | Çoklu profil arayüzü | Discord, Roblox ve kullanıcı tanımlı alan adı listeleri; profil başına strateji | Orta | Bitti | v0.5.0 |
-| DNS koruması (DoH) | DNS zehirlemesine karşı DoH; eski ayarlar yedeklenir, kaldırmada geri yüklenir | Orta | Planlandı | v0.6.0 |
+| DNS koruması (DoH) | DNS zehirlemesine karşı DoH; eski ayarlar yedeklenir, kaldırmada geri yüklenir | Orta | Bitti | v0.6.0 |
 | Sağlık kontrolü | Çalışırken periyodik erişim testi; bozulursa bildirim + tek tıkla yeniden arama | Orta | Planlandı | v0.7.0 |
 | Oyun uyumluluk modu | Bilinen anti-cheat süreçleri (Vanguard, FACEIT, EAC...) açılınca motoru durdur ya da ByeDPI'a geç | Orta | Planlandı | v0.7.0 |
 | Defender bilgi ekranı + SSS | WinDivert yanlış alarmını açıklar; uygulama Defender'ı asla kapatmaz | Orta | Planlandı | v0.7.0 |

@@ -98,6 +98,42 @@
         </StackPanel>
       </Border>
 
+      <!-- DNS protection -->
+      <Border Style="{StaticResource Card}" Margin="0,24,0,0" m:Motion.FloatRise="2">
+        <StackPanel>
+          <TextBlock Text="{loc:Str Settings_Dns}" Style="{StaticResource Text.CardTitle}" />
+          <TextBlock Text="{loc:Str Settings_Dns_Help}" Style="{StaticResource Text.Help}" Margin="0,8,0,16" TextWrapping="Wrap" />
+          <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding DnsEnabled, Mode=TwoWay}" IsEnabled="{Binding DnsBusy, Converter={x:Static c:InvertBool.Instance}}"
+                    AutomationProperties.Name="{loc:Str Settings_Dns_Toggle}">
+            <StackPanel>
+              <TextBlock Text="{loc:Str Settings_Dns_Toggle}" Style="{StaticResource Text.Body}" />
+              <TextBlock Text="{loc:Str Settings_Dns_Toggle_Help}" Style="{StaticResource Text.Help}" Margin="0,4,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+          </CheckBox>
+          <TextBlock Text="{loc:Str Settings_Dns_Provider}" Style="{StaticResource Text.Label}" Margin="0,16,0,8" />
+          <ItemsControl ItemsSource="{Binding DnsProviders}" Focusable="False">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <RadioButton Style="{StaticResource Chip.Toggle}" GroupName="DnsProvider" Content="{Binding Name}" IsChecked="{Binding IsSelected, Mode=TwoWay}" Margin="0,0,8,8" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Border Style="{StaticResource Panel.Inner}" Margin="0,8,0,0">
+            <StackPanel Orientation="Horizontal">
+              <c:IconView Size="16" Icon="{StaticResource Icon.ShieldCheck}" Foreground="{DynamicResource Brush.Info}" Margin="0,0,8,0" VerticalAlignment="Center" />
+              <m:SwapText Text="{Binding DnsStatusText}" TextStyle="{StaticResource Text.Help}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Border>
+          <Button Style="{StaticResource Button.Secondary}" HorizontalAlignment="Left" Margin="0,16,0,0" Content="{loc:Str Settings_Dns_Restore}"
+                  Command="{Binding RestoreDnsCommand}" c:Ui.Icon="{StaticResource Icon.Refresh}" />
+        </StackPanel>
+      </Border>
+
       <!-- Privacy -->
       <Border Style="{StaticResource Card}" Margin="0,24,0,0" m:Motion.FloatRise="2">
         <StackPanel>
@@ -113,6 +149,12 @@
             <StackPanel>
               <TextBlock Text="{loc:Str Settings_StrategyUpdates}" Style="{StaticResource Text.Body}" />
               <TextBlock Text="{loc:Str Settings_StrategyUpdates_Help}" Style="{StaticResource Text.Help}" Margin="0,4,0,0" />
+            </StackPanel>
+          </CheckBox>
+          <CheckBox Style="{StaticResource Toggle}" Margin="0,16,0,0" IsChecked="{Binding DnsCheckWithDoh}" AutomationProperties.Name="{loc:Str Settings_DnsCheck}">
+            <StackPanel>
+              <TextBlock Text="{loc:Str Settings_DnsCheck}" Style="{StaticResource Text.Body}" />
+              <TextBlock Text="{loc:Str Settings_DnsCheck_Help}" Style="{StaticResource Text.Help}" Margin="0,4,0,0" />
             </StackPanel>
           </CheckBox>
           <CheckBox Style="{StaticResource Toggle}" Margin="0,16,0,0" IsChecked="{Binding AllowUpdateCheck}" AutomationProperties.Name="{loc:Str Settings_UpdateCheck}">

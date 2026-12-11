@@ -133,3 +133,8 @@
 - **Neden:** Paylaşılan profil dosyası motor argümanı taşıyamamalı; şema artışı eski istemcilerin listeyi tamamen reddetmesine yol açardı.
 - **Alternatifler:** Profil başına ayrı winws süreci (WinDivert filtreleri çakışır, daha fazla kaynak).
 
+## 2026-12-11 — DNS koruması kuralları
+- **Karar:** Koruma varsayılan kapalı ve açarken onay ister. Windows 11'de Windows'un DoH istemcisi (netsh kaydı, UDP'ye geri düşme kapalı), Windows 10'da yalnızca loopback'te dinleyen gömülü yönlendirici. DoH başarısızsa SERVFAIL; düz DNS'e asla düşülmez. Koruma motoru çalıştıran süreçte yaşar ve süreç kapanırken geri yükler (tercih kayıtlı kalır). Değişiklik defteri (`dns-ledger.json`) genel ChangeLedger'dan ayrı tutulur. VPN ve sanal adaptörlere dokunulmaz. Onar korumayı kapatır.
+- **Neden:** Tüm sistemin DNS'i değişiyor; kapanmış bir yönlendiriciye bakan DNS internetin tamamen kesilmesi demek. Geri düşme, zehirlenmiş cevabı geri getirir.
+- **Alternatifler:** Hep yerel yönlendirici (Win11'de gereksiz port 53 riski); NRPT ile yalnızca profil alan adları (ev sürümlerinde DoH ile birlikte güvenilir değil).
+

@@ -26,7 +26,7 @@ public class DohTests
         return reply;
     }
 
-    private sealed class FakeResolver(Func<byte[], byte[]> answer) : IDnsResolver
+    internal sealed class FakeResolver(Func<byte[], byte[]> answer) : IDnsResolver
     {
         public int Calls;
 
@@ -126,7 +126,7 @@ public class DohTests
         await Assert.ThrowsAsync<DnsResolveException>(() => resolver.ResolveAsync(DnsMessage.Query(1, "discord.com"), default));
     }
 
-    private static int FreePort()
+    internal static int FreePort()
     {
         using var s = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
         s.Bind(new IPEndPoint(IPAddress.Loopback, 0));
@@ -188,7 +188,7 @@ public class DohTests
         Assert.False(fwd.IsRunning);
     }
 
-    private sealed class FakeRunner : ICommandRunner
+    internal sealed class FakeRunner : ICommandRunner
     {
         public readonly HashSet<string> Registered = new() { "1.1.1.1" }; // Windows ships this one
         public readonly List<string> Commands = new();
@@ -226,17 +226,29 @@ public class DohTests
         Assert.Equal(["1.1.1.1"], runner.Registered);
     }
 
-    private sealed class FakeAdapters : IAdapterDns
+    internal sealed class FakeAdapters : IAdapterDns
     {
         public readonly List<string> Restored = new();
+        public readonly Dictionary<string, (List<string> V4, List<string> V6)> Current = new();
         public string? Broken;
+        public string? BrokenApply;
 
-        public AdapterDnsBackup Read(string interfaceId) => new() { InterfaceId = interfaceId };
+        public IReadOnlyList<string> EligibleAdapters() => Current.Keys.ToList();
+
+        public AdapterDnsBackup Read(string interfaceId) =>
+            Current.TryGetValue(interfaceId, out var c) ? new() { InterfaceId = interfaceId, Ipv4 = [.. c.V4], Ipv6 = [.. c.V6] } : new() { InterfaceId = interfaceId };
+
+        public void Apply(string interfaceId, IReadOnlyList<string> ipv4, IReadOnlyList<string> ipv6)
+        {
+            if (interfaceId == BrokenApply) throw new InvalidOperationException("netsh failed");
+            Current[interfaceId] = ([.. ipv4], [.. ipv6]);
+        }
 
         public void Restore(AdapterDnsBackup backup)
         {
             if (backup.InterfaceId == Broken) throw new InvalidOperationException("adapter busy");
             Restored.Add(backup.InterfaceId);
+            Current[backup.InterfaceId] = ([.. backup.Ipv4], [.. backup.Ipv6]);
         }
     }
 

@@ -86,6 +86,36 @@ public static class DnsMessage
         return min;
     }
 
+    /// <summary>A and AAAA addresses in the answer section.</summary>
+    public static List<System.Net.IPAddress> Addresses(ReadOnlySpan<byte> m)
+    {
+        var list = new List<System.Net.IPAddress>();
+        if (m.Length < HeaderLength) return list;
+        var qd = BinaryPrimitives.ReadUInt16BigEndian(m[4..]);
+        var an = BinaryPrimitives.ReadUInt16BigEndian(m[6..]);
+        var pos = HeaderLength;
+        for (var i = 0; i < qd; i++)
+        {
+            pos = SkipName(m, pos);
+            if (pos < 0 || pos + 4 > m.Length) return list;
+            pos += 4;
+        }
+
+        for (var i = 0; i < an; i++)
+        {
+            pos = SkipName(m, pos);
+            if (pos < 0 || pos + 10 > m.Length) return list;
+            var type = BinaryPrimitives.ReadUInt16BigEndian(m[pos..]);
+            var rdLength = BinaryPrimitives.ReadUInt16BigEndian(m[(pos + 8)..]);
+            pos += 10;
+            if (pos + rdLength > m.Length) return list;
+            if ((type == 1 && rdLength == 4) || (type == 28 && rdLength == 16)) list.Add(new System.Net.IPAddress(m.Slice(pos, rdLength)));
+            pos += rdLength;
+        }
+
+        return list;
+    }
+
     private static int QuestionEnd(ReadOnlySpan<byte> m)
     {
         if (m.Length < HeaderLength || BinaryPrimitives.ReadUInt16BigEndian(m[4..]) < 1) return -1;

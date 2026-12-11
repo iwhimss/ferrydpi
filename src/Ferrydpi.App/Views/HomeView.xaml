@@ -119,6 +119,10 @@
               <c:IconView Size="16" Icon="{StaticResource Icon.Lock}" Foreground="{DynamicResource Brush.TextSecondary}" Margin="0,0,8,0" VerticalAlignment="Center" />
               <TextBlock Text="{Binding ModeText}" Style="{StaticResource Text.Help}" VerticalAlignment="Center" />
             </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0" Visibility="{Binding DnsText, Converter={x:Static c:NullToCollapsed.Instance}}">
+              <c:IconView Size="16" Icon="{StaticResource Icon.ShieldCheck}" Foreground="{DynamicResource Brush.Success}" Margin="0,0,8,0" VerticalAlignment="Center" />
+              <TextBlock Text="{Binding DnsText}" Style="{StaticResource Text.Help}" VerticalAlignment="Center" />
+            </StackPanel>
           </StackPanel>
         </Grid>
       </Border>

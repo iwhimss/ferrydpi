@@ -362,4 +362,26 @@ Ayrıntılar log'a yazıldı. Ayarlar'dan bir tanı raporu oluşturup GitHub'dak
   <data name="Profiles_FileType" xml:space="preserve"><value>Ferrydpi profili</value></data>
   <data name="Profiles_Import_Failed" xml:space="preserve"><value>Profil içe aktarılamadı</value></data>
   <data name="Profiles_Import_Failed_Body" xml:space="preserve"><value>Dosya bir Ferrydpi profili değil ya da ad, alan adları ve IP aralıkları dışında bir şey içeriyor.</value></data>
+  <data name="Settings_Dns" xml:space="preserve"><value>DNS koruması</value></data>
+  <data name="Settings_Dns_Help" xml:space="preserve"><value>Bazı ağlar engelli sitelerin DNS sorgularına yanlış adres döndürür. DNS koruması sorguları şifreli (DNS over HTTPS) gönderir. Bu yalnızca profilleri değil, bilgisayarın tüm DNS'ini değiştirir; eski ayarlar kaydedilir ve kapatınca ya da Ferrydpi kapanınca geri yüklenir.</value></data>
+  <data name="Settings_Dns_Toggle" xml:space="preserve"><value>DNS'i koru</value></data>
+  <data name="Settings_Dns_Toggle_Help" xml:space="preserve"><value>Wi-Fi ve Ethernet korunur, sonradan bağlandığın ağlar da. VPN bağdaştırıcıları kendi DNS'ini korur.</value></data>
+  <data name="Settings_Dns_Provider" xml:space="preserve"><value>Sağlayıcı</value></data>
+  <data name="Settings_Dns_On" xml:space="preserve"><value>Korunuyor: {0}</value></data>
+  <data name="Settings_Dns_Off" xml:space="preserve"><value>Kapalı. Ağının kendi DNS'i kullanılıyor.</value></data>
+  <data name="Settings_Dns_Working" xml:space="preserve"><value>DNS ayarları değiştiriliyor…</value></data>
+  <data name="Settings_Dns_PortInUse" xml:space="preserve"><value>Bu bilgisayarda başka bir program zaten DNS sunucusu çalıştırıyor (53. port); koruma açılmadı. Hiçbir şey değiştirilmedi.</value></data>
+  <data name="Settings_Dns_ApplyFailed" xml:space="preserve"><value>DNS ayarları değiştirilemedi. Her şey eski haline getirildi.</value></data>
+  <data name="Settings_Dns_RestoreFailed" xml:space="preserve"><value>Bazı DNS ayarları henüz geri yüklenemedi. Ferrydpi bir sonraki açılışta yeniden dener; "DNS ayarlarını geri yükle" ile de deneyebilirsin.</value></data>
+  <data name="Settings_Dns_Restore" xml:space="preserve"><value>DNS ayarlarını geri yükle</value></data>
+  <data name="Settings_Dns_Confirm_Title" xml:space="preserve"><value>Bu bilgisayarın DNS'i değiştirilsin mi?</value></data>
+  <data name="Settings_Dns_Confirm_Body" xml:space="preserve"><value>Ferrydpi her ağ bağdaştırıcısının şu anki DNS ayarını kaydeder, ardından tüm DNS sorgularını şifreli olarak {0} sağlayıcısına gönderir. Korumayı kapatınca ya da Ferrydpi kapanınca kayıtlı ayarlar geri yüklenir.</value></data>
+  <data name="Settings_Dns_Confirm" xml:space="preserve"><value>DNS korumasını aç</value></data>
+  <data name="Settings_DnsCheck" xml:space="preserve"><value>Ararken DNS'i DoH ile denetle</value></data>
+  <data name="Settings_DnsCheck_Help" xml:space="preserve"><value>Ağın bir test sitesi için yanıt vermezse Ferrydpi, DNS engelini kesintiden ayırmak için Cloudflare'e bir kez (şifreli) sorar.</value></data>
+  <data name="Home_Dns_On" xml:space="preserve"><value>DNS korunuyor: {0}</value></data>
+  <data name="Finder_DnsPoisoned" xml:space="preserve"><value>Ağının DNS'i bu siteler için yanlış yanıt veriyor. Ayarlar'dan DNS korumasını açmak işe yarayabilir.</value></data>
+  <data name="Finder_DnsPoisoned_Action" xml:space="preserve"><value>DNS ayarlarını aç</value></data>
+  <data name="Maint_DnsRestored" xml:space="preserve"><value>DNS ayarları geri yüklendi</value></data>
+  <data name="Maint_DnsRestoreFailed" xml:space="preserve"><value>{0} ağ bağdaştırıcısında değiştirilmiş DNS kaldı</value></data>
 </root>

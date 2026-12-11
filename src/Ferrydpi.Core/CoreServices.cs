@@ -66,7 +66,20 @@ public static class CoreServices
             return new AsnResolver(http, sp.GetRequiredService<SettingsStore>(), sp.GetRequiredService<OperatorCatalog>(),
                 sp.GetRequiredService<AppPaths>().State("asn-cache.json"), sp.GetRequiredService<ILogger<AsnResolver>>());
         });
-        services.AddSingleton<IProbe, DnsProbe>();
+        services.AddSingleton<Dns.ICommandRunner, Dns.ProcessCommandRunner>();
+        services.AddSingleton(sp => new Dns.DnsLedger(sp.GetRequiredService<AppPaths>().State("dns-ledger.json")));
+        services.AddSingleton<Dns.IAdapterDns>(sp => new Dns.WindowsAdapterDns(sp.GetRequiredService<Dns.ICommandRunner>()));
+        services.AddSingleton(sp => Dns.Win11NativeDoh.IsSupported()
+            ? new Dns.Win11NativeDoh(sp.GetRequiredService<Dns.ICommandRunner>(), sp.GetRequiredService<ILogger<Dns.Win11NativeDoh>>())
+            : null!);
+        services.AddSingleton(sp => new Dns.DnsProtection(
+            sp.GetRequiredService<Dns.DnsLedger>(), sp.GetRequiredService<Dns.IAdapterDns>(), sp.GetService<Dns.Win11NativeDoh>(),
+            sp.GetRequiredService<ILogger<Dns.DnsProtection>>()));
+        services.AddSingleton<IProbe>(sp =>
+        {
+            var settings = sp.GetRequiredService<SettingsStore>();
+            return new DnsProbe(new Dns.CachingResolver(new Dns.DohResolver(Dns.DohProvider.Chain(null))), () => settings.Current.DnsCheckWithDoh);
+        });
         services.AddSingleton<IProbe, TlsProbe>();
         services.AddSingleton<IProbe, HttpsProbe>();
         services.AddSingleton<IProbe, GatewayProbe>();
@@ -74,7 +87,10 @@ public static class CoreServices
         services.AddSingleton(sp => new StrategyFinder(
             sp.GetServices<IEngine>(), sp.GetRequiredService<StrategyCatalog>(), sp.GetServices<IProbe>(),
             sp.GetRequiredService<StrategyMemory>(), sp.GetRequiredService<ILogger<StrategyFinder>>()));
-        services.AddSingleton<ConnectionController>();
+        services.AddSingleton(sp => new ConnectionController(
+            sp.GetServices<IEngine>(), sp.GetRequiredService<StrategyFinder>(), sp.GetRequiredService<StrategyCatalog>(),
+            sp.GetRequiredService<ProfileStore>(), sp.GetRequiredService<SettingsStore>(), sp.GetRequiredService<StrategyMemory>(),
+            sp.GetRequiredService<AsnResolver>(), sp.GetRequiredService<ILogger<ConnectionController>>(), sp.GetRequiredService<Dns.DnsProtection>()));
         services.AddSingleton<WinDivertService>();
         services.AddSingleton(sp => new ChangeKinds()
             .Register(DriverChange.KindName, _ => new DriverChange(sp.GetRequiredService<WinDivertService>()))
@@ -88,7 +104,10 @@ public static class CoreServices
             sp.GetRequiredService<WinDivertService>().Overall,
             sp.GetRequiredService<ILogger<StartupRecovery>>()));
         services.AddSingleton(sp => new DiagnosticReportBuilder(sp.GetRequiredService<AppPaths>().LogsDirectory, sp.GetRequiredService<LogMasker>()));
-        services.AddSingleton<Maintenance.SystemMaintenance>();
+        services.AddSingleton(sp => new Maintenance.SystemMaintenance(
+            sp.GetRequiredService<ChangeLedger>(), sp.GetRequiredService<WinDivertService>(), sp.GetRequiredService<EngineIntegrity>(),
+            sp.GetRequiredService<AppPaths>(), sp.GetRequiredService<ILogger<Maintenance.SystemMaintenance>>(),
+            sp.GetRequiredService<Dns.DnsLedger>(), sp.GetRequiredService<Dns.IAdapterDns>(), sp.GetService<Dns.Win11NativeDoh>()));
         return services;
     }
 }

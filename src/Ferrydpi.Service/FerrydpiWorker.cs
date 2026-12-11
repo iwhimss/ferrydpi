@@ -62,6 +62,9 @@ public sealed class FerrydpiWorker(
             PipeIdentity.ControlPipe, PipeIdentity.ServiceOnly(), ipcLogger);
         _server.Start();
 
+        // Leftover DNS changes (crash, power loss) are undone before anything else; then protection resumes if on.
+        await controller.InitializeDnsAsync();
+
         // Unattended: only a strategy found earlier is started; searching waits for the user.
         if (controller.HasSavedStrategy)
         {
@@ -82,6 +85,7 @@ public sealed class FerrydpiWorker(
     {
         logger.LogInformation("Ferrydpi service stopping");
         await controller.StopAsync();
+        await controller.ShutdownDnsAsync();
         if (_server is not null) await _server.DisposeAsync();
         _session?.MarkCleanExit();
         await base.StopAsync(cancellationToken);

@@ -67,10 +67,15 @@ public sealed class DnsLedger(string path)
     }
 }
 
-/// <summary>Adapter DNS settings (implemented in phase 2 with the adapter manager).</summary>
+/// <summary>Adapter DNS settings. <see cref="WindowsAdapterDns"/> on the real machine.</summary>
 public interface IAdapterDns
 {
+    /// <summary>Connected physical adapters (Wi-Fi, Ethernet) that DNS protection should cover. VPN and virtual adapters are left out.</summary>
+    IReadOnlyList<string> EligibleAdapters();
+
     AdapterDnsBackup Read(string interfaceId);
+
+    void Apply(string interfaceId, IReadOnlyList<string> ipv4, IReadOnlyList<string> ipv6);
 
     void Restore(AdapterDnsBackup backup);
 }

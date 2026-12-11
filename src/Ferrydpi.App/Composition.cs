@@ -104,7 +104,11 @@ internal static class Composition
         // The job object kills winws anyway; stopping first keeps the log tidy.
         // In service mode the service keeps running; only the pipe is closed.
         if (services.GetService<IConnection>() is Ferrydpi.Core.Ipc.RemoteConnection remote) remote.DisposeAsync().AsTask().Wait(TimeSpan.FromSeconds(2));
-        else services.GetService<ConnectionController>()?.StopAsync().Wait(TimeSpan.FromSeconds(3));
+        else if (services.GetService<ConnectionController>() is { } local)
+        {
+            local.StopAsync().Wait(TimeSpan.FromSeconds(3));
+            local.ShutdownDnsAsync().Wait(TimeSpan.FromSeconds(10)); // the forwarder dies with this process
+        }
         services.GetService<EngineProcessFactory>()?.Dispose();
         var lifecycle = services.GetService<LifecycleService>();
         lifecycle?.Dispose();

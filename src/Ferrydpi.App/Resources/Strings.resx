@@ -362,4 +362,26 @@ The details were written to the log. You can create a diagnostic report from Set
   <data name="Profiles_FileType" xml:space="preserve"><value>Ferrydpi profile</value></data>
   <data name="Profiles_Import_Failed" xml:space="preserve"><value>Profile not imported</value></data>
   <data name="Profiles_Import_Failed_Body" xml:space="preserve"><value>The file is not a Ferrydpi profile, or it contains more than a name, domains and IP ranges.</value></data>
+  <data name="Settings_Dns" xml:space="preserve"><value>DNS protection</value></data>
+  <data name="Settings_Dns_Help" xml:space="preserve"><value>Some networks answer DNS lookups for blocked sites with a wrong address. DNS protection sends lookups encrypted (DNS over HTTPS) instead. This changes the DNS of the whole computer, not only the profiles; the old settings are saved and put back when you turn it off or close Ferrydpi.</value></data>
+  <data name="Settings_Dns_Toggle" xml:space="preserve"><value>Protect DNS</value></data>
+  <data name="Settings_Dns_Toggle_Help" xml:space="preserve"><value>Wi-Fi and Ethernet are covered, including networks you join later. VPN adapters keep their own DNS.</value></data>
+  <data name="Settings_Dns_Provider" xml:space="preserve"><value>Provider</value></data>
+  <data name="Settings_Dns_On" xml:space="preserve"><value>Protected: {0}</value></data>
+  <data name="Settings_Dns_Off" xml:space="preserve"><value>Off. Your network's own DNS is used.</value></data>
+  <data name="Settings_Dns_Working" xml:space="preserve"><value>Changing DNS settings…</value></data>
+  <data name="Settings_Dns_PortInUse" xml:space="preserve"><value>Another program already runs a DNS server on this computer (port 53), so protection was not turned on. Nothing was changed.</value></data>
+  <data name="Settings_Dns_ApplyFailed" xml:space="preserve"><value>DNS settings could not be changed. Everything was put back as it was.</value></data>
+  <data name="Settings_Dns_RestoreFailed" xml:space="preserve"><value>Some DNS settings could not be put back yet. Ferrydpi tries again at the next start; you can also use "Restore DNS settings".</value></data>
+  <data name="Settings_Dns_Restore" xml:space="preserve"><value>Restore DNS settings</value></data>
+  <data name="Settings_Dns_Confirm_Title" xml:space="preserve"><value>Change the DNS of this computer?</value></data>
+  <data name="Settings_Dns_Confirm_Body" xml:space="preserve"><value>Ferrydpi saves the current DNS settings of every network adapter, then sends all DNS lookups encrypted to {0}. Turning protection off or closing Ferrydpi puts the saved settings back.</value></data>
+  <data name="Settings_Dns_Confirm" xml:space="preserve"><value>Turn on DNS protection</value></data>
+  <data name="Settings_DnsCheck" xml:space="preserve"><value>Check DNS with DoH while searching</value></data>
+  <data name="Settings_DnsCheck_Help" xml:space="preserve"><value>If your network gives no answer for a test site, Ferrydpi asks Cloudflare once (encrypted) to tell DNS blocking apart from an outage.</value></data>
+  <data name="Home_Dns_On" xml:space="preserve"><value>DNS protected: {0}</value></data>
+  <data name="Finder_DnsPoisoned" xml:space="preserve"><value>Your network's DNS gives wrong answers for these sites. Turning on DNS protection in Settings can help.</value></data>
+  <data name="Finder_DnsPoisoned_Action" xml:space="preserve"><value>Open DNS settings</value></data>
+  <data name="Maint_DnsRestored" xml:space="preserve"><value>DNS settings restored</value></data>
+  <data name="Maint_DnsRestoreFailed" xml:space="preserve"><value>{0} network adapters kept the changed DNS</value></data>
 </root>

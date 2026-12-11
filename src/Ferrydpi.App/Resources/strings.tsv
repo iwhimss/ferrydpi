@@ -356,3 +356,25 @@ Profiles_Delete_Body	The profile and its saved strategy are removed from this co
 Profiles_FileType	Ferrydpi profile	Ferrydpi profili
 Profiles_Import_Failed	Profile not imported	Profil içe aktarılamadı
 Profiles_Import_Failed_Body	The file is not a Ferrydpi profile, or it contains more than a name, domains and IP ranges.	Dosya bir Ferrydpi profili değil ya da ad, alan adları ve IP aralıkları dışında bir şey içeriyor.
+Settings_Dns	DNS protection	DNS koruması
+Settings_Dns_Help	Some networks answer DNS lookups for blocked sites with a wrong address. DNS protection sends lookups encrypted (DNS over HTTPS) instead. This changes the DNS of the whole computer, not only the profiles; the old settings are saved and put back when you turn it off or close Ferrydpi.	Bazı ağlar engelli sitelerin DNS sorgularına yanlış adres döndürür. DNS koruması sorguları şifreli (DNS over HTTPS) gönderir. Bu yalnızca profilleri değil, bilgisayarın tüm DNS'ini değiştirir; eski ayarlar kaydedilir ve kapatınca ya da Ferrydpi kapanınca geri yüklenir.
+Settings_Dns_Toggle	Protect DNS	DNS'i koru
+Settings_Dns_Toggle_Help	Wi-Fi and Ethernet are covered, including networks you join later. VPN adapters keep their own DNS.	Wi-Fi ve Ethernet korunur, sonradan bağlandığın ağlar da. VPN bağdaştırıcıları kendi DNS'ini korur.
+Settings_Dns_Provider	Provider	Sağlayıcı
+Settings_Dns_On	Protected: {0}	Korunuyor: {0}
+Settings_Dns_Off	Off. Your network's own DNS is used.	Kapalı. Ağının kendi DNS'i kullanılıyor.
+Settings_Dns_Working	Changing DNS settings…	DNS ayarları değiştiriliyor…
+Settings_Dns_PortInUse	Another program already runs a DNS server on this computer (port 53), so protection was not turned on. Nothing was changed.	Bu bilgisayarda başka bir program zaten DNS sunucusu çalıştırıyor (53. port); koruma açılmadı. Hiçbir şey değiştirilmedi.
+Settings_Dns_ApplyFailed	DNS settings could not be changed. Everything was put back as it was.	DNS ayarları değiştirilemedi. Her şey eski haline getirildi.
+Settings_Dns_RestoreFailed	Some DNS settings could not be put back yet. Ferrydpi tries again at the next start; you can also use "Restore DNS settings".	Bazı DNS ayarları henüz geri yüklenemedi. Ferrydpi bir sonraki açılışta yeniden dener; "DNS ayarlarını geri yükle" ile de deneyebilirsin.
+Settings_Dns_Restore	Restore DNS settings	DNS ayarlarını geri yükle
+Settings_Dns_Confirm_Title	Change the DNS of this computer?	Bu bilgisayarın DNS'i değiştirilsin mi?
+Settings_Dns_Confirm_Body	Ferrydpi saves the current DNS settings of every network adapter, then sends all DNS lookups encrypted to {0}. Turning protection off or closing Ferrydpi puts the saved settings back.	Ferrydpi her ağ bağdaştırıcısının şu anki DNS ayarını kaydeder, ardından tüm DNS sorgularını şifreli olarak {0} sağlayıcısına gönderir. Korumayı kapatınca ya da Ferrydpi kapanınca kayıtlı ayarlar geri yüklenir.
+Settings_Dns_Confirm	Turn on DNS protection	DNS korumasını aç
+Settings_DnsCheck	Check DNS with DoH while searching	Ararken DNS'i DoH ile denetle
+Settings_DnsCheck_Help	If your network gives no answer for a test site, Ferrydpi asks Cloudflare once (encrypted) to tell DNS blocking apart from an outage.	Ağın bir test sitesi için yanıt vermezse Ferrydpi, DNS engelini kesintiden ayırmak için Cloudflare'e bir kez (şifreli) sorar.
+Home_Dns_On	DNS protected: {0}	DNS korunuyor: {0}
+Finder_DnsPoisoned	Your network's DNS gives wrong answers for these sites. Turning on DNS protection in Settings can help.	Ağının DNS'i bu siteler için yanlış yanıt veriyor. Ayarlar'dan DNS korumasını açmak işe yarayabilir.
+Finder_DnsPoisoned_Action	Open DNS settings	DNS ayarlarını aç
+Maint_DnsRestored	DNS settings restored	DNS ayarları geri yüklendi
+Maint_DnsRestoreFailed	{0} network adapters kept the changed DNS	{0} ağ bağdaştırıcısında değiştirilmiş DNS kaldı

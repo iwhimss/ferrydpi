@@ -59,6 +59,9 @@ public sealed record FinderResult(
 
     /// <summary>Voice cannot be verified automatically; the UI asks the user when this is true.</summary>
     public bool VoiceNeedsConfirmation => Strategies.Voice is not null;
+
+    /// <summary>The system DNS gave a block-page answer (or none while DoH had one): DNS protection is worth suggesting.</summary>
+    public bool DnsPoisoned => Baseline.Any(p => p.Kind == ProbeKind.Dns && p.Reason == "poisoned");
 }
 
 public sealed class FinderOptions

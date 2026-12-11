@@ -74,6 +74,7 @@ public sealed class LifecycleService(
 
         // The service recovers its own engine; recovering here would stop the service's winws.
         if (controller.Host == "local") _ = RecoverAsync(previous);
+        if (controller is ConnectionController local) _ = Task.Run(local.InitializeDnsAsync);
         _ = Task.Run(async () =>
         {
             await ledger.RecoverInterruptedAsync();
@@ -103,6 +104,16 @@ public sealed class LifecycleService(
         try
         {
             controller.StopAsync().Wait(TimeSpan.FromSeconds(3));
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Stopping the engine at exit failed");
+        }
+
+        // The loopback forwarder lives in this process: DNS must go back before it exits, or the internet stops.
+        try
+        {
+            if (controller is ConnectionController local) local.ShutdownDnsAsync().Wait(TimeSpan.FromSeconds(10));
         }
         catch (Exception ex)
         {
