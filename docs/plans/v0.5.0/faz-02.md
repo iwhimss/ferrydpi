@@ -1,7 +1,7 @@
 # Faz 2 — Profiller arayüzü ve sürüm sonu
 
 **Sürüm:** v0.5.0
-**Durum:** Bekliyor
+**Durum:** Devam ediyor
 
 ## Amaç
 Kullanıcı profilleri tek ekrandan yönetir. Kendi alan adı listesini oluşturup paylaşabilir. Ana ekranda tüm açık profillerin durumu görünür.

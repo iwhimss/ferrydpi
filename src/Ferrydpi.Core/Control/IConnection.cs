@@ -42,6 +42,15 @@ public interface IConnection
 
     Task StartVoiceOnlyAsync();
 
+    /// <summary>Runs the finder for one profile; the other enabled profiles keep their strategies.</summary>
+    Task<FinderResult?> SearchProfileAsync(string profileId, bool fullScan);
+
+    /// <summary>Searches every enabled profile in turn, trying what already worked for an earlier one first.</summary>
+    Task SearchAllAsync(bool fullScan);
+
+    /// <summary>The enabled profiles changed (settings): restart the engine with the new set if it is running.</summary>
+    Task ApplyProfilesAsync();
+
     void CancelSearch();
 
     Task ConfirmVoiceAsync(bool works);

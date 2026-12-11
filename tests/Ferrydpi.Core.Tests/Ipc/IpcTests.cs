@@ -53,6 +53,24 @@ internal sealed class FakeConnection : IConnection
     }
 
     public Task StartVoiceOnlyAsync() { Calls.Add("voiceonly"); return Task.CompletedTask; }
+
+    public Task<FinderResult?> SearchProfileAsync(string profileId, bool fullScan)
+    {
+        Calls.Add($"SearchProfile:{profileId}");
+        return Task.FromResult<FinderResult?>(null);
+    }
+
+    public Task SearchAllAsync(bool fullScan)
+    {
+        Calls.Add("SearchAll");
+        return Task.CompletedTask;
+    }
+
+    public Task ApplyProfilesAsync()
+    {
+        Calls.Add("ApplyProfiles");
+        return Task.CompletedTask;
+    }
     public void CancelSearch() => Calls.Add("cancel");
     public Task ConfirmVoiceAsync(bool works) { Calls.Add("voice:" + works); return Task.CompletedTask; }
     public void ForgetSaved() => Calls.Add("forget");

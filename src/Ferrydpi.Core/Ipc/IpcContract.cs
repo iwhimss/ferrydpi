@@ -20,6 +20,9 @@ public enum IpcCommand
     ConfirmVoice,
     ForgetSaved,
     SetMode,
+    SearchProfile,
+    SearchAll,
+    ApplyProfiles,
 }
 
 public enum IpcMessageType { Request, Response, Event }
@@ -57,6 +60,9 @@ public sealed class IpcMessage
     public bool? Works { get; set; }
 
     public EngineMode? Mode { get; set; }
+
+    /// <summary>SearchProfile only; must be a valid profile id (checked by the service).</summary>
+    public string? ProfileId { get; set; }
 
     // Response
     public bool Ok { get; set; }

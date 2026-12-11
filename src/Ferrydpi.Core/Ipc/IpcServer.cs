@@ -101,7 +101,7 @@ public sealed class IpcServer : IAsyncDisposable
                 }
 
                 // Commands run in the order they were sent. Only a search runs alongside, so "cancel" still gets through.
-                if (command == IpcCommand.Search)
+                if (command is IpcCommand.Search or IpcCommand.SearchProfile or IpcCommand.SearchAll)
                 {
                     _ = Task.Run(async () => await client.SendAsync(await ExecuteAsync(request.Id, command, request).ConfigureAwait(false)).ConfigureAwait(false), ct);
                 }
@@ -137,6 +137,11 @@ public sealed class IpcServer : IAsyncDisposable
                 case IpcCommand.ConfirmVoice: await _connection.ConfirmVoiceAsync(request.Works == true).ConfigureAwait(false); break;
                 case IpcCommand.ForgetSaved: _connection.ForgetSaved(); break;
                 case IpcCommand.SetMode when request.Mode is { } mode && Enum.IsDefined(mode): _connection.SetMode(mode); break;
+                case IpcCommand.SearchProfile when request.ProfileId is { } pid && Profiles.ProfileStore.IsValidId(pid):
+                    response.Result = await _connection.SearchProfileAsync(pid, request.FullScan == true).ConfigureAwait(false);
+                    break;
+                case IpcCommand.SearchAll: await _connection.SearchAllAsync(request.FullScan == true).ConfigureAwait(false); break;
+                case IpcCommand.ApplyProfiles: await _connection.ApplyProfilesAsync().ConfigureAwait(false); break;
                 default:
                     response.Ok = false;
                     response.Error = "unsupported";

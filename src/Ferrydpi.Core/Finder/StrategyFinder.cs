@@ -76,6 +76,15 @@ public sealed class FinderOptions
     /// <summary>"Search for a better one": ignore memory, try every candidate, choose the lightest that passes.</summary>
     public bool FullScan { get; init; }
 
+    /// <summary>
+    /// Other enabled profiles with their saved strategies. They keep running next to every candidate (zapret only),
+    /// so searching for one service does not cut the others.
+    /// </summary>
+    public IReadOnlyList<ProfileRun> OtherRuns { get; init; } = [];
+
+    /// <summary>Strategies that already work for another profile on this network: tried first ("search all").</summary>
+    public IReadOnlyCollection<string> PreferredStrategyIds { get; init; } = [];
+
     public ProbeContext ProbeContext { get; init; } = new();
 }
 
@@ -128,7 +137,7 @@ public sealed class StrategyFinder(
             var plan = options.Engines
                 .Select(id => _engines.FirstOrDefault(e => e.Id == id))
                 .Where(e => e is not null)
-                .Select(e => (Engine: e!, Candidates: Order(catalog.For(e!.Id, StrategyProtocol.TcpTls), options)))
+                .Select(e => (Engine: e!, Candidates: Order(catalog.For(e!.Id, StrategyProtocol.TcpTls).Where(s => s.AppliesTo(profile.Id)).ToList(), options, profile.Id)))
                 .Where(x => x.Candidates.Count > 0)
                 .ToList();
             var total = plan.Sum(x => x.Candidates.Count);
@@ -149,7 +158,8 @@ public sealed class StrategyFinder(
                     TimeSpan? remaining = index == 1 ? null : TimeSpan.FromTicks(sw.Elapsed.Ticks / index * (total - index + 1));
                     progress?.Report(new FinderProgress(FinderPhase.Tcp, index, total, candidate.Id, sw.Elapsed, remaining));
 
-                    var request = new EngineRequest([new ProfileRun(profile, new StrategySet(candidate, null, null))]);
+                    var run = new ProfileRun(profile, new StrategySet(candidate, null, null));
+                    var request = new EngineRequest(engine.Id == "zapret" ? [.. options.OtherRuns.Where(r => r.Profile.Id != profile.Id), run] : [run]);
                     if (!await engine.StartAsync(request, cancellationToken).ConfigureAwait(false))
                     {
                         var error = engine.LastError;
@@ -173,7 +183,7 @@ public sealed class StrategyFinder(
                     var report = new CandidateReport(candidate.Id, candidate.Cost, results, engine.Id);
                     tried.Add(report);
                     CandidateTested?.Invoke(this, report);
-                    memory.Record(options.Asn, candidate.Id, report.AllPassed);
+                    memory.Record(options.Asn, candidate.Id, report.AllPassed, profile.Id);
                     _logger.LogInformation("Candidate {Engine}/{Id}: {Results}", engine.Id, candidate.Id, string.Join(", ", results));
 
                     if (Better(report, best))
@@ -231,13 +241,14 @@ public sealed class StrategyFinder(
     }
 
     /// <summary>Memory successes for this ASN first, then operator tag, then cost.</summary>
-    internal IReadOnlyList<Strategy> Order(IReadOnlyList<Strategy> strategies, FinderOptions options)
+    internal IReadOnlyList<Strategy> Order(IReadOnlyList<Strategy> strategies, FinderOptions options, string profileId = StrategyMemory.LegacyProfile)
     {
         if (options.FullScan) return strategies.OrderBy(s => s.Cost).ThenBy(s => s.Id, StringComparer.Ordinal).ToList();
 
         return strategies
-            .Select(s => (s, m: memory.Get(options.Asn, s.Id)))
+            .Select(s => (s, m: memory.Get(options.Asn, s.Id, profileId)))
             .OrderByDescending(x => x.m is { Successes: > 0, LastPassed: true })
+            .ThenByDescending(x => options.PreferredStrategyIds.Contains(x.s.Id))
             .ThenByDescending(x => x.m?.Successes ?? 0)
             .ThenByDescending(x => options.OperatorTag is not null && x.s.Tags.Contains(options.OperatorTag))
             .ThenBy(x => x.m is { LastPassed: false } ? 1 : 0)
@@ -251,11 +262,11 @@ public sealed class StrategyFinder(
     public Strategy? ChooseVoice(Profile profile, FinderOptions options, string? skip = null)
     {
         if (profile.Traffic.Voice is null) return null;
-        var list = catalog.For("zapret", StrategyProtocol.UdpVoice);
-        var confirmed = list.FirstOrDefault(s => memory.Get(options.Asn, s.Id)?.UserConfirmed == true && s.Id != skip);
+        var list = catalog.For("zapret", StrategyProtocol.UdpVoice).Where(s => s.AppliesTo(profile.Id)).ToList();
+        var confirmed = list.FirstOrDefault(s => memory.Get(options.Asn, s.Id, profile.Id)?.UserConfirmed == true && s.Id != skip);
         if (confirmed is not null) return confirmed;
         var afterSkip = skip is null ? list : list.SkipWhile(s => s.Id != skip).Skip(1).ToList();
-        return afterSkip.FirstOrDefault(s => memory.Get(options.Asn, s.Id)?.UserConfirmed != false) ?? list.FirstOrDefault();
+        return afterSkip.FirstOrDefault(s => memory.Get(options.Asn, s.Id, profile.Id)?.UserConfirmed != false) ?? list.FirstOrDefault();
     }
 
     private async Task<IReadOnlyList<ProbeResult>> RunProbesAsync(Profile profile, ProbeContext context, bool includeDns, CancellationToken ct)

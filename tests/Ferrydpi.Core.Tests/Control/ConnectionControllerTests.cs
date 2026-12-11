@@ -12,14 +12,14 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Ferrydpi.Core.Tests.Control;
 
-public class ConnectionControllerTests
+public partial class ConnectionControllerTests
 {
-    private sealed record Rig(ConnectionController Controller, FakeEngine Zapret, FakeEngine ByeDpi, SettingsStore Settings, AsnResolver Asn) : IDisposable
+    internal sealed record Rig(ConnectionController Controller, FakeEngine Zapret, FakeEngine ByeDpi, SettingsStore Settings, AsnResolver Asn) : IDisposable
     {
         public void Dispose() => Asn.Dispose();
     }
 
-    private static Rig Make(TempDir dir, Func<string?, bool> passes, string? settingsJson = null)
+    internal static Rig Make(TempDir dir, Func<string?, bool> passes, string? settingsJson = null)
     {
         if (settingsJson is not null) File.WriteAllText(dir.File("settings.json"), settingsJson);
         var settings = new SettingsStore(dir.File("settings.json"));

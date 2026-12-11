@@ -32,6 +32,14 @@ public sealed class Strategy
 
     public bool Deprecated { get; set; }
 
+    /// <summary>
+    /// Profiles this strategy is meant for (empty: every profile). Optional field, so lists that use it keep
+    /// schema 1 and older apps simply ignore it.
+    /// </summary>
+    public List<string> Profiles { get; set; } = new();
+
+    public bool AppliesTo(string profileId) => Profiles.Count == 0 || Profiles.Contains(profileId, StringComparer.Ordinal);
+
     public LocalizedText? Name { get; set; }
 
     public string? Notes { get; set; }

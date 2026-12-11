@@ -64,6 +64,7 @@ public sealed class StrategyCatalog
                 if (strategy.Engine == ZapretEngine.EngineId) WinwsArgumentBuilder.Validated(strategy, strategy.Protocol);
                 else if (strategy.Engine == ByeDpiEngine.EngineId) ByeDpiArgumentBuilder.Validated(strategy);
                 else throw new InvalidDataException($"unknown engine {strategy.Engine}");
+                if (strategy.Profiles.Any(p => !Profiles.ProfileStore.IsValidId(p))) throw new InvalidDataException($"{strategy.Id}: bad profile id");
             }
             catch (Exception ex) when (ex is JsonException or InvalidDataException or StrategyValidationException)
             {

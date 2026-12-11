@@ -41,7 +41,8 @@ public sealed record ConnectionStatus(
     IReadOnlyList<string>? StrategyIds = null,
     string? Engine = null,
     System.Net.IPEndPoint? Proxy = null,
-    EngineError? FellBackFrom = null)
+    EngineError? FellBackFrom = null,
+    IReadOnlyList<string>? ActiveProfiles = null)
 {
     public static readonly ConnectionStatus Stopped = new(ConnectionState.Stopped);
 
@@ -119,7 +120,14 @@ public sealed class ConnectionController : IConnection
 
     public bool IsSearching => _searchCts is not null;
 
-    public Profile Primary => _profiles.Get(_settings.Current.EnabledProfiles.FirstOrDefault() ?? "discord");
+    public Profile Primary => EnabledProfiles.FirstOrDefault() ?? _profiles.Get("discord");
+
+    /// <summary>Enabled profiles in the user's order; unknown ids are skipped.</summary>
+    public IReadOnlyList<Profile> EnabledProfiles =>
+        _settings.Current.EnabledProfiles.Distinct(StringComparer.Ordinal).Select(_profiles.Find).Where(p => p is not null).ToList()!;
+
+    /// <summary>Hosts of a later enabled profile that an earlier one already handles.</summary>
+    public IReadOnlyList<HostConflict> ProfileConflicts => ProfileStore.Conflicts(EnabledProfiles);
 
     public string Host => "local";
 
@@ -142,6 +150,7 @@ public sealed class ConnectionController : IConnection
         {
             Publish(new ConnectionStatus(ConnectionState.Starting));
             await Use(SavedEngineId(Primary)).ConfigureAwait(false);
+            LogConflicts();
             if (!await _engine.StartAsync(Request(Primary, saved), cancellationToken).ConfigureAwait(false))
             {
                 Publish(new ConnectionStatus(ConnectionState.Error, ConnectionProblem.Engine, _engine.LastError, Engine: _engine.Id));
@@ -181,9 +190,70 @@ public sealed class ConnectionController : IConnection
         }
     }
 
-    /// <summary>Runs the finder; on success saves and starts the chosen strategies.</summary>
-    public async Task<FinderResult?> SearchAsync(bool fullScan, CancellationToken cancellationToken = default)
+    /// <summary>Runs the finder for the primary profile; on success saves and starts the chosen strategies.</summary>
+    public Task<FinderResult?> SearchAsync(bool fullScan, CancellationToken cancellationToken = default) =>
+        SearchCoreAsync(Primary, fullScan, [], cancellationToken);
+
+    public Task<FinderResult?> SearchProfileAsync(string profileId, bool fullScan) =>
+        _profiles.Find(profileId) is { } profile ? SearchCoreAsync(profile, fullScan, [], CancellationToken.None) : Task.FromResult<FinderResult?>(null);
+
+    public async Task SearchAllAsync(bool fullScan)
     {
+        var preferred = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var profile in EnabledProfiles)
+        {
+            var result = await SearchCoreAsync(profile, fullScan, preferred, CancellationToken.None).ConfigureAwait(false);
+            if (result is null || result.Outcome == FinderOutcome.Cancelled) break;
+            if (result.Strategies.Tcp is { } tcp) preferred.Add(tcp.Id);
+        }
+    }
+
+    public async Task ApplyProfilesAsync()
+    {
+        _settings.ReloadIfChanged();
+        await _gate.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            LogConflicts();
+            if (_engine.State != EngineState.Running || IsSearching) return;
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            var request = BuildRequest(_engine.Id, null, null);
+            if (request is null)
+            {
+                await _engine.StopAsync().ConfigureAwait(false);
+                Publish(ConnectionStatus.Stopped);
+                return;
+            }
+
+            if (request.Profiles[0].Profile.Id != Status.ActiveProfiles?.FirstOrDefault() && _engine.Id != ZapretEngine.EngineId)
+            {
+                // Safe mode serves only the primary profile; a new primary needs its own engine choice.
+                await _engine.StopAsync().ConfigureAwait(false);
+                Publish(ConnectionStatus.Stopped);
+                return;
+            }
+
+            var ok = await _engine.StartAsync(request).ConfigureAwait(false);
+            _logger.LogInformation("Profiles applied in {Ms} ms: {Request}", sw.ElapsedMilliseconds, request.Describe());
+            if (ok) Publish(Status with { ActiveProfiles = request.Profiles.Select(r => r.Profile.Id).ToList(), StrategyIds = request.Profiles.SelectMany(r => r.Strategies.Ids).ToList() });
+            else Publish(new ConnectionStatus(ConnectionState.Error, ConnectionProblem.Engine, _engine.LastError, Engine: _engine.Id));
+        }
+        finally
+        {
+            _gate.Release();
+        }
+    }
+
+    private async Task<FinderResult?> SearchCoreAsync(Profile profile, bool fullScan, IReadOnlyCollection<string> preferred, CancellationToken cancellationToken)
+    {
+        var isPrimary = profile.Id == Primary.Id;
+        var engines = profile.Options.RequiresZapret || !isPrimary ? EngineOrder.Where(e => e == ZapretEngine.EngineId).ToList() : EngineOrder;
+        if (engines.Count == 0)
+        {
+            _logger.LogInformation("{Profile} needs zapret, which the engine mode does not allow", profile.Id);
+            return null;
+        }
+
         await _gate.WaitAsync(cancellationToken).ConfigureAwait(false);
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         _searchCts = cts;
@@ -191,8 +261,13 @@ public sealed class ConnectionController : IConnection
         {
             Publish(new ConnectionStatus(ConnectionState.Searching));
             var asn = await _asn.ResolveAsync(cancellationToken: cts.Token).ConfigureAwait(false);
-            var options = new FinderOptions { Asn = asn?.Asn, OperatorTag = asn?.Operator?.Tag, FullScan = fullScan, Engines = EngineOrder };
-            var result = await _finder.FindAsync(Primary, options, new SyncProgress(p => FinderProgressChanged?.Invoke(this, p)), cts.Token).ConfigureAwait(false);
+            var others = BuildRequest(ZapretEngine.EngineId, null, null)?.Profiles.Where(r => r.Profile.Id != profile.Id).ToList() ?? [];
+            var options = new FinderOptions
+            {
+                Asn = asn?.Asn, OperatorTag = asn?.Operator?.Tag, FullScan = fullScan, Engines = engines,
+                OtherRuns = others, PreferredStrategyIds = preferred,
+            };
+            var result = await _finder.FindAsync(profile, options, new SyncProgress(p => FinderProgressChanged?.Invoke(this, p)), cts.Token).ConfigureAwait(false);
             LastFinderResult = result;
             FinderCompleted?.Invoke(this, result);
 
@@ -200,9 +275,9 @@ public sealed class ConnectionController : IConnection
             {
                 case FinderOutcome.Found or FinderOutcome.Partial:
                     await Use(result.Engine!).ConfigureAwait(false);
-                    Save(Primary, result.Strategies, asn?.Asn);
+                    Save(profile, result.Strategies, asn?.Asn);
                     Publish(new ConnectionStatus(ConnectionState.Starting));
-                    if (await _engine.StartAsync(Request(Primary, result.Strategies), CancellationToken.None).ConfigureAwait(false))
+                    if (await _engine.StartAsync(Request(profile, result.Strategies), CancellationToken.None).ConfigureAwait(false))
                     {
                         Publish(Connected(result.Strategies, messagesOk: result.Outcome == FinderOutcome.Found, partial: result.Outcome == FinderOutcome.Partial) with { FellBackFrom = result.FellBack ? result.EngineError : null });
                     }
@@ -332,11 +407,41 @@ public sealed class ConnectionController : IConnection
     private ConnectionStatus Connected(StrategySet set, bool messagesOk, bool partial)
     {
         bool? voiceConfirmed = set.Voice is { } v ? _memory.Get(_asn.Current?.Asn, v.Id)?.UserConfirmed : null;
+        var request = _engine.CurrentRequest;
         return new ConnectionStatus(ConnectionState.Connected, MessagesOk: messagesOk, VoiceConfirmed: voiceConfirmed, VoiceAvailable: set.Voice is not null,
-            Partial: partial, StrategyIds: set.Ids, Engine: _engine.Id, Proxy: _engine.ProxyEndpoint);
+            Partial: partial, StrategyIds: request?.Profiles.SelectMany(r => r.Strategies.Ids).ToList() ?? set.Ids, Engine: _engine.Id, Proxy: _engine.ProxyEndpoint,
+            ActiveProfiles: request?.Profiles.Select(r => r.Profile.Id).ToList());
     }
 
-    private static EngineRequest Request(Profile profile, StrategySet set) => new([new ProfileRun(profile, set)]);
+    /// <summary>The engine request for the current engine, with <paramref name="set"/> for <paramref name="profile"/>.</summary>
+    private EngineRequest Request(Profile profile, StrategySet set) =>
+        BuildRequest(_engine.Id, profile, set) ?? new EngineRequest([new ProfileRun(profile, set)]);
+
+    /// <summary>
+    /// zapret runs every enabled profile that has saved zapret strategies, in the user's order (the first matching
+    /// winws section wins). ByeDPI serves the primary profile only. Null when there is nothing to run.
+    /// </summary>
+    internal EngineRequest? BuildRequest(string engineId, Profile? profile, StrategySet? set)
+    {
+        var runs = new List<ProfileRun>();
+        var enabled = EnabledProfiles;
+        foreach (var p in enabled)
+        {
+            if (engineId != ZapretEngine.EngineId && p.Id != Primary.Id) continue;
+            if (engineId != ZapretEngine.EngineId && p.Options.RequiresZapret) continue;
+            StrategySet? s = p.Id == profile?.Id ? set : (SavedEngineId(p) == engineId ? Saved(p) : null);
+            if (s is { IsEmpty: false }) runs.Add(new ProfileRun(p, s));
+        }
+
+        // A profile that is searched or started while not (yet) enabled still runs, after the enabled ones.
+        if (profile is not null && set is { IsEmpty: false } && runs.All(r => r.Profile.Id != profile.Id)) runs.Add(new ProfileRun(profile, set));
+        return runs.Count == 0 ? null : new EngineRequest(runs);
+    }
+
+    private void LogConflicts()
+    {
+        foreach (var c in ProfileConflicts) _logger.LogWarning("{Host} of profile {Loser} is handled by {Winner}", c.Host, c.Loser, c.Winner);
+    }
 
     private void OnEngineStateChanged(object? sender, EngineStateChangedEventArgs e)
     {

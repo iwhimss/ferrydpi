@@ -113,6 +113,16 @@ public sealed class RemoteConnection : IConnection, IAsyncDisposable
 
     public Task StartVoiceOnlyAsync() => Command(IpcCommand.StartVoiceOnly);
 
+    public async Task<FinderResult?> SearchProfileAsync(string profileId, bool fullScan)
+    {
+        var response = await SendAsync(new IpcMessage { Command = IpcCommand.SearchProfile, ProfileId = profileId, FullScan = fullScan }, Timeout.InfiniteTimeSpan).ConfigureAwait(false);
+        return response?.Result;
+    }
+
+    public Task SearchAllAsync(bool fullScan) => SendAsync(new IpcMessage { Command = IpcCommand.SearchAll, FullScan = fullScan }, Timeout.InfiniteTimeSpan);
+
+    public Task ApplyProfilesAsync() => Command(IpcCommand.ApplyProfiles);
+
     public void CancelSearch() => _ = Command(IpcCommand.CancelSearch);
 
     public Task ConfirmVoiceAsync(bool works) => SendAsync(new IpcMessage { Command = IpcCommand.ConfirmVoice, Works = works }, CommandTimeout);

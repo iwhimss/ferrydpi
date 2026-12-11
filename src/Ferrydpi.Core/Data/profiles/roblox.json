@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "roblox",
+  "name": {
+    "tr": "Roblox",
+    "en": "Roblox"
+  },
+  "builtIn": true,
+  "hosts": [
+    "roblox.com",
+    "rbxcdn.com",
+    "rbx.com",
+    "robloxlabs.com"
+  ],
+  "ipsets": [],
+  "traffic": {
+    "tcpPorts": [
+      80,
+      443
+    ],
+    "quicPorts": [
+      443
+    ]
+  },
+  "tests": {
+    "tlsHosts": [
+      "www.roblox.com",
+      "apis.roblox.com",
+      "setup.rbxcdn.com"
+    ],
+    "httpsUrl": "https://www.roblox.com/",
+    "httpsExpect": "Roblox",
+    "hasVoice": false
+  },
+  "options": {
+    "requiresZapret": true
+  }
+}

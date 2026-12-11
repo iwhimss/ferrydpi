@@ -26,6 +26,8 @@ public sealed class Profile
 
     public ProfileTraffic Traffic { get; set; } = new();
     public ProfileTests Tests { get; set; } = new();
+
+    public ProfileOptions Options { get; set; } = new();
 }
 
 public sealed class ProfileTraffic
@@ -57,4 +59,13 @@ public sealed class ProfileTests
     public string? GatewayUrl { get; set; }
 
     public bool HasVoice { get; set; }
+}
+
+/// <summary><paramref name="Host"/> of <paramref name="Loser"/> is already handled by the earlier profile <paramref name="Winner"/>.</summary>
+public sealed record HostConflict(string Host, string Winner, string Loser);
+
+public sealed class ProfileOptions
+{
+    /// <summary>The profile needs a driver-level engine (zapret). The client cannot use a SOCKS proxy, so safe mode cannot help it.</summary>
+    public bool RequiresZapret { get; set; }
 }

@@ -36,7 +36,7 @@ internal sealed class FakeEngine(string id = "zapret") : IEngine
         }
 
         CurrentRequest = request;
-        ActiveTcp = request.Profiles[0].Strategies.Tcp?.Id;
+        ActiveTcp = request.Profiles[^1].Strategies.Tcp?.Id; // the finder appends the candidate after the other profiles
         Started.Add(ActiveTcp ?? "-");
         State = EngineState.Running;
         StateChanged?.Invoke(this, new EngineStateChangedEventArgs(State, EngineError.None));
