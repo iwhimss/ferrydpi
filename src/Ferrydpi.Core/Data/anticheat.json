@@ -1,0 +1,8 @@
+[
+  { "id": "vanguard", "name": "Riot Vanguard", "processes": ["vgc", "vgtray"], "bootDriver": "vgk" },
+  { "id": "faceit", "name": "FACEIT", "processes": ["faceit", "faceitclient", "faceitservice"], "bootDriver": "FACEIT" },
+  { "id": "eac", "name": "Easy Anti-Cheat", "processes": ["easyanticheat", "easyanticheat_eos", "easyanticheat_x64"] },
+  { "id": "battleye", "name": "BattlEye", "processes": ["beservice", "beservice_x64"] },
+  { "id": "esea", "name": "ESEA", "processes": ["esea", "eseaclient"] },
+  { "id": "ricochet", "name": "Ricochet (Call of Duty)", "processes": ["cod", "cod24-cod", "blackops6"] }
+]

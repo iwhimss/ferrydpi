@@ -119,6 +119,10 @@
               <c:IconView Size="16" Icon="{StaticResource Icon.Lock}" Foreground="{DynamicResource Brush.TextSecondary}" Margin="0,0,8,0" VerticalAlignment="Center" />
               <TextBlock Text="{Binding ModeText}" Style="{StaticResource Text.Help}" VerticalAlignment="Center" />
             </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0" Visibility="{Binding GameText, Converter={x:Static c:NullToCollapsed.Instance}}">
+              <c:IconView Size="16" Icon="{StaticResource Icon.ShieldAlert}" Foreground="{DynamicResource Brush.Info}" Margin="0,0,8,0" VerticalAlignment="Center" />
+              <m:SwapText Text="{Binding GameText}" TextStyle="{StaticResource Text.Help}" VerticalAlignment="Center" />
+            </StackPanel>
             <StackPanel Orientation="Horizontal" Margin="0,8,0,0" Visibility="{Binding HealthText, Converter={x:Static c:NullToCollapsed.Instance}}">
               <c:IconView Size="16" Icon="{StaticResource Icon.Refresh}" Foreground="{DynamicResource Brush.TextSecondary}" Margin="0,0,8,0" VerticalAlignment="Center" />
               <m:SwapText Text="{Binding HealthText}" TextStyle="{StaticResource Text.Help}" VerticalAlignment="Center" />

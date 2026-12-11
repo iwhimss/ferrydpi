@@ -393,3 +393,25 @@ Home_Health_Broken_Body	Discord did not open in the last three checks although t
 Home_Health_Search	Find a new strategy	Yeni strateji bul
 Notify_Broken_Title	Discord connection lost	Discord bağlantısı koptu
 Notify_Broken_Body	The strategy stopped working. Click to search for a new one.	Strateji çalışmayı bıraktı. Yenisini aramak için tıkla.
+Settings_Game	Game compatibility	Oyun uyumluluğu
+Settings_Game_Help	Anti-cheat software (Riot Vanguard, FACEIT, Easy Anti-Cheat, BattlEye...) may refuse to run next to a packet driver, and in rare cases the combination can crash Windows. While such a game runs, Ferrydpi can step aside. This lowers the risk; it cannot remove it completely.	Anti-cheat yazılımları (Riot Vanguard, FACEIT, Easy Anti-Cheat, BattlEye...) bir paket sürücüsüyle birlikte çalışmayı reddedebilir; nadiren bu ikili Windows'u çökertebilir. Böyle bir oyun açıkken Ferrydpi kenara çekilebilir. Bu riski azaltır, tamamen ortadan kaldıramaz.
+Settings_Game_Toggle	React when an anti-cheat starts	Anti-cheat açılınca harekete geç
+Settings_Game_Toggle_Help	Checked every 3 seconds. When the game closes, Ferrydpi goes back to how it was after 10 seconds.	3 saniyede bir denetlenir. Oyun kapanınca Ferrydpi 10 saniye sonra eski haline döner.
+Settings_Game_Action	While the game runs	Oyun açıkken
+Settings_Game_Safe	Safe mode (messages)	Güvenli mod (mesajlar)
+Settings_Game_Stop	Stop and remove the driver	Durdur ve sürücüyü kaldır
+Settings_Game_Warn	Only notify	Yalnızca bildir
+Settings_Game_Custom	My other games (process names, one per line)	Diğer oyunlarım (süreç adları, her satıra bir tane)
+Settings_Game_Custom_Hint	e.g. mygame.exe	ör. oyunum.exe
+Settings_Game_Custom_Invalid	Some lines were not plain program names and were skipped.	Bazı satırlar düz program adı olmadığı için atlandı.
+Settings_Game_BootDriver	{0} is installed. Its driver loads when Windows starts, so the game-time switch may come too late. The "Safe mode first" connection mode is recommended on this computer.	{0} kurulu. Sürücüsü Windows açılırken yüklendiği için oyun anındaki geçiş geç kalabilir. Bu bilgisayarda "Önce güvenli mod" bağlantı modu önerilir.
+Home_Game	Game mode: {0} is running, {1}	Oyun modu: {0} açık, {1}
+Home_Game_SafeMode	safe mode (messages only)	güvenli mod (yalnızca mesajlar)
+Home_Game_StopEngine	Ferrydpi is paused	Ferrydpi duraklatıldı
+Home_Game_WarnOnly	nothing changed	hiçbir şey değişmedi
+Notify_Game_Title	{0} started	{0} açıldı
+Notify_Game_SafeMode	Switched to safe mode: Discord messages work, voice is off until the game closes.	Güvenli moda geçildi: Discord mesajları çalışıyor, ses oyun kapanana kadar kapalı.
+Notify_Game_StopEngine	Ferrydpi paused and removed its driver until the game closes.	Ferrydpi oyun kapanana kadar durdu ve sürücüsünü kaldırdı.
+Notify_Game_WarnOnly	Ferrydpi keeps running. If the game complains, pick another action in Settings.	Ferrydpi çalışmaya devam ediyor. Oyun sorun çıkarırsa Ayarlar'dan başka bir eylem seç.
+Notify_GameEnd_Title	{0} closed	{0} kapandı
+Notify_GameEnd_Body	Ferrydpi is back to how it was before the game.	Ferrydpi oyundan önceki haline döndü.

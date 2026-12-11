@@ -19,7 +19,7 @@ public partial class ConnectionControllerTests
         public void Dispose() => Asn.Dispose();
     }
 
-    internal static Rig Make(TempDir dir, Func<string?, bool> passes, string? settingsJson = null)
+    internal static Rig Make(TempDir dir, Func<string?, bool> passes, string? settingsJson = null, Func<bool>? removeDriver = null)
     {
         if (settingsJson is not null) File.WriteAllText(dir.File("settings.json"), settingsJson);
         var settings = new SettingsStore(dir.File("settings.json"));
@@ -35,7 +35,7 @@ public partial class ConnectionControllerTests
         // First run is not completed, so the resolver never makes a request.
         var asn = new AsnResolver(new HttpClient(), settings, new OperatorCatalog(), dir.File("asn.json"), watchNetwork: false);
         var controller = new ConnectionController([zapret, byedpi], finder, new StrategyCatalog(), new ProfileStore(), settings, memory, asn,
-            NullLogger<ConnectionController>.Instance);
+            NullLogger<ConnectionController>.Instance, removeDriver: removeDriver);
         return new Rig(controller, zapret, byedpi, settings, asn);
     }
 

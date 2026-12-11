@@ -91,7 +91,9 @@ public static class CoreServices
             sp.GetServices<IEngine>(), sp.GetRequiredService<StrategyFinder>(), sp.GetRequiredService<StrategyCatalog>(),
             sp.GetRequiredService<ProfileStore>(), sp.GetRequiredService<SettingsStore>(), sp.GetRequiredService<StrategyMemory>(),
             sp.GetRequiredService<AsnResolver>(), sp.GetRequiredService<ILogger<ConnectionController>>(), sp.GetRequiredService<Dns.DnsProtection>(),
-            sp.GetRequiredService<Health.HealthHistory>()));
+            sp.GetRequiredService<Health.HealthHistory>(), removeDriver: sp.GetRequiredService<WinDivertService>().Clean));
+        services.AddSingleton(sp => new GameCompat.GameCompatMonitor(sp.GetRequiredService<ConnectionController>(), sp.GetRequiredService<SettingsStore>(),
+            sp.GetRequiredService<ILogger<GameCompat.GameCompatMonitor>>()));
         services.AddSingleton(sp => new Health.HealthHistory(sp.GetRequiredService<AppPaths>().State("health-history.json")));
         services.AddSingleton<WinDivertService>();
         services.AddSingleton(sp => new ChangeKinds()

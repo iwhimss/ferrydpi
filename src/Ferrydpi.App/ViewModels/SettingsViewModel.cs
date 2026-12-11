@@ -60,6 +60,53 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     private AppSettings S => _settings.Current;
 
+    // ---------- game compatibility ----------
+    public bool GameCompatEnabled
+    {
+        get => S.GameCompatEnabled;
+        set
+        {
+            _settings.Update(s => s.GameCompatEnabled = value);
+            OnPropertyChanged();
+        }
+    }
+
+    public bool GameSafe { get => S.GameAction == Ferrydpi.Core.GameCompat.GameAction.SafeMode; set { if (value) SetGameAction(Ferrydpi.Core.GameCompat.GameAction.SafeMode); } }
+
+    public bool GameStop { get => S.GameAction == Ferrydpi.Core.GameCompat.GameAction.StopEngine; set { if (value) SetGameAction(Ferrydpi.Core.GameCompat.GameAction.StopEngine); } }
+
+    public bool GameWarn { get => S.GameAction == Ferrydpi.Core.GameCompat.GameAction.WarnOnly; set { if (value) SetGameAction(Ferrydpi.Core.GameCompat.GameAction.WarnOnly); } }
+
+    private void SetGameAction(Ferrydpi.Core.GameCompat.GameAction action)
+    {
+        _settings.Update(s => s.GameAction = action);
+        OnPropertyChanged(nameof(GameSafe));
+        OnPropertyChanged(nameof(GameStop));
+        OnPropertyChanged(nameof(GameWarn));
+    }
+
+    /// <summary>One process name per line; saved normalized ("Game.exe" → "game") when the box loses focus.</summary>
+    public string CustomGames
+    {
+        get => string.Join(Environment.NewLine, S.CustomGameProcesses);
+        set
+        {
+            var lines = value.Split(['\r', '\n', ','], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            var names = lines.Select(Ferrydpi.Core.GameCompat.AntiCheatCatalog.NormalizeProcessName).Where(n => n is not null).Distinct().Take(50).ToList();
+            CustomGamesError = names.Count < lines.Length ? Loc.Get("Settings_Game_Custom_Invalid") : null;
+            _settings.Update(s => s.CustomGameProcesses = names!);
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(CustomGamesError));
+        }
+    }
+
+    public string? CustomGamesError { get; private set; }
+
+    /// <summary>Boot-time anti-cheat drivers (Vanguard): suggest safe-first mode up front.</summary>
+    public string? BootDriverNote { get; } = Ferrydpi.Core.GameCompat.AntiCheatCatalog.InstalledBootDrivers() is { Count: > 0 } d
+        ? Loc.Format("Settings_Game_BootDriver", string.Join(", ", d.Select(a => a.Name)))
+        : null;
+
     public bool Health5 { get => S.HealthCheckMinutes == 5; set { if (value) SetHealth(5); } }
 
     public bool Health10 { get => S.HealthCheckMinutes == 10; set { if (value) SetHealth(10); } }

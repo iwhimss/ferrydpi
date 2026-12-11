@@ -17,6 +17,7 @@ namespace Ferrydpi.Service;
 /// </summary>
 public sealed class FerrydpiWorker(
     ConnectionController controller,
+    Ferrydpi.Core.GameCompat.GameCompatMonitor gameCompat,
     ZapretEngine zapret,
     SettingsStore settings,
     ChangeLedger ledger,
@@ -64,6 +65,7 @@ public sealed class FerrydpiWorker(
 
         // Leftover DNS changes (crash, power loss) are undone before anything else; then protection resumes if on.
         await controller.InitializeDnsAsync();
+        gameCompat.Start();
 
         // Unattended: only a strategy found earlier is started; searching waits for the user.
         if (controller.HasSavedStrategy)

@@ -3,6 +3,7 @@ using Ferrydpi.Core.Engines;
 using Ferrydpi.Core.Engines.ByeDpi;
 using Ferrydpi.Core.Engines.Zapret;
 using Ferrydpi.Core.Finder;
+using Ferrydpi.Core.GameCompat;
 using Ferrydpi.Core.Network;
 using Ferrydpi.Core.Probes;
 using Ferrydpi.Core.Profiles;
@@ -44,7 +45,8 @@ public sealed record ConnectionStatus(
     System.Net.IPEndPoint? Proxy = null,
     EngineError? FellBackFrom = null,
     IReadOnlyList<string>? ActiveProfiles = null,
-    Health.HealthReport? Health = null)
+    Health.HealthReport? Health = null,
+    string? GameMode = null)
 {
     public static readonly ConnectionStatus Stopped = new(ConnectionState.Stopped);
 
@@ -56,7 +58,7 @@ public sealed record ConnectionStatus(
 /// One place that turns user intent (start, stop, search, "voice works?") into engine + finder actions.
 /// Used by the UI now and by the background service in v0.3. All public operations are serialized.
 /// </summary>
-public sealed class ConnectionController : IConnection
+public sealed class ConnectionController : IConnection, IGameModeTarget
 {
     private readonly IReadOnlyList<IEngine> _engines;
     private IEngine _engine;
@@ -81,8 +83,10 @@ public sealed class ConnectionController : IConnection
         ILogger<ConnectionController> logger,
         DnsProtection? dns = null,
         Health.HealthHistory? healthHistory = null,
-        HttpClient? internetHttp = null)
+        HttpClient? internetHttp = null,
+        Func<bool>? removeDriver = null)
     {
+        _removeDriver = removeDriver;
         _dns = dns;
         if (dns is not null) dns.Changed += (_, _) => StatusChanged?.Invoke(this, Status);
         _engines = engines.ToList();
@@ -178,6 +182,13 @@ public sealed class ConnectionController : IConnection
     /// <summary>Start with the saved strategy (quick-verified), or search first when there is none.</summary>
     public async Task StartAsync(CancellationToken cancellationToken = default)
     {
+        if (InBlockingGameMode)
+        {
+            if (_gameAction == GameAction.SafeMode) await StartSafeForGameAsync().ConfigureAwait(false);
+            else Publish(ConnectionStatus.Stopped);
+            return;
+        }
+
         var saved = Saved(Primary);
         if (saved is null || saved.IsEmpty)
         {
@@ -293,6 +304,12 @@ public sealed class ConnectionController : IConnection
 
     private async Task<FinderResult?> SearchCoreAsync(Profile profile, bool fullScan, IReadOnlyCollection<string> preferred, CancellationToken cancellationToken)
     {
+        if (InBlockingGameMode)
+        {
+            _logger.LogInformation("Search skipped: game mode ({Name}) is active", _gameMode);
+            return null;
+        }
+
         var isPrimary = profile.Id == Primary.Id;
         var engines = profile.Options.RequiresZapret || !isPrimary ? EngineOrder.Where(e => e == ZapretEngine.EngineId).ToList() : EngineOrder;
         if (engines.Count == 0)
@@ -501,6 +518,7 @@ public sealed class ConnectionController : IConnection
 
     private void Publish(ConnectionStatus status)
     {
+        status = status with { GameMode = _gameMode };
         if (status.State == ConnectionState.Connected)
         {
             if (!_health.IsRunning) _health.Start();
@@ -513,6 +531,95 @@ public sealed class ConnectionController : IConnection
 
         Status = status;
         StatusChanged?.Invoke(this, status);
+    }
+
+    // ---------- game mode ----------
+    private readonly Func<bool>? _removeDriver;
+    private string? _gameMode;
+    private GameAction _gameAction;
+    private bool _gameWasRunning;
+
+    /// <summary>An anti-cheat runs and the chosen action keeps WinDivert unloaded.</summary>
+    private bool InBlockingGameMode => _gameMode is not null && _gameAction != GameAction.WarnOnly;
+
+    public async Task EnterGameModeAsync(GameAction action, string name)
+    {
+        _gameMode = name;
+        _gameAction = action;
+        if (action == GameAction.WarnOnly)
+        {
+            Publish(Status);
+            return;
+        }
+
+        _gameWasRunning = Status.State is ConnectionState.Connected or ConnectionState.Starting or ConnectionState.Searching;
+        CancelSearch();
+        await _gate.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            foreach (var e in _engines) await e.StopAsync().ConfigureAwait(false);
+            if (_removeDriver is not null && !_removeDriver()) _logger.LogWarning("Game mode: the WinDivert driver could not be removed (another program may use it)");
+            Publish(ConnectionStatus.Stopped);
+        }
+        finally
+        {
+            _gate.Release();
+        }
+
+        if (action == GameAction.SafeMode && _gameWasRunning) await StartSafeForGameAsync().ConfigureAwait(false);
+    }
+
+    public async Task ExitGameModeAsync()
+    {
+        var action = _gameAction;
+        var wasRunning = _gameWasRunning;
+        _gameMode = null;
+        _gameWasRunning = false;
+        if (action == GameAction.WarnOnly)
+        {
+            Publish(Status);
+            return;
+        }
+
+        await StopAsync().ConfigureAwait(false);
+        if (wasRunning) await StartAsync().ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Discord messages through ByeDPI (no driver) while the game runs. The user's saved strategy is not replaced:
+    /// a saved ByeDPI strategy is tried first, then the best ByeDPI candidates for this network.
+    /// </summary>
+    private async Task StartSafeForGameAsync()
+    {
+        await _gate.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            Publish(new ConnectionStatus(ConnectionState.Starting));
+            await Use(ByeDpiEngine.EngineId).ConfigureAwait(false);
+            var candidates = new List<StrategySet>();
+            if (SavedEngineId(Primary) == ByeDpiEngine.EngineId && Saved(Primary) is { IsEmpty: false } saved) candidates.Add(saved);
+            var list = _catalog.For(ByeDpiEngine.EngineId, StrategyProtocol.TcpTls).Where(s => s.AppliesTo(Primary.Id)).ToList();
+            candidates.AddRange(_finder.Order(list, new FinderOptions { Asn = _asn.Current?.Asn }, Primary.Id).Take(3).Select(s => new StrategySet(s, null, null)));
+
+            foreach (var set in candidates)
+            {
+                if (!await _engine.StartAsync(new EngineRequest([new ProfileRun(Primary, set)])).ConfigureAwait(false)) continue;
+                await Task.Delay(TimeSpan.FromSeconds(1.5)).ConfigureAwait(false);
+                if (await _finder.QuickVerifyAsync(Primary, new ProbeContext { Socks5 = _engine.ProxyEndpoint }).ConfigureAwait(false))
+                {
+                    Publish(Connected(set, messagesOk: true, partial: false));
+                    return;
+                }
+
+                await _engine.StopAsync().ConfigureAwait(false);
+            }
+
+            Publish(new ConnectionStatus(ConnectionState.Error, ConnectionProblem.NothingWorked));
+        }
+        finally
+        {
+            _gate.Release();
+        }
     }
 
     // ---------- health ----------

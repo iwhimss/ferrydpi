@@ -34,6 +34,7 @@ public sealed class LifecycleService(
     ChangeLedger ledger,
     WinDivertService driver,
     Ferrydpi.Core.Updates.UpdateChecker updates,
+    Ferrydpi.Core.GameCompat.GameCompatMonitor gameCompat,
     ILogger<LifecycleService> logger) : IDisposable
 {
     private TrayIconService? _tray;
@@ -83,7 +84,11 @@ public sealed class LifecycleService(
 
         // The service recovers its own engine; recovering here would stop the service's winws.
         if (controller.Host == "local") _ = RecoverAsync(previous);
-        if (controller is ConnectionController local) _ = Task.Run(local.InitializeDnsAsync);
+        if (controller is ConnectionController local)
+        {
+            _ = Task.Run(local.InitializeDnsAsync);
+            gameCompat.Start();
+        }
         _ = Task.Run(async () =>
         {
             await ledger.RecoverInterruptedAsync();
@@ -166,6 +171,13 @@ public sealed class LifecycleService(
     {
         var previous = _lastStatus;
         _lastStatus = status;
+        if (status.GameMode != previous.GameMode)
+        {
+            var action = settings.Current.GameAction;
+            if (status.GameMode is { } game) NotifyIfAway(Loc.Format("Notify_Game_Title", game), Loc.Get("Notify_Game_" + action), isError: false);
+            else if (previous.GameMode is { } closed) NotifyIfAway(Loc.Format("Notify_GameEnd_Title", closed), Loc.Get("Notify_GameEnd_Body"), isError: false);
+            return;
+        }
         if (status.Health?.State == Ferrydpi.Core.Health.HealthState.Broken && previous.Health?.State != Ferrydpi.Core.Health.HealthState.Broken)
         {
             _healthNoticePending = settings.Current.ShowNotifications;

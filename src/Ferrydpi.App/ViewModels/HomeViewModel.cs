@@ -68,6 +68,11 @@ public sealed partial class HomeViewModel : ObservableObject
 
     public string ProfileName => "Discord";
 
+    [ObservableProperty] private string? _gameText;
+
+    /// <summary>Set by the composition root: the chosen game action, for the home line.</summary>
+    internal Func<string> _settingsAction = () => "SafeMode";
+
     // ---------- health ----------
     [ObservableProperty] private string? _healthText;
     [ObservableProperty] private bool _healthBroken;
@@ -194,6 +199,7 @@ public sealed partial class HomeViewModel : ObservableObject
         var safeOnly = _controller.Mode == EngineMode.SafeOnly;
         ModeToggleLabel = Loc.Get(safeOnly ? "Home_Mode_Normal" : "Home_Mode_Safe");
         UpdateHealth(s);
+        GameText = s.GameMode is { } game ? Loc.Format("Home_Game", game, Loc.Get("Home_Game_" + _settingsAction())) : null;
         ModeText = Loc.Format("Home_ModeLine", Loc.Get("Mode_" + _controller.Mode)) + (s.State == ConnectionState.Connected && s.Engine is { } engine ? $" · {EngineName(engine)}" : string.Empty);
 
         switch (s.State)

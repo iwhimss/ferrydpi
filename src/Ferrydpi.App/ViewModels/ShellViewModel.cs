@@ -230,6 +230,7 @@ public sealed partial class ShellViewModel : ObservableObject
     {
         _pages = [home, profiles, finder, logs, settings, about];
         Profiles = profiles;
+        home._settingsAction = () => store.Current.GameAction.ToString();
         finder.OpenDnsSettingsRequested += (_, _) => Navigate(Page.Settings);
         void SyncHome() => home.SetOtherProfiles(profiles.Cards.Where(c => c.IsEnabled && c.Id != controller.PrimaryProfileId));
         profiles.Changed += (_, _) => SyncHome();

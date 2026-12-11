@@ -399,4 +399,26 @@ Ayrıntılar log'a yazıldı. Ayarlar'dan bir tanı raporu oluşturup GitHub'dak
   <data name="Home_Health_Search" xml:space="preserve"><value>Yeni strateji bul</value></data>
   <data name="Notify_Broken_Title" xml:space="preserve"><value>Discord bağlantısı koptu</value></data>
   <data name="Notify_Broken_Body" xml:space="preserve"><value>Strateji çalışmayı bıraktı. Yenisini aramak için tıkla.</value></data>
+  <data name="Settings_Game" xml:space="preserve"><value>Oyun uyumluluğu</value></data>
+  <data name="Settings_Game_Help" xml:space="preserve"><value>Anti-cheat yazılımları (Riot Vanguard, FACEIT, Easy Anti-Cheat, BattlEye...) bir paket sürücüsüyle birlikte çalışmayı reddedebilir; nadiren bu ikili Windows'u çökertebilir. Böyle bir oyun açıkken Ferrydpi kenara çekilebilir. Bu riski azaltır, tamamen ortadan kaldıramaz.</value></data>
+  <data name="Settings_Game_Toggle" xml:space="preserve"><value>Anti-cheat açılınca harekete geç</value></data>
+  <data name="Settings_Game_Toggle_Help" xml:space="preserve"><value>3 saniyede bir denetlenir. Oyun kapanınca Ferrydpi 10 saniye sonra eski haline döner.</value></data>
+  <data name="Settings_Game_Action" xml:space="preserve"><value>Oyun açıkken</value></data>
+  <data name="Settings_Game_Safe" xml:space="preserve"><value>Güvenli mod (mesajlar)</value></data>
+  <data name="Settings_Game_Stop" xml:space="preserve"><value>Durdur ve sürücüyü kaldır</value></data>
+  <data name="Settings_Game_Warn" xml:space="preserve"><value>Yalnızca bildir</value></data>
+  <data name="Settings_Game_Custom" xml:space="preserve"><value>Diğer oyunlarım (süreç adları, her satıra bir tane)</value></data>
+  <data name="Settings_Game_Custom_Hint" xml:space="preserve"><value>ör. oyunum.exe</value></data>
+  <data name="Settings_Game_Custom_Invalid" xml:space="preserve"><value>Bazı satırlar düz program adı olmadığı için atlandı.</value></data>
+  <data name="Settings_Game_BootDriver" xml:space="preserve"><value>{0} kurulu. Sürücüsü Windows açılırken yüklendiği için oyun anındaki geçiş geç kalabilir. Bu bilgisayarda "Önce güvenli mod" bağlantı modu önerilir.</value></data>
+  <data name="Home_Game" xml:space="preserve"><value>Oyun modu: {0} açık, {1}</value></data>
+  <data name="Home_Game_SafeMode" xml:space="preserve"><value>güvenli mod (yalnızca mesajlar)</value></data>
+  <data name="Home_Game_StopEngine" xml:space="preserve"><value>Ferrydpi duraklatıldı</value></data>
+  <data name="Home_Game_WarnOnly" xml:space="preserve"><value>hiçbir şey değişmedi</value></data>
+  <data name="Notify_Game_Title" xml:space="preserve"><value>{0} açıldı</value></data>
+  <data name="Notify_Game_SafeMode" xml:space="preserve"><value>Güvenli moda geçildi: Discord mesajları çalışıyor, ses oyun kapanana kadar kapalı.</value></data>
+  <data name="Notify_Game_StopEngine" xml:space="preserve"><value>Ferrydpi oyun kapanana kadar durdu ve sürücüsünü kaldırdı.</value></data>
+  <data name="Notify_Game_WarnOnly" xml:space="preserve"><value>Ferrydpi çalışmaya devam ediyor. Oyun sorun çıkarırsa Ayarlar'dan başka bir eylem seç.</value></data>
+  <data name="Notify_GameEnd_Title" xml:space="preserve"><value>{0} kapandı</value></data>
+  <data name="Notify_GameEnd_Body" xml:space="preserve"><value>Ferrydpi oyundan önceki haline döndü.</value></data>
 </root>

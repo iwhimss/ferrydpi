@@ -16,6 +16,7 @@
     <EmbeddedResource Include="Data\operators.json" LogicalName="Ferrydpi.Core.operators.json" />
     <EmbeddedResource Include="Data\profiles\*.json" LogicalName="Ferrydpi.Core.profiles.%(Filename).json" />
     <EmbeddedResource Include="Data\dns\providers.json" LogicalName="Ferrydpi.Core.dns.providers.json" />
+    <EmbeddedResource Include="Data\anticheat.json" LogicalName="Ferrydpi.Core.anticheat.json" />
   </ItemGroup>
 
   <ItemGroup>

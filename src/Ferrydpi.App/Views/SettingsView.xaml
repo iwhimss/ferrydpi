@@ -106,6 +106,37 @@
         </StackPanel>
       </Border>
 
+      <!-- Game compatibility -->
+      <Border Style="{StaticResource Card}" Margin="0,24,0,0" m:Motion.FloatRise="2">
+        <StackPanel>
+          <TextBlock Text="{loc:Str Settings_Game}" Style="{StaticResource Text.CardTitle}" />
+          <TextBlock Text="{loc:Str Settings_Game_Help}" Style="{StaticResource Text.Help}" Margin="0,8,0,16" TextWrapping="Wrap" />
+          <Border Style="{StaticResource Panel.Inner}" Margin="0,0,0,16" Visibility="{Binding BootDriverNote, Converter={x:Static c:NullToCollapsed.Instance}}">
+            <StackPanel Orientation="Horizontal">
+              <c:IconView Size="16" Icon="{StaticResource Icon.ShieldAlert}" Foreground="{DynamicResource Brush.Warning}" Margin="0,2,8,0" VerticalAlignment="Top" />
+              <TextBlock Text="{Binding BootDriverNote}" Style="{StaticResource Text.Help}" TextWrapping="Wrap" MaxWidth="580" />
+            </StackPanel>
+          </Border>
+          <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding GameCompatEnabled}" AutomationProperties.Name="{loc:Str Settings_Game_Toggle}">
+            <StackPanel>
+              <TextBlock Text="{loc:Str Settings_Game_Toggle}" Style="{StaticResource Text.Body}" />
+              <TextBlock Text="{loc:Str Settings_Game_Toggle_Help}" Style="{StaticResource Text.Help}" Margin="0,4,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+          </CheckBox>
+          <TextBlock Text="{loc:Str Settings_Game_Action}" Style="{StaticResource Text.Label}" Margin="0,16,0,8" />
+          <WrapPanel IsEnabled="{Binding GameCompatEnabled}">
+            <RadioButton Style="{StaticResource Segment}" GroupName="GameAction" Content="{loc:Str Settings_Game_Safe}" IsChecked="{Binding GameSafe}" />
+            <RadioButton Style="{StaticResource Segment}" GroupName="GameAction" Content="{loc:Str Settings_Game_Stop}" IsChecked="{Binding GameStop}" />
+            <RadioButton Style="{StaticResource Segment}" GroupName="GameAction" Content="{loc:Str Settings_Game_Warn}" IsChecked="{Binding GameWarn}" />
+          </WrapPanel>
+          <TextBlock Text="{loc:Str Settings_Game_Custom}" Style="{StaticResource Text.Label}" Margin="0,16,0,8" />
+          <TextBox Style="{StaticResource Input.Area}" Height="80" Text="{Binding CustomGames, UpdateSourceTrigger=LostFocus}" Tag="{loc:Str Settings_Game_Custom_Hint}"
+                   AutomationProperties.Name="{loc:Str Settings_Game_Custom}" IsEnabled="{Binding GameCompatEnabled}" />
+          <TextBlock Text="{Binding CustomGamesError}" Style="{StaticResource Text.Help}" Foreground="{DynamicResource Brush.Error}" Margin="0,8,0,0"
+                     Visibility="{Binding CustomGamesError, Converter={x:Static c:NullToCollapsed.Instance}}" />
+        </StackPanel>
+      </Border>
+
       <!-- DNS protection -->
       <Border Style="{StaticResource Card}" Margin="0,24,0,0" m:Motion.FloatRise="2">
         <StackPanel>

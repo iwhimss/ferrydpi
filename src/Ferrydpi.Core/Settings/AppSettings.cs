@@ -53,6 +53,14 @@ public sealed class AppSettings
     /// <summary>Minutes between health checks while connected: 5, 10 or 30; 0 = off.</summary>
     public int HealthCheckMinutes { get; set; } = 10;
 
+    /// <summary>React when an anti-cheat starts (games such as Valorant, FACEIT matches).</summary>
+    public bool GameCompatEnabled { get; set; } = true;
+
+    public GameCompat.GameAction GameAction { get; set; } = GameCompat.GameAction.SafeMode;
+
+    /// <summary>Extra process names (without .exe) the user wants treated like an anti-cheat.</summary>
+    public List<string> CustomGameProcesses { get; set; } = new();
+
     /// <summary>"Skip this version": not offered automatically again (a manual check still shows it).</summary>
     public string? SkippedUpdateVersion { get; set; }
 
