@@ -4,7 +4,7 @@
 > Bu dosya, yeni açılan bir oturumun "nerede kalmıştık" sorusuna cevap verir.
 
 **Son güncelleme:** 2026-12-12 — claude
-**Yayındaki sürüm:** yok (v0.1.0–v1.0.0 kullanıcı testi bekliyor; etiket atılmadı)
+**Yayındaki sürüm:** v1.0.1 (2026-12-12, GitHub Releases, kararlı kanal; uygulama içi güncellemeyle dağıtılıyor)
 **Aktif sürüm:** v1.0.0 → `docs/plans/v1.0.0/plan.md` (v0.9.0 planı yok)
 **Aktif faz:** Faz 3 — Yayın (ajan tarafı bitti; kullanıcı testi ve yayın bekliyor)
 
@@ -23,6 +23,7 @@
 ## Bilinen sorunlar / dikkat edilecekler
 - Defender zapret arşivini (`Trojan:Win32/Suschil!rfn`, sezgisel) işaretliyor; kullanıcı kendi makinesinde bu tespite izin verdi, motorlu paket yerelde derlendi. Defender ayarlarına uygulama/ajan dokunmaz.
 - Kullanıcının hattında engel DNS zehirlemesi: DNS koruması (Cloudflare) tek başına yetiyor. Makinede Riot Vanguard kurulu (vgk/vgc/vgtray) ve GoodbyeDPI servisi var (testte durduruluyor).
+- `gh` kullanıcı kapsamında kurulu (winget, `%LOCALAPPDATA%\Microsoft\WinGet\Packages\GitHub.cli_*\bin\gh.exe`), `iwhimss` ile giriş yapılmış. Sürüm adımları `docs/RELEASING.md`.
 - Inno Setup 6 kullanıcı kapsamında kurulu (`%LOCALAPPDATA%\Programs\Inno Setup 6`); `package.ps1` kurulum dosyasını da üretir.
 - Strateji listesini düzenledikten sonra `dotnet run --project tools/Ferrydpi.Sign -- sign strategies/strategies.json` şart; test imzayı doğrular. İmza anahtarı `%APPDATA%\Ferrydpi-signing\ed25519.key` (DPAPI) — kullanıcı yedeklemeli.
 - Makinede yalnızca .NET SDK 10 var; projeler net8.0 hedefliyor (global.json rollForward).
