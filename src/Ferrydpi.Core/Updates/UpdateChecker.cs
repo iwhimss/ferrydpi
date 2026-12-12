@@ -249,6 +249,10 @@ public sealed class UpdateChecker : IDisposable
         return new UpdateCheckResult(UpdateCheckOutcome.Available, manifest, manualOnly);
     }
 
+    /// <summary>Debug screenshots only: shows a result without asking GitHub.</summary>
+    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+    public void ShowForPreview(UpdateCheckResult result) => Publish(result);
+
     private UpdateCheckResult Publish(UpdateCheckResult result)
     {
         // A failed check keeps the last good answer visible (an offline laptop still shows the update it found).

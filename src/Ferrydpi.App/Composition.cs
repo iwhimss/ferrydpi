@@ -95,7 +95,7 @@ internal static class Composition
         if (snap >= 0 && snap + 1 < args.Length)
         {
             _ = SnapshotRunner.RunAsync(shell, services.GetRequiredService<ShellViewModel>(), services.GetRequiredService<SettingsStore>(),
-                services.GetRequiredService<ThemeManager>(), args[snap + 1]);
+                services.GetRequiredService<ThemeManager>(), services.GetRequiredService<Ferrydpi.Core.Updates.UpdateChecker>(), args[snap + 1]);
         }
 #endif
     }

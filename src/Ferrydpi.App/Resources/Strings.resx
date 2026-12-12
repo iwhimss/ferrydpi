@@ -323,6 +323,8 @@ The details were written to the log. You can create a diagnostic report from Set
   <data name="Update_Later" xml:space="preserve"><value>Later</value></data>
   <data name="Update_Skip" xml:space="preserve"><value>Skip this version</value></data>
   <data name="Update_Check" xml:space="preserve"><value>Check now</value></data>
+  <data name="Update_Details" xml:space="preserve"><value>What's new</value></data>
+  <data name="Nav_UpdateDot" xml:space="preserve"><value>Update available</value></data>
   <data name="Notify_Update_Title" xml:space="preserve"><value>Ferrydpi {0} is available</value></data>
   <data name="Notify_Update_Body" xml:space="preserve"><value>Open Ferrydpi to see what is new and update.</value></data>
   <data name="Nav_Profiles" xml:space="preserve"><value>Profiles</value></data>

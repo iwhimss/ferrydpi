@@ -4,6 +4,11 @@ Bu projedeki önemli değişiklikler burada tutulur. Sürüm numaraları SemVer 
 
 ## [Yayınlanmadı]
 
+## [v1.0.2] — 2026-12-12
+
+### Eklendi
+- Güncelleme varken her sayfanın üstünde "Yeni sürüm" şeridi (Şimdi güncelle / Neler yeni / Sonra) ve menüde Hakkında'nın yanında nokta. Önceden pencere açıkken güncelleme yalnızca Hakkında sayfasında görünüyordu.
+
 ## [v1.0.1] — 2026-12-12
 İlk GitHub sürümü; sonraki sürümler uygulama içinden güncellenir.
 

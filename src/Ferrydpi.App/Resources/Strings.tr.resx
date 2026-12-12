@@ -323,6 +323,8 @@ Ayrıntılar log'a yazıldı. Ayarlar'dan bir tanı raporu oluşturup GitHub'dak
   <data name="Update_Later" xml:space="preserve"><value>Sonra</value></data>
   <data name="Update_Skip" xml:space="preserve"><value>Bu sürümü atla</value></data>
   <data name="Update_Check" xml:space="preserve"><value>Şimdi denetle</value></data>
+  <data name="Update_Details" xml:space="preserve"><value>Neler yeni</value></data>
+  <data name="Nav_UpdateDot" xml:space="preserve"><value>Güncelleme var</value></data>
   <data name="Notify_Update_Title" xml:space="preserve"><value>Ferrydpi {0} çıktı</value></data>
   <data name="Notify_Update_Body" xml:space="preserve"><value>Yeniliklere bakmak ve güncellemek için Ferrydpi'yi aç.</value></data>
   <data name="Nav_Profiles" xml:space="preserve"><value>Profiller</value></data>

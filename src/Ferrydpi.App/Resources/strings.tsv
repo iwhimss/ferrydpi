@@ -317,6 +317,8 @@ Update_OpenPage	Open the release page	Sürüm sayfasını aç
 Update_Later	Later	Sonra
 Update_Skip	Skip this version	Bu sürümü atla
 Update_Check	Check now	Şimdi denetle
+Update_Details	What's new	Neler yeni
+Nav_UpdateDot	Update available	Güncelleme var
 Notify_Update_Title	Ferrydpi {0} is available	Ferrydpi {0} çıktı
 Notify_Update_Body	Open Ferrydpi to see what is new and update.	Yeniliklere bakmak ve güncellemek için Ferrydpi'yi aç.
 Nav_Profiles	Profiles	Profiller

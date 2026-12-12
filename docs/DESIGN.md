@@ -105,7 +105,7 @@ Gölge yok; hover/basılı katmanları saydam (odak halkası görünür kalır).
 |---------------|---------|
 | Açılış / hero / splash | Splash yok. Pencere açılınca feribot sahnesi mevcut durumda belirir, profil kartları `floatRise` ile bir kez girer. |
 | Sayfa / ekran geçişleri | `depthStack` (Ana Ekran, Profiller, Strateji Bulucu, Ayarlar, Loglar, Hakkında). |
-| Bölüm ve kart girişleri | `floatRise`, her sekmede yalnızca ilk açılışta. |
+| Bölüm ve kart girişleri | `floatRise`, her sekmede yalnızca ilk açılışta. Güncelleme şeridi de `floatRise` ile bir kez girer. |
 | Liste: ekle / sil / sırala | Ekle: `floatRise` (tek öğe). Sil: `itemRemove`. Sıralama: yok. Log satırı: `slideHighlight`. |
 | Sayı ve durum değişimleri | `slideSwap` (durum metni, denenen strateji sayacı, test sonucu etiketleri). Ana durum: `ferryCrossing`. |
 | Butonlar (hover, basma, loading → başarı) | Hover: zemin rengi 150 ms. Basma: `pressSpring`. Loading: etiket `slideSwap` ile "Aranıyor…" olur, sahne arama halinde. Başarı: etiket `slideSwap` ile "Durdur" olur. |
@@ -118,6 +118,7 @@ Gölge yok; hover/basılı katmanları saydam (odak halkası görünür kalır).
 - **Set:** Lucide (ISC lisansı), outline stil, emoji yok. WPF'te SVG path'leri `Geometry` kaynağı olarak `Icons.xaml` içinde tutulur.
 - **Çizgi:** 2 px (16 px boyutta 1.5 px). **Boyutlar:** 16 / 20 / 24.
 - İkonlar metin rengini izler; rengarenk yapılmaz. Sadece ikon olan butonlarda `ToolTip` ve `AutomationProperties.Name` zorunlu.
+- Güncelleme bildirimi: güncelleme varken Hakkında dışındaki her sayfanın üstünde bir kart şeridi (yüzey, köşe 20, iç boşluk 16, en fazla 720 px, sayfa içeriğiyle aynı hizada). Solda vurgu renginde Lucide `download` (20), başlık "Yeni sürüm: X" (kart başlığı) ve altında durum metni (yardımcı), sağda ikincil "Şimdi güncelle" ile metin butonları "Neler yeni" (Hakkında'ya gider) ve "Sonra". Menüde Hakkında satırının sağında 8 px vurgu renginde nokta; bilgi şeritteki metinle de verilir.
 - Tepsi ikonu: Lucide `ship` silüeti, görev çubuğu temasının metin renginde (açık görev çubuğu → açık tema metin rengi, koyu → koyu tema). Durum noktası: bağlandı = başarı, aranıyor/başlatılıyor = vurgu, hata = hata, durdu = nokta yok. Nokta silüetten boşlukla ayrılır. Uygulama ikonu ve tepsi ikonu aynı feribot silüetinden türetilir.
 - Uygulama ikonu (`exe`, kurulum, Başlat menüsü, pencere): Vurgu `#FF6A3D` zeminli yuvarlak kare (köşe = kenarın %22'si, kenar boşluğu yok), üstünde Birincil üstü metin `#FFFFFF` renginde Lucide `ship` silüeti. Silüet karenin %62'sini kaplar, ortalanır. Çizgi 24 birimlik kutuda 2; 16-24 px boyutlarda okunurluk için 2.4. Boyutlar: 16, 20, 24, 32, 40, 48, 64, 256. Tema değişmez (açık ve koyu temada aynı). Kaynak: `tools/make-icon.ps1` → `src/Ferrydpi.App/Assets/ferrydpi.ico`.
 

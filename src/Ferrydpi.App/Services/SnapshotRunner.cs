@@ -14,7 +14,7 @@ namespace Ferrydpi.App.Services;
 /// </summary>
 internal static class SnapshotRunner
 {
-    public static async Task RunAsync(Window window, ShellViewModel shell, SettingsStore settings, ThemeManager theme, string dir)
+    public static async Task RunAsync(Window window, ShellViewModel shell, SettingsStore settings, ThemeManager theme, Ferrydpi.Core.Updates.UpdateChecker updates, string dir)
     {
         Directory.CreateDirectory(dir);
         var original = settings.Current;
@@ -78,6 +78,14 @@ internal static class SnapshotRunner
                         scroll.ScrollToHome();
                     }
                 }
+
+                // Update notice: banner on Home, dot next to About.
+                var offer = new Ferrydpi.Core.Updates.UpdateManifest { Version = "9.9.9", Notes = { ["tr"] = "Önizleme", ["en"] = "Preview" } };
+                updates.ShowForPreview(new Ferrydpi.Core.Updates.UpdateCheckResult(Ferrydpi.Core.Updates.UpdateCheckOutcome.Available, offer));
+                shell.Navigate(Page.Finder);
+                shell.Navigate(Page.Home);
+                await Save(window, Path.Combine(dir, $"{t}-9-update-banner.png"));
+                updates.ShowForPreview(new Ferrydpi.Core.Updates.UpdateCheckResult(Ferrydpi.Core.Updates.UpdateCheckOutcome.UpToDate));
 
                 shell.Navigate(Page.Home);
             }

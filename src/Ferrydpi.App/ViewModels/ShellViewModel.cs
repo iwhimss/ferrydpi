@@ -231,6 +231,11 @@ public sealed partial class ShellViewModel : ObservableObject
     {
         _pages = [home, profiles, finder, logs, settings, help, about];
         Help = help;
+        About = about;
+        about.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(AboutViewModel.HasUpdate)) OnPropertyChanged(nameof(ShowUpdateBanner));
+        };
         home.HelpRequested += (_, topic) => OpenHelp(topic);
         home.OpenDnsSettingsRequested += (_, _) => Navigate(Page.Settings);
         Profiles = profiles;
@@ -279,6 +284,16 @@ public sealed partial class ShellViewModel : ObservableObject
 
     public HelpViewModel Help { get; }
 
+    public AboutViewModel About { get; }
+
+    /// <summary>The update notice above every page except About, which shows the full update card itself.</summary>
+    public bool ShowUpdateBanner => About.HasUpdate && Current != Page.About && !ShowFirstRun;
+
+    [RelayCommand]
+    private void OpenUpdate() => Navigate(Page.About);
+
+    partial void OnShowFirstRunChanged(bool value) => OnPropertyChanged(nameof(ShowUpdateBanner));
+
     /// <summary>Deep link from an error screen to one FAQ topic.</summary>
     public void OpenHelp(string topicId)
     {
@@ -293,6 +308,7 @@ public sealed partial class ShellViewModel : ObservableObject
         Current = page;
         CurrentPage = _pages[(int)page];
         OnPropertyChanged(nameof(Current));
+        OnPropertyChanged(nameof(ShowUpdateBanner));
         OnPropertyChanged(nameof(IsHome));
         OnPropertyChanged(nameof(IsProfiles));
         OnPropertyChanged(nameof(IsFinder));
