@@ -112,11 +112,21 @@ public sealed class AppActions(
         }
 
         var change = new ServiceChange(ServiceExe);
+        var local = controller as ConnectionController;
+        var dnsHandedOver = false;
         try
         {
             if (enable)
             {
                 await controller.StopAsync(); // One owner: the service takes over the engine.
+                // ...and DNS protection. Left on, the service would find our DNS changes, take them for leftovers
+                // of a crash and restore the operator's DNS while this app still showed protection as on.
+                if (local is not null)
+                {
+                    await local.ShutdownDnsAsync();
+                    dnsHandedOver = true;
+                }
+
                 await Task.Run(() => ledger.ApplyAsync(change));
             }
             else if (!await Task.Run(() => ledger.RevertAsync(change)))
@@ -127,6 +137,7 @@ public sealed class AppActions(
         catch (Exception ex)
         {
             logger.LogWarning(ex, "Changing the service failed");
+            if (dnsHandedOver) await Task.Run(local!.InitializeDnsAsync); // Take DNS protection back.
             await Info("Service_Failed");
             return false;
         }

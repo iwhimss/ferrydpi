@@ -95,6 +95,73 @@ public class ChangeLedgerTests
         await pending;
     }
 
+    private static System.Diagnostics.Process Sleeper() =>
+        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe", "/c ping -n 30 127.0.0.1 >nul") { CreateNoWindow = true, UseShellExecute = false })!;
+
+    private void WriteIntent(TempDir dir, string key, System.Diagnostics.Process owner)
+    {
+        _system.Add(key);
+        var file = new LedgerFile();
+        file.Entries.Add(new ChangeRecord
+        {
+            Kind = "fake", Key = key, Data = new() { ["key"] = key }, State = ChangeState.Intent, At = DateTimeOffset.UtcNow,
+            OwnerPid = owner.Id, OwnerStartedAt = new DateTimeOffset(owner.StartTime.ToUniversalTime(), TimeSpan.Zero),
+        });
+        Ferrydpi.Core.Common.AtomicFile.WriteJson(dir.File("ledger.json"), file);
+    }
+
+    [Fact]
+    public async Task Intent_of_another_running_process_is_not_undone()
+    {
+        // The app writes the service intent and starts the service; the starting service must not remove itself.
+        using var dir = new TempDir();
+        using var owner = Sleeper();
+        try
+        {
+            WriteIntent(dir, "svc", owner);
+            var recovered = await Make(dir).RecoverInterruptedAsync();
+
+            Assert.Empty(recovered);
+            Assert.Contains("svc", _system);
+            Assert.Single(Make(dir).Entries);
+        }
+        finally
+        {
+            owner.Kill(entireProcessTree: true);
+        }
+    }
+
+    [Fact]
+    public async Task Intent_of_a_process_that_died_is_undone()
+    {
+        using var dir = new TempDir();
+        using var owner = Sleeper();
+        WriteIntent(dir, "svc", owner);
+        owner.Kill(entireProcessTree: true);
+        await owner.WaitForExitAsync();
+
+        var recovered = await Make(dir).RecoverInterruptedAsync();
+
+        Assert.Single(recovered);
+        Assert.DoesNotContain("svc", _system);
+    }
+
+    [Fact]
+    public async Task Two_instances_on_one_file_keep_each_others_entries()
+    {
+        // App and service each hold a ledger on the same file.
+        using var dir = new TempDir();
+        var app = Make(dir);
+        var service = Make(dir);
+
+        await app.ApplyAsync(Change("svc"));
+        service.Observe(Change("drv"));
+        await app.ApplyAsync(Change("task"));
+
+        Assert.Equal(["svc", "drv", "task"], Make(dir).Entries.Select(e => e.Record.Key));
+        Assert.All(Make(dir).Entries, e => Assert.Equal(ChangeState.Applied, e.Record.State));
+    }
+
     [Fact]
     public async Task Failed_apply_is_rolled_back_and_not_recorded()
     {

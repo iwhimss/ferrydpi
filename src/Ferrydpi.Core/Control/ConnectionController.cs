@@ -408,7 +408,7 @@ public sealed class ConnectionController : IConnection, IGameModeTarget
         }
     }
 
-    private async Task<FinderResult?> SearchCoreAsync(Profile profile, bool fullScan, IReadOnlyCollection<string> preferred, CancellationToken cancellationToken)
+    private async Task<FinderResult?> SearchCoreAsync(Profile profile, bool fullScan, IReadOnlyCollection<string> preferred, CancellationToken cancellationToken, bool dnsReapplied = false)
     {
         // In safe game mode the search may still run, but only with ByeDPI (no driver) and without replacing the
         // saved strategy. "Stop" game mode keeps everything off until the game closes.
@@ -432,6 +432,8 @@ public sealed class ConnectionController : IConnection, IGameModeTarget
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         _searchCts = cts;
         _searching = (profile, fullScan);
+        var reapplyDns = false;
+        FinderResult result;
         try
         {
             Publish(new ConnectionStatus(ConnectionState.Searching));
@@ -441,9 +443,11 @@ public sealed class ConnectionController : IConnection, IGameModeTarget
             {
                 Asn = asn?.Asn, OperatorTag = asn?.Operator?.Tag, FullScan = fullScan, Engines = engines,
                 OtherRuns = others, PreferredStrategyIds = preferred,
-                StopOnDnsPoison = _dns is not null && _dns.Status.State != DnsProtectionState.On,
+                // With protection on, poisoned answers mean it stopped working (e.g. someone reset the adapter DNS):
+                // every candidate would fail, so stop and repair it instead of trying them all.
+                StopOnDnsPoison = _dns is not null,
             };
-            var result = await _finder.FindAsync(profile, options, new SyncProgress(p => FinderProgressChanged?.Invoke(this, p)), cts.Token).ConfigureAwait(false);
+            result = await _finder.FindAsync(profile, options, new SyncProgress(p => FinderProgressChanged?.Invoke(this, p)), cts.Token).ConfigureAwait(false);
             LastFinderResult = result;
             FinderCompleted?.Invoke(this, result);
 
@@ -472,6 +476,9 @@ public sealed class ConnectionController : IConnection, IGameModeTarget
                 case FinderOutcome.NothingWorked:
                     Publish(new ConnectionStatus(ConnectionState.Error, ConnectionProblem.NothingWorked, result.EngineError));
                     break;
+                case FinderOutcome.DnsPoisoned when !dnsReapplied && _dns?.Status.State == DnsProtectionState.On:
+                    reapplyDns = true; // After the gate is released, below.
+                    break;
                 case FinderOutcome.DnsPoisoned:
                     Publish(new ConnectionStatus(ConnectionState.Error, ConnectionProblem.DnsPoisoned));
                     break;
@@ -479,8 +486,6 @@ public sealed class ConnectionController : IConnection, IGameModeTarget
                     Publish(ConnectionStatus.Stopped);
                     break;
             }
-
-            return result;
         }
         finally
         {
@@ -488,6 +493,12 @@ public sealed class ConnectionController : IConnection, IGameModeTarget
             _searching = null;
             _gate.Release();
         }
+
+        if (!reapplyDns) return result;
+        _logger.LogWarning("DNS answers are poisoned although DNS protection is on; applying it again");
+        await _dns!.EnableAsync(_settings.Current.DnsProvider).ConfigureAwait(false);
+        await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken).ConfigureAwait(false); // Let the adapter settle.
+        return await SearchCoreAsync(profile, fullScan, preferred, cancellationToken, dnsReapplied: true).ConfigureAwait(false);
     }
 
     private (Profile Profile, bool FullScan)? _searching;

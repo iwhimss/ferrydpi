@@ -3,7 +3,7 @@
 > Her oturumun sonunda güncellenir. 30 satırı geçmesin; eski bilgiler CHANGELOG'da ve git geçmişinde durur.
 > Bu dosya, yeni açılan bir oturumun "nerede kalmıştık" sorusuna cevap verir.
 
-**Son güncelleme:** 2026-12-11 — claude
+**Son güncelleme:** 2026-12-12 — claude
 **Yayındaki sürüm:** yok (v0.1.0–v1.0.0 kullanıcı testi bekliyor; etiket atılmadı)
 **Aktif sürüm:** v1.0.0 → `docs/plans/v1.0.0/plan.md` (v0.9.0 planı yok)
 **Aktif faz:** Faz 3 — Yayın (ajan tarafı bitti; kullanıcı testi ve yayın bekliyor)
@@ -12,6 +12,7 @@
 - v0.3.0–v0.8.0 bitti (Test bekliyor). v1.0.0: kararlı/beta kanalı (imzalı manifestte kanal denetimi), `%ProgramData%` izin sıkılaştırması, https-only bağlantı açma, yüksek karşıtlık, CONTRIBUTING/SECURITY, sürüm belgeleri. 204 test geçiyor. Tüm planlanan ajan işleri bitti.
 
 - Kullanıcının ilk gerçek testinden (2026-12-11) 3 hata düzeltildi (v1.0.0 TEST.md "Bulunan sorunlar"): Vanguard tetikleyicisi, DNS zehirlenmesinde erken durma + Ana ekran yönlendirmesi, DNS değişince aramanın yeniden başlaması; oyun modunda arama ByeDPI ile. 206 test.
+- 2026-12-12: servis açılış kilitlenmesi, uygulama simgesi, kurulum sonu 740 hatası. Arkadaş makinesinin tanı raporundan (Superonline): servis kurulumu zaman aşımı (servis kendi kurulum kaydını geri almaya çalışıyordu) ve servisin DNS korumasını geri alması düzeltildi; değişiklik kaydı artık sahip süreci tutuyor ve her işlemde diskten okunuyor. 211 test.
 
 ## Yarım kalanlar
 - v0.1.0 ve v0.2.0 TEST.md maddeleri kullanıcı testinde; motorla ilgili (★) maddeler gerçek engelli bağlantıda ilk kez orada çalışacak.

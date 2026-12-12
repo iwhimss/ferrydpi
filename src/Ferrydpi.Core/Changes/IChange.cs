@@ -51,6 +51,12 @@ public sealed class ChangeRecord
     public ChangeState State { get; set; }
 
     public DateTimeOffset At { get; set; }
+
+    /// <summary>Process that wrote an intent; while it is still alive the change is in progress, not interrupted.</summary>
+    public int? OwnerPid { get; set; }
+
+    /// <summary>Start time of <see cref="OwnerPid"/>, so a reused process id is not mistaken for the owner.</summary>
+    public DateTimeOffset? OwnerStartedAt { get; set; }
 }
 
 public sealed class LedgerFile

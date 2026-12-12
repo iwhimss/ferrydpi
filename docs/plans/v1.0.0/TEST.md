@@ -48,6 +48,9 @@
 - [ ] Başlat menüsünden "Onar" ve kaldırma → takılmadan bitiyor.
 - [ ] Uygulama simgesi: kurulum dosyası, Başlat menüsü, masaüstü kısayolu, pencere başlığı, görev çubuğu ve "Uygulamalar" listesinde turuncu feribot; 100 % ve 150 % ölçekte bulanık değil.
 - [ ] Arama sürerken DNS korumasını aç ya da sağlayıcıyı değiştir → arama iptal edilip bir kez baştan başlıyor (log: "DNS changed during the search").
+- [ ] DNS koruması açıkken (Cloudflare) Ayarlar > servisi kur → servis kuruluyor, zaman aşımı yok; servis log'unda "Interrupted change found" ve "DNS changes from an earlier run" yok. Yeniden açılan uygulamada `nslookup discord.com` Cloudflare'den yanıt veriyor.
+- [ ] Servis kurulumu başarısız olursa (ör. servis dosyası silinmiş) → uygulama DNS korumasını geri açıyor.
+- [ ] DNS koruması açıkken ağ bağdaştırıcısının DNS'ini elle operatörünkine çevir, Ara → log'da "applying it again", koruma yeniden uygulanıyor ve arama bir kez baştan başlıyor; yine zehirliyse 20 strateji denenmeden "DNS'in yanlış yanıt veriyor" hatası çıkıyor.
 
 ## Bulunan sorunlar
 | # | Sorun | Önem | Durum |
@@ -59,3 +62,5 @@
 | 5 | Servis kuruluyken uygulama açılmıyordu: açılışta servise bağlanırken arayüz iş parçacığı kilitleniyordu (deadlock; süreç açık, pencere yok, log yok). Kaldırma/onarma komutlarında da aynı risk vardı | Kritik | Düzeltildi |
 | 6 | `exe` ve kurulum dosyasının simgesi yok (yalnızca tepsi simgesi çiziliyor) | Önemli | Düzeltildi (turuncu zemin, `tools/make-icon.ps1`) |
 | 7 | Kurulum sonunda "Ferrydpi'yi başlat" seçiliyken "CreateProcess kod 740, yükseltme gerekiyor" hatası | Önemli | Düzeltildi (`shellexec`, UAC sorar) |
+| 8 | Servis kurulumu zaman aşımına uğruyordu: açılan servis, uygulamanın yarım kurulum kaydını çökme artığı sanıp kendini kaldırmaya çalışıyordu (iki süreç aynı değişiklik kaydını bayat kopyayla yazıyordu) | Kritik | Düzeltildi (kayda sahip süreç yazılıyor, canlıysa geri alınmıyor; her okuma/yazma diskten) |
+| 9 | Servis kurulurken uygulamanın DNS koruması servis tarafından geri alındı; uygulama korumayı "açık" gösterirken DNS operatöre döndü ve sonraki bütün aramalar zehirli DNS yüzünden başarısız oldu | Kritik | Düzeltildi (DNS koruması servise devrediliyor; koruma açıkken DNS zehirliyse yeniden uygulanıyor) |

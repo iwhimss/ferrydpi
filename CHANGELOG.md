@@ -20,6 +20,8 @@ Bu projedeki önemli değişiklikler burada tutulur. Sürüm numaraları SemVer 
 - Arama sürerken DNS koruması değişirse arama baştan başlar (eski sonuçlar yanıltıcıydı).
 - Servis kuruluyken uygulama açılışta kilitleniyor, pencere hiç gelmiyordu.
 - Kurulum sonunda "Ferrydpi'yi başlat" seçiliyken "yükseltme gerekiyor" (740) hatası çıkıyordu.
+- Servis kurulumu zaman aşımına uğruyordu: yeni açılan servis kurulum kaydını yarım kalmış sanıp kendini kaldırmaya çalışıyordu.
+- Servis kurulurken DNS koruması sessizce kapanıyordu; uygulama "açık" gösterirken bütün aramalar başarısız oluyordu. DNS koruması artık servise devrediliyor, açıkken DNS yine yanlış yanıt verirse yeniden uygulanıyor.
 
 ### Eklendi
 - Windows yüksek karşıtlık teması desteği.

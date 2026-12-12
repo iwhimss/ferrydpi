@@ -19,7 +19,8 @@ public partial class ConnectionControllerTests
         public void Dispose() => Asn.Dispose();
     }
 
-    internal static Rig Make(TempDir dir, Func<string?, bool> passes, string? settingsJson = null, Func<bool>? removeDriver = null, UserStrategyStore? userStrategies = null)
+    internal static Rig Make(TempDir dir, Func<string?, bool> passes, string? settingsJson = null, Func<bool>? removeDriver = null, UserStrategyStore? userStrategies = null,
+        Ferrydpi.Core.Dns.DnsProtection? dns = null, IProbe? extraProbe = null)
     {
         if (settingsJson is not null) File.WriteAllText(dir.File("settings.json"), settingsJson);
         var settings = new SettingsStore(dir.File("settings.json"));
@@ -31,11 +32,12 @@ public partial class ConnectionControllerTests
             new FakeProbe(ProbeKind.Tls, passes, zapret, other: byedpi),
             new FakeProbe(ProbeKind.Gateway, passes, zapret, other: byedpi),
         };
+        if (extraProbe is not null) probes = [.. probes, extraProbe];
         var finder = new StrategyFinder([zapret, byedpi], new StrategyCatalog(), probes, memory);
         // First run is not completed, so the resolver never makes a request.
         var asn = new AsnResolver(new HttpClient(), settings, new OperatorCatalog(), dir.File("asn.json"), watchNetwork: false);
         var controller = new ConnectionController([zapret, byedpi], finder, new StrategyCatalog(), new ProfileStore(), settings, memory, asn,
-            NullLogger<ConnectionController>.Instance, removeDriver: removeDriver, userStrategies: userStrategies);
+            NullLogger<ConnectionController>.Instance, dns: dns, removeDriver: removeDriver, userStrategies: userStrategies);
         return new Rig(controller, zapret, byedpi, settings, asn);
     }
 

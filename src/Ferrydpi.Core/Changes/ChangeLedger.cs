@@ -18,6 +18,7 @@ public sealed record RevertResult(IReadOnlyList<LedgerEntry> Reverted, IReadOnly
 /// Record of every system change, written before the change is made ("intent") and marked "applied" after.
 /// Uninstall and "Repair / clean" replay it backwards. Written atomically; the previous copy is kept as
 /// <c>ledger.json.bak</c> and read when the main file is damaged.
+/// The app and the service share the file, so every read and write starts from the copy on disk.
 /// </summary>
 public sealed class ChangeLedger
 {
@@ -43,7 +44,11 @@ public sealed class ChangeLedger
     {
         get
         {
-            lock (_lock) return _file.Entries.Select(r => new LedgerEntry(r, _kinds.Create(r))).ToList();
+            lock (_lock)
+            {
+                Refresh();
+                return _file.Entries.Select(r => new LedgerEntry(r, _kinds.Create(r))).ToList();
+            }
         }
     }
 
@@ -88,10 +93,13 @@ public sealed class ChangeLedger
         return true;
     }
 
-    /// <summary>Called at startup: changes left in "intent" were interrupted mid-way and are undone.</summary>
+    /// <summary>
+    /// Called at startup: changes left in "intent" were interrupted mid-way and are undone. An intent whose
+    /// writer is still running is in progress (e.g. the app installing the service that is now starting) and is left alone.
+    /// </summary>
     public async Task<IReadOnlyList<LedgerEntry>> RecoverInterruptedAsync(CancellationToken cancellationToken = default)
     {
-        var pending = Entries.Where(e => e.Record.State == ChangeState.Intent).Reverse().ToList();
+        var pending = Entries.Where(e => e.Record.State == ChangeState.Intent && !OwnerAlive(e.Record)).Reverse().ToList();
         foreach (var entry in pending)
         {
             _logger.LogWarning("Interrupted change found: {Kind} {Key}; undoing", entry.Record.Kind, entry.Record.Key);
@@ -169,7 +177,11 @@ public sealed class ChangeLedger
 
     private ChangeRecord? Find(string kind, string key)
     {
-        lock (_lock) return _file.Entries.LastOrDefault(e => e.Kind == kind && e.Key == key);
+        lock (_lock)
+        {
+            Refresh();
+            return _file.Entries.LastOrDefault(e => e.Kind == kind && e.Key == key);
+        }
     }
 
     private ChangeRecord Upsert(IChange change, ChangeState state)
@@ -177,6 +189,7 @@ public sealed class ChangeLedger
         ChangeRecord record;
         lock (_lock)
         {
+            Refresh();
             _file.Entries.RemoveAll(e => e.Kind == change.Kind && e.Key == change.Key);
             record = new ChangeRecord
             {
@@ -185,6 +198,8 @@ public sealed class ChangeLedger
                 Data = new Dictionary<string, string>(change.Data),
                 State = state,
                 At = DateTimeOffset.UtcNow,
+                OwnerPid = state == ChangeState.Intent ? Environment.ProcessId : null,
+                OwnerStartedAt = state == ChangeState.Intent ? CurrentStart : null,
             };
             _file.Entries.Add(record);
             Save();
@@ -198,9 +213,11 @@ public sealed class ChangeLedger
     {
         lock (_lock)
         {
+            Refresh();
             var r = _file.Entries.FirstOrDefault(e => e.Id == id);
             if (r is null) return;
             r.State = state;
+            if (state == ChangeState.Applied) (r.OwnerPid, r.OwnerStartedAt) = (null, null);
             Save();
         }
 
@@ -211,11 +228,55 @@ public sealed class ChangeLedger
     {
         lock (_lock)
         {
+            Refresh();
             if (_file.Entries.RemoveAll(e => e.Id == id) == 0) return;
             Save();
         }
 
         Changed?.Invoke(this, EventArgs.Empty);
+    }
+
+    private static readonly DateTimeOffset? CurrentStart = StartOf(System.Diagnostics.Process.GetCurrentProcess());
+
+    private static DateTimeOffset? StartOf(System.Diagnostics.Process process)
+    {
+        try
+        {
+            return new DateTimeOffset(process.StartTime.ToUniversalTime(), TimeSpan.Zero);
+        }
+        catch (Exception)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>True when the process that wrote the intent is another process that is still running.</summary>
+    private static bool OwnerAlive(ChangeRecord record)
+    {
+        if (record.OwnerPid is not { } pid || pid == Environment.ProcessId) return false;
+        try
+        {
+            using var process = System.Diagnostics.Process.GetProcessById(pid);
+            if (process.HasExited) return false;
+            var started = StartOf(process);
+            // Unknown start time (no access): assume it is the owner rather than undo someone's change.
+            return started is null || record.OwnerStartedAt is null
+                || Math.Abs((started.Value - record.OwnerStartedAt.Value).TotalSeconds) < 2;
+        }
+        catch (ArgumentException)
+        {
+            return false; // No such process.
+        }
+        catch (InvalidOperationException)
+        {
+            return false;
+        }
+    }
+
+    /// <summary>Picks up what the other process (app or service) wrote since the last read.</summary>
+    private void Refresh()
+    {
+        if (File.Exists(_path) || File.Exists(BackupPath)) _file = Load();
     }
 
     private void Save()
